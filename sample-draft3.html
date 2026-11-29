@@ -1080,13 +1080,26 @@ function buildSet(emo){
     a2 = [ (a1[0] + 4) % 16, 1 - a1[1] ];
   }
   var seed = hash32('d3|' + (emo || 'none') + '|' + todayStr);
+
+  /* 공유 카드에 올릴 문장이므로 한 문장으로 읽히는 길이(20~160자)를 우선한다 */
+  function pickQuote(axis, pole, sd, opt){
+    var q = null;
+    for(var i=0;i<5;i++){
+      var c = chooseQuote(axis, pole, sd + i * 41, opt);
+      if(!c) continue;
+      if(c[1].trim().length >= 20 && c[1].length <= 170) return c;
+      if(!q) q = c;
+    }
+    return q;
+  }
+
   var opts = { tags:tags };
-  var q1 = chooseQuote(a1[0], a1[1], seed + 5, opts);
+  var q1 = pickQuote(a1[0], a1[1], seed + 5, opts);
   var avoid = q1 ? [q1[0]] : [];
-  var q2 = chooseQuote(a2[0], a2[1], seed + 11, { tags:tags, avoid:avoid });
+  var q2 = pickQuote(a2[0], a2[1], seed + 11, { tags:tags, avoid:avoid });
   if(q2) avoid.push(q2[0]);
-  var q3 = chooseQuote(a1[0], 1 - a1[1], seed + 17, { tags:tags, avoid:avoid });
-  if(!q3) q3 = chooseQuote(a1[0], 1 - a1[1], seed + 23, { avoid:avoid, maxLen:4000, minRel:0 });
+  var q3 = pickQuote(a1[0], 1 - a1[1], seed + 17, { tags:tags, avoid:avoid });
+  if(!q3) q3 = pickQuote(a1[0], 1 - a1[1], seed + 23, { avoid:avoid, maxLen:4000, minRel:0 });
   return {
     emo:emo, a1:a1, a2:a2, q1:q1, q2:q2, q3:q3,
     action: ACTIONS[a1[0]][a1[1]],
