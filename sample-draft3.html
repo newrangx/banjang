@@ -283,6 +283,18 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 34px}
 
 .bridge{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:var(--muted);
   border-left:2px solid var(--accent-line);padding:2px 0 2px 10px}
+.chiplab{font-size:12px;color:var(--muted);margin:14px 0 7px}
+.chiprow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.chip2{height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted);
+  display:flex;align-items:center;justify-content:center}
+.chip2[aria-pressed="true"]{border-color:var(--accent-line);background:var(--accent-soft);color:var(--gold);font-weight:700}
+.pairout{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.pairhead{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.pairhead b{color:var(--gold);font-weight:700}
+.pairline{margin:0;font-size:15.5px;line-height:1.62;font-weight:600;letter-spacing:-.02em}
+.pairline em{font-style:normal;color:var(--gold)}
+.pairsub{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.pq{border-top:1px dashed var(--line);padding-top:12px;margin-top:14px}
 .cdn{margin:14px 0 0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .cdn b{color:var(--text);font-variant-numeric:tabular-nums}
 
@@ -405,6 +417,16 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 34px}
 
     <p class="cdn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.2 1.4"/></svg>
       내일 문장까지 <b id="cdnText">-</b> · 매일 0시에 새 문장으로 바뀝니다</p>
+
+    <section class="panel" id="pairPanel" style="margin-top:22px">
+      <h2>친구에게 보내는 1:1 문장</h2>
+      <p class="phint">내 띠와 상대 띠만 고르면 오늘 이 관계에 붙는 문장 한 쌍이 나옵니다. 상대에게 그대로 보낼 수 있습니다. 생년월일은 받지 않습니다.</p>
+      <div class="chiplab">내 띠</div>
+      <div class="chiprow" id="d3my" role="group" aria-label="내 띠"></div>
+      <div class="chiplab">상대의 띠</div>
+      <div class="chiprow" id="d3you" role="group" aria-label="상대 띠"></div>
+      <div class="pairout" id="d3pairOut" hidden></div>
+    </section>
 
     <section class="sharearea" id="shareArea">
       <h2>공유 카드</h2>
@@ -1210,6 +1232,107 @@ el('stateGrid').addEventListener('click', function(e){
   render(buildSet(state.emo));
 });
 
+/* ── 1:1 문장 궁합 (띠 2탭) ── */
+var PAIR = { my:-1, you:-1 };
+var PAIR_CFG = {
+  '합': { me:[7,0], you:[2,0], tags:['관계','사랑','소통'], rel:'서로 채우는 자리' },
+  '충': { me:[7,1], you:[9,1], tags:['갈등','경청','침묵'], rel:'부딪히는 자리' },
+  '':   { me:[2,0], you:[10,1], tags:['관계','신뢰','안부'], rel:'지켜보는 자리' }
+};
+var PAIR_LINE = {
+  '합': '오늘 이 관계는 말보다 함께 있는 시간이 남습니다. 짧아도 같이 할 일 하나를 만들면 좋습니다.',
+  '충': '오늘 이 관계는 같은 말을 다르게 알아듣기 쉽습니다. 결론은 미루고 사실만 확인하십시오.',
+  '':  '오늘 이 관계는 크게 달라지지 않습니다. 다만 안부 한 번이 오래 남는 날입니다.'
+};
+var PAIR_NOTE = {
+  '합': '상대는 오늘 내 쪽에서 먼저 손 내미는 것을 기다릴 수 있습니다.',
+  '충': '상대의 속도가 오늘 나와 다를 수 있습니다. 재촉하지 않는 편이 낫습니다.',
+  '':  '상대는 오늘 내가 먼저 묻는 것을 기다릴 수 있습니다.'
+};
+function d3Tti(box, key){
+  box.textContent = '';
+  TTI.forEach(function(name, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip2'; b.textContent = name + '띠';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){
+      [].forEach.call(box.children, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      PAIR[key] = i;
+      if(PAIR.my >= 0 && PAIR.you >= 0) renderPair();
+    });
+    box.appendChild(b);
+  });
+}
+d3Tti(el('d3my'), 'my');
+d3Tti(el('d3you'), 'you');
+
+function renderPair(){
+  var rel = branchRelation(PAIR.my, PAIR.you);
+  var cfg = PAIR_CFG[rel] || PAIR_CFG[''];
+  var key = rel === '충' ? '충' : (rel === '합' ? '합' : '');
+  var tags = {};
+  cfg.tags.forEach(function(n){ var k = DATA.tags.indexOf(n); if(k >= 0) tags[k] = 1; });
+  var seed = hash32('d3pair|' + PAIR.my + '|' + PAIR.you + '|' + todayStr);
+  function pick(axis, pole, sd, avoid){
+    var best = null;
+    for(var i=0;i<4;i++){
+      var q = chooseQuote(axis, pole, sd + i * 37, { tags:tags, avoid:avoid || [] });
+      if(!q) continue;
+      if(!best || q[1].length < best[1].length) best = q;
+      if(best[1].length <= 120 && best[1].length >= 20) break;
+    }
+    return best;
+  }
+  var q1 = pick(cfg.me[0], cfg.me[1], seed + 3, []);
+  var q2 = pick(cfg.you[0], cfg.you[1], seed + 9, q1 ? [q1[0]] : []);
+
+  var out = el('d3pairOut');
+  out.textContent = '';
+  out.hidden = false;
+  var same = PAIR.my === PAIR.you;
+  var h = document.createElement('p'); h.className = 'pairhead';
+  h.innerHTML = '나 · ' + TTI[PAIR.my] + '띠 × 상대 · ' + TTI[PAIR.you] + '띠 · <b>' +
+    (same ? '같은 띠' : (rel ? rel + '(' + (rel === '충' ? '沖' : '合') + ')' : '부딪히지 않음')) + '</b>';
+  var l = document.createElement('p'); l.className = 'pairline';
+  l.innerHTML = '<em>' + cfg.rel + '</em> — ' + PAIR_LINE[key];
+  var s2 = document.createElement('p'); s2.className = 'pairsub';
+  s2.textContent = PAIR_NOTE[key];
+  out.appendChild(h); out.appendChild(l); out.appendChild(s2);
+
+  [ [q1, '나에게 남길 문장'], [q2, '상대에게 건넬 문장'] ].forEach(function(pair){
+    var q = pair[0]; if(!q) return;
+    var w = document.createElement('div'); w.className = 'pq';
+    var lb = document.createElement('span'); lb.className = 'qlbl'; lb.textContent = pair[1];
+    var t = document.createElement('p'); t.className = 'qtext sm'; t.style.marginTop = '12px'; t.textContent = q[1];
+    var meta = document.createElement('p'); meta.className = 'qmeta';
+    var au = document.createElement('span'); au.className = 'au'; au.textContent = '— ' + q[2];
+    var no = document.createElement('span'); no.textContent = 'No.' + q[0];
+    meta.appendChild(au); meta.appendChild(no);
+    w.appendChild(lb); w.appendChild(t); w.appendChild(meta);
+    out.appendChild(w);
+  });
+
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'btn solid'; btn.style.marginTop = '16px';
+  btn.textContent = '상대에게 이 문장 보내기';
+  btn.addEventListener('click', function(){
+    var link = SHARE_URL + '?ref=share&t=' + PAIR.my + '&o=' + PAIR.you +
+      (q2 ? '&q=' + q2[0] : '');
+    var txt = '[글반장] 오늘 우리 둘의 문장\n\n' + (q2 ? '"' + q2[1] + '"\n— ' + q2[2] + '\n\n' : '') +
+      TTI[PAIR.my] + '띠 × ' + TTI[PAIR.you] + '띠 · ' + cfg.rel + '\n' +
+      PAIR_LINE[key] + '\n\n' + link;
+    if(navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches){
+      navigator.share({ title:'글반장 · 1:1 문장', text:txt }).then(function(){
+        track('share_click', { method:'pair' });
+      }).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        copyText(txt, '문장을 복사했습니다'); track('share_click', { method:'pair_copy' });
+      });
+    } else { copyText(txt, '문장을 복사했습니다'); track('share_click', { method:'pair_copy' }); }
+  });
+  out.appendChild(btn);
+}
+
 /* ── 공유 카드 (canvas) ── */
 function roundRect(g, x, y, w, h, r){
   g.beginPath();
@@ -1567,6 +1690,14 @@ fetch('fortune-data.json?v=20261130')
   .then(function(d){
     DATA = d;
     showShared();
+    if(QP.t !== undefined && QP.o !== undefined){
+      PAIR.my = +QP.t; PAIR.you = +QP.o;
+      var mb = el('d3my'), ob = el('d3you');
+      if(mb.children[PAIR.my]) mb.children[PAIR.my].setAttribute('aria-pressed', 'true');
+      if(ob.children[PAIR.you]) ob.children[PAIR.you].setAttribute('aria-pressed', 'true');
+      renderPair();
+      el('pairPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+    }
     /* 받은 링크는 보낸 사람 문장부터 보여준다. 내 결과는 상태를 누를 때 만든다 */
     if(QP.m && CODE_EMO[+QP.m]) state.emo = CODE_EMO[+QP.m];
   })
