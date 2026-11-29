@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 34px}
     </div>
     <p class="sh-q" id="sharedQuote"></p>
     <p class="sh-meta" id="sharedMeta"></p>
-    <button class="btn solid sh-btn" type="button" id="sharedGo">내 상태로 다시 뽑기</button>
+    <button class="btn solid sh-btn" type="button" id="sharedGo">10초, 내 문장도 뽑기</button>
   </section>
 
   <section class="statebox panel" id="statePanel">
@@ -1318,7 +1318,7 @@ function renderPair(){
   btn.addEventListener('click', function(){
     var link = SHARE_URL + '?ref=share&t=' + PAIR.my + '&o=' + PAIR.you +
       (q2 ? '&q=' + q2[0] : '');
-    var txt = '[글반장] 오늘 우리 둘의 문장\n\n' + (q2 ? '"' + q2[1] + '"\n— ' + q2[2] + '\n\n' : '') +
+    var txt = '우리 궁합, 문장으로는 이렇게 나왔어 — 네 것도 봐.\n\n' + (q2 ? '"' + q2[1] + '"\n— ' + q2[2] + '\n\n' : '') +
       TTI[PAIR.my] + '띠 × ' + TTI[PAIR.you] + '띠 · ' + cfg.rel + '\n' +
       PAIR_LINE[key] + '\n\n' + link;
     if(navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches){
@@ -1464,7 +1464,7 @@ function makeCard(size){
   g.beginPath(); g.arc(pad + 7, hy - 12, 6, 0, Math.PI * 2); g.fill();
   setFont(g, story ? 32 : 28, 500);
   g.fillStyle = 'rgba(237,236,234,0.74)';
-  g.fillText('이 문장과 정반대인 문장 1개가 링크에 있습니다.', pad + 30, hy);
+  g.fillText('이 문장과 반대편도 골라 뒀습니다.', pad + 30, hy);
 
   /* 브랜드 */
   g.strokeStyle = 'rgba(237,236,234,0.14)'; g.lineWidth = 2;
