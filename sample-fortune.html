@@ -1365,6 +1365,7 @@ function syncDeckHeight(){
 }
 
 (function deckEvents(){
+  deck = el('deck'); track = el('track');
   el('prev').addEventListener('click', function(){ goTo(cidx - 1); });
   el('next').addEventListener('click', function(){ goTo(cidx + 1); });
   window.addEventListener('resize', function(){ goTo(cidx, false); });
