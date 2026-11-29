@@ -17,6 +17,7 @@ html,body{margin:0;background:#2a2a2a;font:12px/1.5 system-ui;color:#ddd}
   <iframe id="fr" class="frame" src="sample-fortune.html?frame=1" width="390" height="844" style="border:0;background:#000"></iframe>
 </div>
 <script>
+document.getElementById('fr').src = 'sample-fortune.html?frame=1&r=' + Date.now();
 document.getElementById('run').addEventListener('click', function(){
   var out = document.getElementById('out');
   var fr = document.getElementById('fr');
