@@ -1095,13 +1095,15 @@ function buildSet(profile, today, todayStr, situKey){
   var rel = branchRelation(today.branch, p.day.branch);
 
   var seed = hash32(profile.key + '|' + todayStr + '|' + (situKey || ''));
+  /* 오늘의 축은 상황과 무관하게 고정한다(상황은 문장만 다시 고른다) */
+  var axisSeed = hash32(profile.key + '|' + todayStr);
   var sup = SUPPLY[lack], exc = EXCESS[excess], gax = GOD_AXIS[god];
   var useExcess = (counts[excess] >= 3 && counts[lack] === 0);
   var a1c = useExcess ? exc : sup;
-  var a1 = a1c[seed % a1c.length];
-  var a2axis = gax[(seed >>> 5) % gax.length];
+  var a1 = a1c[axisSeed % a1c.length];
+  var a2axis = gax[(axisSeed >>> 5) % gax.length];
   if(a2axis === a1[0]) a2axis = gax[(gax.indexOf(a2axis) + 1) % gax.length];
-  var a2pole = (seed >>> 9) % 2;
+  var a2pole = (axisSeed >>> 9) % 2;
 
   /* 최근 노출 쿨다운 */
   var store = seenStore(profile.key);
@@ -1197,7 +1199,7 @@ function render(profile){
 
   var rows = el('r-rows'); rows.textContent = '';
   rows.appendChild(rowOf('사주', Ganji(p), '일간 ' + GAN[p.day.stem] + '(' + GANH[p.day.stem] + '·' + EL_NAME[GAN_EL[p.day.stem]] + ') · 오늘은 ' + set.god));
-  rows.appendChild(rowOf('별자리', zod.g + ' ' + zod.n, '기질은 ' + zod.t));
+  rows.appendChild(rowOf('별자리', zod.n, '기질은 ' + zod.t + ' · ' + zod.range));
   rows.appendChild(rowOf('띠', ttiOf(solar.y) + '띠', GAN[p.year.stem] + ZHI[p.year.branch] + '년'));
   rows.appendChild(rowOf('오행', '부족 ' + EL_NAME[set.lack] + '(' + set.counts[set.lack] + ') · 과다 ' + EL_NAME[set.excess] + '(' + set.counts[set.excess] + ')', set.useExcess ? '넘치는 쪽은 덜어내는 게 낫습니다' : '비어 있는 쪽은 채우는 게 낫습니다'));
 
