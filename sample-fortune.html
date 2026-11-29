@@ -1055,7 +1055,10 @@ function chooseQuote(axis, pole, seed, opt){
     return { it: it, s: it[5] + hit * 55 + (hash32(seed + ':' + it[0]) % 40) };
   }).sort(function(a,b){ return b.s - a.s; }).slice(0, 12).map(function(x){ return x.it; });
 
-  return shuffle(ranked, seed)[0] || null;
+  var pick = shuffle(ranked, seed)[0];
+  if(!pick) return null;
+  /* 인용 카드가 축·편 이름을 쓸 수 있게 원본 축(3)·편(4)을 붙여 복제한다 */
+  return Object.assign({}, pick, { axis: pick[3], pole: pick[4] });
 }
 function seenStore(key){
   try{ return JSON.parse(localStorage.getItem('gb_f_seen_' + key) || '{}') || {}; }catch(e){ return {}; }
