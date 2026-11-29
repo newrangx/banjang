@@ -3,14 +3,64 @@
 <meta name="robots" content="noindex,nofollow">
 <title>_test 390</title>
 <style>
-html,body{margin:0;background:#2a2a2a}
+html,body{margin:0;background:#2a2a2a;font:12px/1.5 system-ui;color:#ddd}
 .row{display:flex;gap:20px;padding:20px;align-items:flex-start}
-.frame{background:#000;border-radius:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.head{color:#aaa;font:12px/1.4 system-ui;padding:8px 20px 0}
+.head{color:#aaa;padding:8px 20px 0}
+#out{background:#111;border:1px solid #333;border-radius:8px;padding:10px 12px;margin:16px 20px;white-space:pre-wrap;max-width:520px}
+#run{background:#D4A359;color:#111;border:0;border-radius:8px;padding:9px 14px;font:600 12px system-ui;margin:0 20px;cursor:pointer}
 </style></head>
 <body>
-<div class="head">390 × 844 · iPhone 12/13/14 논리 해상도</div>
+<div class="head">390 × 844 · iPhone 12/13/14 논리 해상도 · 제스처 자동 점검</div>
+<button id="run" type="button">제스처 점검 실행</button>
+<div id="out">대기</div>
 <div class="row">
-  <iframe class="frame" src="sample-fortune.html?frame=1" width="390" height="844" style="border:0"></iframe>
+  <iframe id="fr" class="frame" src="sample-fortune.html?frame=1" width="390" height="844" style="border:0;background:#000"></iframe>
 </div>
+<script>
+document.getElementById('run').addEventListener('click', function(){
+  var out = document.getElementById('out');
+  var fr = document.getElementById('fr');
+  var w = fr.contentWindow, d = fr.contentDocument;
+  var deck = d.getElementById('deck'), track = d.getElementById('track');
+  var log = [];
+  function cur(){ return [].slice.call(d.querySelectorAll('.dot')).map(function(b){ return b.getAttribute('aria-current'); }).join(','); }
+  function tx(){ return track.style.transform; }
+  function touch(x, y){ return new w.Touch({ identifier:1, target:deck, clientX:x, clientY:y, pageX:x, pageY:y }); }
+  function fire(type, x, y, has){
+    var t = touch(x, y);
+    deck.dispatchEvent(new w.TouchEvent(type, {
+      bubbles:true, cancelable:true,
+      touches: has ? [t] : [], targetTouches: has ? [t] : [], changedTouches: [t]
+    }));
+  }
+  function swipe(x1, y1, x2, y2){
+    fire('touchstart', x1, y1, true);
+    fire('touchmove', (x1+x2)/2, (y1+y2)/2, true);
+    fire('touchmove', x2, y2, true);
+    fire('touchend', x2, y2, false);
+  }
+  if(!d.getElementById('result').hidden === false){ log.push('결과 없음 — 먼저 1980-06-04를 실행하십시오.'); }
+  var r = deck.getBoundingClientRect();
+  var cy = Math.round(r.top + r.height/2);
+  var wd = deck.clientWidth;
+
+  swipe(300, cy, 300 - Math.round(wd*0.5), cy);
+  log.push('1) 왼쪽 스와이프 → ' + cur() + ' / ' + tx());
+
+  swipe(100, cy, 100 + Math.round(wd*0.5), cy);
+  log.push('2) 오른쪽 스와이프 → ' + cur() + ' / ' + tx());
+
+  swipe(300, cy, 300 - 30, cy);
+  log.push('3) 30px 짧은 스와이프(무시되어야 함) → ' + cur());
+
+  swipe(200, cy - 60, 200, cy + 60);
+  log.push('4) 세로 스와이프(무시되어야 함) → ' + cur());
+
+  var lk = d.querySelectorAll('.lk')[0];
+  if(lk){ lk.click(); log.push('5) 행운 타일 탭 → open=' + lk.classList.contains('open')); }
+  else log.push('5) 행운 타일 없음');
+
+  out.textContent = log.join('\n');
+});
+</script>
 </body></html>
