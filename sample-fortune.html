@@ -151,7 +151,7 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-b
 .rows{margin:16px 0 0;border-top:1px solid var(--line)}
 .row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55}
 .row .k{flex:0 0 54px;color:var(--muted);font-size:12.5px;padding-top:1px}
-.row .v{flex:1;min-width:0}
+.row .v{flex:1;min-width:0;font-variant-emoji:text}
 .row .v b{font-weight:650}
 .row .v span{color:var(--muted)}
 .conflict{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--muted);
@@ -165,12 +165,11 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-b
 .luck .lh span{font-size:11.5px;color:var(--muted)}
 .luckgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lk{position:relative;border:1px solid var(--line);background:var(--card2);border-radius:13px;
-  padding:11px 8px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;overflow:hidden}
-.lk .lk-k{font-size:11px;color:var(--muted);letter-spacing:.02em}
+  padding:10px 8px 13px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-align:center;overflow:hidden}
+.lk .lk-k{position:absolute;top:9px;left:0;right:0;font-size:11px;color:var(--muted);letter-spacing:.02em}
 .lk .lk-v{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-.lk .lk-v.hide{opacity:0;transform:translateY(4px)}
-.lk .lk-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;
-  background:var(--card2);font-size:12px;color:var(--muted);transition:opacity .22s ease}
+.lk .lk-cover{position:absolute;inset:26px 0 0 0;display:flex;align-items:center;justify-content:center;
+  background:var(--card2);font-size:11.5px;color:var(--muted);transition:opacity .22s ease}
 .lk.open .lk-cover{opacity:0;pointer-events:none}
 .lk .lk-v{transition:opacity .22s ease,transform .22s ease}
 .lk .lk-v.hide{opacity:0;transform:translateY(6px)}
@@ -272,7 +271,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 34px}
   <section class="hero">
     <span class="badge"><b>[시안 v2]</b> 오늘의 운세 · 별자리 · 문장 처방</span>
     <h1>오늘 하루가 무거우면,<br><em>문장 하나로 버티는 법.</em></h1>
-    <p>생년월일 한 번이면 오늘의 일진·사주·별자리·행운을 봅니다. 거기서 끝내지 않고, 오늘 마주한 상황에 붙는 글반장 문장 2개와 반대편 문장 1개, 오늘 실제로 옮길 행동 1개까지 건넵니다.</p>
+    <p>생년월일 한 번이면 오늘의 일진·사주·별자리·행운을 봅니다. 오늘 마주한 상황에 붙는 문장 2개, 반대편 문장 1개, 오늘 옮길 행동 1개까지.</p>
     <div class="todaybar" id="todayBar" aria-label="오늘의 일진"></div>
   </section>
 
@@ -1068,7 +1067,9 @@ function chooseQuote(axis, pole, seed, opt){
 
   var ranked = cand.map(function(it){
     var hit = 0; (it[7] || []).forEach(function(t){ if(tags[t]) hit++; });
-    return { it: it, s: it[5] + hit * 55 + (hash32(seed + ':' + it[0]) % 40) };
+    /* 긴 문단형 문장은 카드에서 읽기 나쁘므로 길이 감점 */
+    var penalty = Math.max(0, it[1].length - 90) * 0.9;
+    return { it: it, s: it[5] + hit * 60 + (hash32(seed + ':' + it[0]) % 30) - penalty };
   }).sort(function(a,b){ return b.s - a.s; }).slice(0, 6).map(function(x){ return x.it; });
 
   var pick = shuffle(ranked, seed)[0];
