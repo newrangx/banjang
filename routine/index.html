@@ -647,7 +647,7 @@ function viewToday(){
 
   /* 날짜 */
   html+='<div class="datebar"><div><div class="dtitle">'+esc(dateLabel(k))+' <span>'+WD[dow(k)]+'요일'+(isT?' · 오늘':'')+'</span></div>'
-      + '<div class="card-sub">'+(d.mode==='fallback'?'폴백 60분 모드':'정규 3블록')+' · 대상 '+esc(k)+'</div></div>'
+      + '<div class="card-sub">'+(d.mode==='fallback'?'폴백 60분 모드 · 최소 버전으로 기록':'정규 3블록')+'</div></div>'
       + '<div class="navbtns">'
       + '<button class="iconbtn" data-act="moveDay" data-n="-1" aria-label="이전 날">'+IC.left+'</button>'
       + (isT?'':'<button class="txtbtn" data-act="goToday">오늘</button>')
