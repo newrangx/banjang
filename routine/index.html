@@ -40,7 +40,7 @@ ul,ol{padding:0;list-style:none}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:30;background:rgba(250,249,247,.93);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:30;background:rgba(250,249,247,.98);border-bottom:1px solid var(--line)}
 .hdr-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:16px;letter-spacing:-.02em}
 .mark{width:23px;height:23px;border-radius:7px;background:var(--ink);display:grid;place-items:center;color:var(--gold);flex:0 0 auto}
@@ -59,6 +59,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 40px}
 .stack{display:flex;flex-direction:column;gap:12px}
 .col{max-width:800px;margin:0 auto}
 .today-grid{display:block}
+@media(max-width:999px){.side{display:none}}
 @media(min-width:1000px){
   .today-grid{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:20px;align-items:start}
   .side{position:sticky;top:108px;display:flex;flex-direction:column;gap:12px}
@@ -315,6 +316,8 @@ ol.steps li{margin-bottom:2px}
   .hr{margin:13px -15px}
   .bignum{font-size:28px}
   .dtitle{font-size:19px!important}
+  .tact button{width:30px;height:32px}
+  .ringbtn{width:44px;height:44px}
   .ring{width:64px;height:64px}
   .ring>div{width:52px;height:52px}
   .cell{height:50px;padding:4px}
