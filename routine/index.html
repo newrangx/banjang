@@ -501,7 +501,7 @@ function isWeekend(k){var w=dow(k);return w===0||w===6;}
 function mKey(k){return String(k).slice(0,7);}
 function mDays(m){var a=m.split('-');return new Date(+a[0],+a[1],0).getDate();}
 function fmtWon(n){return (Math.round(n||0)).toLocaleString('ko-KR')+'원';}
-function fmtMan(n){var v=(n||0)/10000;var r=Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10;return r.toLocaleString('ko-KR')+'만';}
+function fmtMan(n){var v=(n||0)/10000;if(!v)return '0원';var r=Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10;return r.toLocaleString('ko-KR')+'만';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function dateLabel(k){return k.slice(5,7).replace(/^0/,'')+'월 '+k.slice(8).replace(/^0/,'')+'일';}
 function dateKo(k){var d=dparse(k);return d.getFullYear()+'. '+p2(d.getMonth()+1)+'. '+p2(d.getDate())+'. ('+WD[d.getDay()]+')';}
