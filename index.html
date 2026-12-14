@@ -1646,7 +1646,9 @@ function renderChips(){
 /* 검색 로그 → 인기 키워드(누적 3회 이상)를 placeholder·칩에 반영. 부족하면 기본 예시 유지 */
 function applyPopularTerms(){
   if (POPTERMS.length < 3) return;
-  el('q').setAttribute('placeholder', '문장, 저자, 상황으로 찾기 — 예: ' + POPTERMS.slice(0,3).join(', '));
+  el('q').setAttribute('placeholder', window.innerWidth < 480
+    ? '문장, 저자, 상황으로 찾기'
+    : '문장, 저자, 상황으로 찾기 — 예: ' + POPTERMS.slice(0,3).join(', '));
   renderChips();
 }
 function loadPopularTerms(){
