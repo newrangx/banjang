@@ -663,6 +663,7 @@ main.wrap .meta{padding:14px 0 0}
   .pin .tg span{font-size:10.5px;padding:2px 7px}
   .pin .bm{font-size:13px;height:24px}
   main.wrap .meta{font-size:12.5px;padding-top:10px}
+  main.wrap .meta #sortnote{display:none}
 }
 
 </style>
@@ -1036,7 +1037,7 @@ function card(i){
       '<div class="foot">'+
         '<div class="a">\u2014 '+esc(it[AUTH])+'</div>'+
         '<button class="bm'+on+'" data-num="'+it[NUM]+'" title="좋아요" aria-label="좋아요">'+(on?'\u2665':'\u2661')+
-          ((hc > 0) ? '<span class="bmc">'+fmt(hc)+'</span>' : '')+
+          '<span class="bmc">'+fmt(hc)+'</span>'+
         '</button>'+
         (CCOUNT[it[NUM]]>0 ? '<div class="cardmeta"><span class="ccb">\U0001F4AC '+fmt(CCOUNT[it[NUM]])+'</span></div>' : '')+
       '</div>'+
@@ -1195,10 +1196,8 @@ function paintCounts(){
     var num = +b.getAttribute('data-num');
     var c = heartCum(num);
     var e = b.querySelector('.bmc');
-    if (c > 0){
-      if (!e){ e = document.createElement('span'); e.className = 'bmc'; b.appendChild(e); }
-      e.textContent = c;
-    } else if (e && e.parentNode){ e.parentNode.removeChild(e); }
+    if (!e){ e = document.createElement('span'); e.className = 'bmc'; b.appendChild(e); }
+    e.textContent = fmt(c);
   });
 }
 function heartRank(counts){
