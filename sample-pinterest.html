@@ -621,8 +621,10 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:30px 0 60px;colo
 .pin-media.typo{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding:22px 18px;text-align:center;border-color:var(--line);
   background:linear-gradient(158deg,var(--surface-a),var(--surface-b))}
-.pin-media.typo .qm{display:block;font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:.62;color:var(--accent-ink)}
-.pin-media.typo b{max-width:100%;font-size:12.5px;font-weight:500;line-height:1.5;color:var(--muted);word-break:keep-all}
+.pin-media.typo .qm{display:block;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:.62;color:var(--accent-ink)}
+.pin-media.typo .tq{margin:0;font-size:16px;line-height:1.62;letter-spacing:-.01em;color:var(--copy);word-break:keep-all;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pin-media.typo b{max-width:100%;font-size:12px;font-weight:500;line-height:1.5;color:var(--muted);word-break:keep-all}
 
 .pin-body{padding:11px 4px 0}
 .pin .s{margin:0;font-size:15px;line-height:1.64;letter-spacing:-.01em;color:var(--copy);white-space:pre-line;
@@ -639,6 +641,24 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:30px 0 60px;colo
 .pin .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .pin .tg span{font-size:11.5px;color:var(--muted);background:var(--pill);border-radius:999px;padding:2px 8px}
 .pin mark{background:var(--mark);color:var(--text);border-radius:3px;padding:0 1px}
+
+/* 모션: 카드 등장(스태거) · 이미지 로드 페이드 · 호버 · 하트 팝 */
+.pin-enter{opacity:0;transform:translateY(12px)}
+.pin-enter.in{opacity:1;transform:none;
+  transition:opacity .30s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .44s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.pin-media img{transition:opacity .38s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.pin:hover .pin-media img{transform:scale(1.025)}
+.pin:hover .pin-media{box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.pin .a,.pin .tg{transition:color .2s ease}
+.pin:hover .a{color:var(--text)}
+.pin .bm{-webkit-tap-highlight-color:transparent}
+.pin .bm.pop{animation:pinPop .34s cubic-bezier(.2,.7,.2,1)}
+@keyframes pinPop{0%{transform:scale(1)}38%{transform:scale(1.24)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .pin-enter,.pin-enter.in{opacity:1;transform:none;transition:none}
+  .pin-media img,.pin:hover .pin-media img{transition:none;transform:none}
+  .pin .bm.pop{animation:none}
+}
 
 main.wrap .meta{padding:14px 0 0}
 
@@ -1021,6 +1041,13 @@ function sorted(list){
 }
 
 /* ---------- render ---------- */
+function firstLine(t){
+  var s = String(t || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= 46) return s;
+  var cut = s.slice(0, 46);
+  var sp = cut.lastIndexOf(' ');
+  return (sp > 20 ? cut.slice(0, sp) : cut) + '\u2026';
+}
 function card(i){
   var it = ITEMS[i];
   var u = IMGM[i] ? imgURL(i,600) : '';
@@ -1030,7 +1057,7 @@ function card(i){
   var tg = it[TGS].slice(0,2).map(function(t){ return '<span>#'+esc(TAGS[t])+'</span>'; }).join('');
   var media = u
     ? '<div class="pin-media"><img class="pinimg" src="'+u+'" alt="" width="600" height="900" loading="lazy" decoding="async">'+hot+'</div>'
-    : '<div class="pin-media typo"><span class="qm">\u201c</span><b>\u2014 '+esc(it[AUTH])+'</b></div>';
+    : '<div class="pin-media typo"><span class="qm">\u201c</span><p class="tq">'+esc(firstLine(it[TXT]))+'</p><b>\u2014 '+esc(it[AUTH])+'</b></div>';
   return '<article class="card pin" data-i="'+i+'" tabindex="0">'+
     media+
     '<div class="pin-body">'+
@@ -1110,6 +1137,20 @@ function pinReset(){
   }
   PINCOLS = n;
 }
+var PIN_IO = null;
+function pinReveal(node, delay){
+  node.classList.add('pin-enter');
+  node.style.setProperty('--d', delay + 'ms');
+  if (!('IntersectionObserver' in window)){ node.classList.add('in'); return; }
+  if (!PIN_IO){
+    PIN_IO = new IntersectionObserver(function(entries){
+      for (var e=0;e<entries.length;e++){
+        if (entries[e].isIntersecting){ entries[e].target.classList.add('in'); PIN_IO.unobserve(entries[e].target); }
+      }
+    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.01 });
+  }
+  PIN_IO.observe(node);
+}
 function pinAppend(from, to){
   var grid = el('grid');
   if (!grid._cols || grid._cols.length !== pinColCount()) pinReset();
@@ -1131,7 +1172,13 @@ function pinAppend(from, to){
         };
       })(node, it), { once: true });
     }
+    if (im){
+      im.style.opacity = '0';
+      if (im.complete && im.naturalWidth > 0){ im.style.opacity = '1'; }
+      else { im.addEventListener('load', function(){ this.style.opacity = '1'; }, { once: true }); }
+    }
     cols[mi].appendChild(node);
+    pinReveal(node, Math.min((k - from) * 16, 150));
     H[mi] += node.getBoundingClientRect().height + gap;
   }
 }
@@ -1707,6 +1754,16 @@ el('grid').addEventListener('keydown', function(e){
 });
 
 el('overlay').onclick = closeDetail;
+
+/* 카드 하트 클릭 시 짧은 팝 (CSS 애니메이션) */
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.pin .bm') : null;
+  if (!b) return;
+  b.classList.remove('pop');
+  void b.offsetWidth;
+  b.classList.add('pop');
+  setTimeout(function(){ b.classList.remove('pop'); }, 380);
+}, true);
 
 /* ---------- 상세 시트: 왼쪽에서 오른쪽으로 밀어 닫기 ---------- */
 (function(){
