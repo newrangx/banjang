@@ -63,8 +63,8 @@ html[data-theme="dark"] .chip[aria-pressed="true"]{color:#3CC298;}
 .pick small{font-size:12px; font-weight:400; color:var(--muted);}
 .pick:active{border-color:var(--accent); background:var(--accent-soft);}
 .tarot-row{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
-.tcard{perspective:600px; min-height:128px; border:0; background:none; cursor:pointer; padding:0; font-family:inherit;}
-.tinner{position:relative; width:100%; height:128px; transition:transform .45s ease; transform-style:preserve-3d;}
+.tcard{display:block; width:100%; perspective:600px; min-height:128px; border:0; background:none; cursor:pointer; padding:0; font-family:inherit;}
+.tinner{display:block; position:relative; width:100%; height:128px; transition:transform .45s ease; transform-style:preserve-3d;}
 .tcard.flipped .tinner{transform:rotateY(180deg);}
 .tface{
   position:absolute; inset:0; border-radius:12px; display:flex; flex-direction:column;
@@ -181,7 +181,7 @@ summary{min-height:48px; display:flex; align-items:center; font-size:15px; font-
         <p id="quoteText"></p>
         <cite id="quoteSource"></cite>
       </blockquote>
-      <p class="todo"><b>오늘 할 일</b> · <span id="todoText"></span></p>
+      <p class="todo"><b>할 일</b> · <span id="todoText"></span></p>
       <div class="actions">
         <button class="share" id="shareBtn" type="button">공유하기</button>
         <button class="copy" id="copyBtn" type="button">문장 복사</button>
