@@ -39,6 +39,21 @@ function recordSeen(key, maps, nums){
   Object.keys(st).forEach(function(dt){ if(daysBetween(dt, TODAYSTR) > 30) delete st[dt]; });
   saveSeen(key, st);
 }
+function pickSlim(key, axis, pole, seed, opt){
+  opt = opt || {};
+  var maps = seenMaps(key);
+  var best = null;
+  for(var i = 0; i < 4; i++){
+    var q = chooseQuote(axis, pole, seed + i * 17, {
+      seen30: maps.s30, seen7: maps.s7, tags: opt.tags || {}, lack: opt.lack, avoid: opt.avoid || []
+    });
+    if(!q) continue;
+    if(!best || q[1].length < best[1].length) best = q;
+    if(q[1].length <= 150) break;
+  }
+  if(best) recordSeen(key, maps, [best[0]]);
+  return best;
+}
 function pickQuote(key, axis, pole, seed, opt){
   opt = opt || {};
   var maps = seenMaps(key);
@@ -268,8 +283,8 @@ function renderTti(i, scroll){
   var pole = seed % 2;
   var rel = branchRelation(TODAY.branch, i);
   var key = 'tti' + i;
-  var q = pickQuote(key, axis, pole, seed + 7, {});
-  if(!q) q = pickQuote(key, axis, pole, seed + 11, {});
+  var q = pickSlim(key, axis, pole, seed + 7, {});
+  if(!q) q = pickSlim(key, axis, pole, seed + 11, {});
   if(!q) return;
   var oq = pickQuote(key, axis, 1 - pole, seed + 23, { avoid:[q[0]] });
 
@@ -341,8 +356,8 @@ function renderZod(i, scroll){
   var seed = hash32('zod|' + z.k + '|' + TODAYSTR);
   var pole = seed % 2;
   var key = 'zod' + i;
-  var q = pickQuote(key, axis, pole, seed + 7, {});
-  if(!q) q = pickQuote(key, axis, pole, seed + 11, {});
+  var q = pickSlim(key, axis, pole, seed + 7, {});
+  if(!q) q = pickSlim(key, axis, pole, seed + 11, {});
   if(!q) return;
   var oq = pickQuote(key, axis, 1 - pole, seed + 23, { avoid:[q[0]] });
 
@@ -404,12 +419,13 @@ function buildTarot(){
     b.setAttribute('aria-label', '카드 ' + (pos + 1) + ' 뒤집기');
     b.innerHTML = '<div class="tinner">' +
       '<div class="face back"><span class="mk">✦</span><span class="bk">글반장</span></div>' +
-      '<div class="face front"><span class="em" aria-hidden="true">' + c.em + '</span><span class="nm">' + esc(c.n) + '</span></div>' +
+      '<div class="face front" aria-hidden="true"><span class="em" aria-hidden="true">' + c.em + '</span><span class="nm">' + esc(c.n) + '</span></div>' +
       '</div>';
     b.addEventListener('click', function(){
       if(b.classList.contains('flip')) return;
       [].forEach.call(box.querySelectorAll('.tcard'), function(x){ if(x !== b) x.classList.add('dim'); });
       b.classList.add('flip');
+      var fr = b.querySelector('.face.front'); if(fr) fr.removeAttribute('aria-hidden');
       setTimeout(function(){ renderTarot(c, pos, true); }, 260);
     });
     box.appendChild(b);
@@ -419,8 +435,8 @@ function buildTarot(){
 function renderTarot(c, pos, scroll){
   var key = 'tarot';
   var seed = hash32('tarot|' + TODAYSTR + '|' + pos + '|' + c.n);
-  var q = pickQuote(key, c.axis, c.pole, seed + 7, {});
-  if(!q) q = pickQuote(key, c.axis, c.pole, seed + 11, {});
+  var q = pickSlim(key, c.axis, c.pole, seed + 7, {});
+  if(!q) q = pickSlim(key, c.axis, c.pole, seed + 11, {});
   if(!q) return;
   var oq = pickQuote(key, c.axis, 1 - c.pole, seed + 23, { avoid:[q[0]] });
 
@@ -429,7 +445,7 @@ function renderTarot(c, pos, scroll){
     situRow: '',
     headline: c.line,
     axis: c.axis, pole: c.pole,
-    note: '오늘 뽑은 카드',
+    note: '',
     quote: q,
     action: ACTIONS[c.axis][c.pole],
     opposite: oq,
