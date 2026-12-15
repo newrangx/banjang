@@ -663,9 +663,15 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:30px 0 60px;colo
 
 /* ================= 핀터레스트형 시안 (sample-pinterest) ================= */
 .pin-head{padding:30px 20px 4px}
-.pin-h1{margin:0 0 14px;font-size:22px;line-height:1.3;letter-spacing:-.025em;font-weight:600;color:var(--text)}
+.pin-headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.pin-h1{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.025em;font-weight:600;color:var(--text)}
 .pin-h1 .pin-cnt{margin-left:9px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .pin-h1 .pin-cnt b{font-weight:600;color:var(--text)}
+.fchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;
+  border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);
+  font-size:13.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.fchip:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.fchip .fi{font-size:14px;line-height:1}
 .pin-search{max-width:none;margin:0}
 .pin-search input{height:52px;border-radius:999px;padding:0 54px 0 48px;font-size:15px;background:var(--card);border:1px solid var(--line)}
 .pin-search .icon{left:19px;font-size:17px}
@@ -746,6 +752,9 @@ main.wrap .meta{padding:14px 0 0}
 @media(max-width:640px){
   .pin-head{padding:18px 0 2px}
   .pin-h1{font-size:17px;margin-bottom:10px}
+  .pin-headrow{margin-bottom:10px;gap:8px}
+  .pin-h1{margin:0}
+  .fchip{height:38px;padding:0 11px;font-size:12.5px}
   .pin-search input{height:46px;font-size:14px;padding:0 46px 0 42px}
   .pin-search .icon{left:16px}
   .pin-bar{top:60px;padding:8px 0 7px;margin-top:12px}
@@ -797,7 +806,10 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
 </header>
 
 <div class="wrap pin-head">
-  <h1 class="pin-h1">문장 아카이브 <span class="pin-cnt"><b id="hero-total">2,898</b>개</span></h1>
+  <div class="pin-headrow">
+    <h1 class="pin-h1">문장 아카이브 <span class="pin-cnt"><b id="hero-total">2,898</b>개</span></h1>
+    <a class="fchip" href="sample-fortune.html" aria-label="오늘의 운세 보기"><span class="fi" aria-hidden="true">🔮</span> 오늘의 운세</a>
+  </div>
   <div class="searchbox pin-search">
     <span class="icon">⌕</span>
     <input id="q" type="search" autocomplete="off" placeholder="문장, 저자, 상황으로 찾기 — 예: 번아웃, 퇴사, 다산" aria-label="문장 검색">

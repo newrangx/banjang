@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>글반장 오늘의 운세 · 문장 처방</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #F6F7F6;
+      --surface: #FFFFFF;
+      --surface-sub: #EFF2F0;
+      --text: #181B1A;
+      --text-sub: #525B57;
+      --text-muted: #76807B;
+      --border: #E0E5E2;
+      --accent: #0C644B;
+      --accent-hover: #094E3A;
+      --accent-soft: #E6F2EE;
+      --accent-text: #FFFFFF;
+      --shadow: 0 2px 10px rgba(12, 24, 20, 0.05);
+      --radius-card: 16px;
+      --radius-btn: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111413;
+      --surface: #1A1F1D;
+      --surface-sub: #232A27;
+      --text: #F0F3F1;
+      --text-sub: #B2BDB8;
+      --text-muted: #828E89;
+      --border: #2C3531;
+      --accent: #107F5F;
+      --accent-hover: #149670;
+      --accent-soft: rgba(60, 194, 152, 0.14);
+      --accent-highlight: #3CC298;
+      --accent-text: #FFFFFF;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      word-break: keep-all;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #3CC298;
+    }
+
+    .theme-btn {
+      min-width: 48px;
+      height: 48px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-btn);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 12px;
+      gap: 6px;
+    }
+
+    /* Top 4 Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-sub);
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #3CC298;
+    }
+
+    /* Hook Copy */
+    .hook-bar {
+      font-size: 15px;
+      color: var(--text-sub);
+      padding: 4px 2px 14px;
+      font-weight: 500;
+    }
+
+    /* Card Container */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Saju Form */
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .select-box {
+      width: 100%;
+      height: 48px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2376807B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+
+    .time-row {
+      margin-bottom: 16px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chip-btn {
+      height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1 1 auto;
+      min-width: 56px;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .chip-btn.active {
+      border-color: #3CC298;
+      color: #3CC298;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: var(--radius-btn);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Zodiac (12 Animals) Grid */
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .animal-btn {
+      height: 64px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .animal-btn .emoji {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .animal-btn .name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .animal-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .animal-btn.active {
+      border-color: #3CC298;
+      color: #3CC298;
+    }
+
+    /* Horoscope (12 Stars) Grid */
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .star-btn {
+      min-height: 60px;
+      padding: 8px 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn .star-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .star-btn .star-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .star-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .star-btn.active {
+      border-color: #3CC298;
+      color: #3CC298;
+    }
+
+    [data-theme="dark"] .star-btn.active .star-date {
+      color: #8CD9C0;
+    }
+
+    /* Tarot Cards */
+    .tarot-deck {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tarot-card {
+      aspect-ratio: 2 / 3.1;
+      min-height: 96px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-sub);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: transform 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tarot-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .tarot-card .card-mark {
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .tarot-card .card-mark {
+      color: #3CC298;
+    }
+
+    .tarot-card.flipped {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-4px);
+    }
+
+    .tarot-card.flipped::before {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tarot-card.flipped .card-mark {
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .tarot-card.dimmed {
+      opacity: 0.45;
+    }
+
+    .tarot-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tarot-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Result Section */
+    .result-box {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .result-tag {
+      color: #3CC298;
+    }
+
+    .result-summary {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .quote-block {
+      background: var(--surface-sub);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quote-text {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .quote-source {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .todo-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    .todo-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    [data-theme="dark"] .todo-badge {
+      color: #3CC298;
+    }
+
+    .todo-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Action Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .action-btn {
+      height: 50px;
+      border-radius: var(--radius-btn);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-copy {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .btn-copy {
+      border-color: #3CC298;
+      color: #3CC298;
+    }
+
+    .btn-share {
+      background: var(--accent);
+      border: none;
+      color: #FFFFFF;
+    }
+
+    /* Accordion Details */
+    details.more-details {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    details.more-details summary {
+      list-style: none;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details.more-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .details-body {
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--surface-sub);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .detail-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .detail-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #181B1A;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #F0F3F1;
+      color: #111413;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-title">글반장</span>
+        <span class="brand-badge">오늘의 문장 운세</span>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="화면 테마 전환">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeLabel">다크</span>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="운세 방식 선택">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="saju">사주</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="zodiac">띠</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="star">별자리</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tarot">타로</button>
+    </nav>
+
+    <p class="hook-bar" id="hookText">내 생년월일의 기운과 오늘의 흐름이 만나는 지점을 읽습니다.</p>
+
+    <!-- 1. 사주 탭 -->
+    <section class="card panel active" id="panel-saju">
+      <label class="form-label" for="birthYear">생년월일 및 태어난 시간 (양력)</label>
+      <div class="date-grid">
+        <select id="birthYear" class="select-box" aria-label="출생 연도"></select>
+        <select id="birthMonth" class="select-box" aria-label="출생 월"></select>
+        <select id="birthDay" class="select-box" aria-label="출생 일"></select>
+      </div>
+      <div class="time-row">
+        <select id="birthTime" class="select-box" aria-label="태어난 시간">
+          <option value="unknown">태어난 시간 모름</option>
+          <option value="ja">자시 (23:30 ~ 01:29)</option>
+          <option value="chuk">축시 (01:30 ~ 03:29)</option>
+          <option value="in">인시 (03:30 ~ 05:29)</option>
+          <option value="myo">묘시 (05:30 ~ 07:29)</option>
+          <option value="jin">진시 (07:30 ~ 09:29)</option>
+          <option value="sa">사시 (09:30 ~ 11:29)</option>
+          <option value="o">오시 (11:30 ~ 13:29)</option>
+          <option value="mi">미시 (13:30 ~ 15:29)</option>
+          <option value="sin">신시 (15:30 ~ 17:29)</option>
+          <option value="yu">유시 (17:30 ~ 19:29)</option>
+          <option value="sul">술시 (19:30 ~ 21:29)</option>
+          <option value="hae">해시 (21:30 ~ 23:29)</option>
+        </select>
+      </div>
+
+      <span class="form-label">오늘 가장 신경 쓰이는 영역</span>
+      <div class="chips-wrap" id="sajuChips">
+        <button type="button" class="chip-btn active" data-topic="전체">전체</button>
+        <button type="button" class="chip-btn" data-topic="일">일</button>
+        <button type="button" class="chip-btn" data-topic="돈">돈</button>
+        <button type="button" class="chip-btn" data-topic="관계">관계</button>
+        <button type="button" class="chip-btn" data-topic="마음">마음</button>
+      </div>
+
+      <button type="button" class="primary-btn" id="sajuSubmit">오늘의 운세 보기</button>
+    </section>
+
+    <!-- 2. 띠 탭 -->
+    <section class="card panel" id="panel-zodiac">
+      <div class="animal-grid" id="animalGrid"></div>
+    </section>
+
+    <!-- 3. 별자리 탭 -->
+    <section class="card panel" id="panel-star">
+      <div class="star-grid" id="starGrid"></div>
+    </section>
+
+    <!-- 4. 타로 탭 -->
+    <section class="card panel" id="panel-tarot">
+      <div class="tarot-deck" id="tarotDeck"></div>
+      <div class="tarot-sub-row">
+        <span class="tarot-hint" id="tarotHint">마음이 끌리는 카드 1장을 눌러주세요.</span>
+        <button type="button" class="reset-btn" id="tarotReset">다시 뽑기</button>
+      </div>
+    </section>
+
+    <!-- 공통 간결 결과 카드 -->
+    <section class="card result-box" id="resultBox" aria-live="polite">
+      <span class="result-tag" id="resTag">사주 · 전체</span>
+      <h2 class="result-summary" id="resSummary">속도를 늦추고 지금 쥔 패를 먼저 점검할 때입니다.</h2>
+
+      <div class="quote-block">
+        <p class="quote-text" id="resQuote">“우리는 너무 자주 내일의 불안을 빌려와 오늘의 평온을 지불한다.”</p>
+        <p class="quote-source" id="resSource">— 글반장 아카이브 · 세네카</p>
+      </div>
+
+      <div class="todo-box">
+        <span class="todo-badge">오늘 할 일</span>
+        <p class="todo-text" id="resTodo">오늘 처리할 일 중 가장 중요한 1가지만 메모지에 적어 책상 위에 두기</p>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="action-btn btn-copy" id="copyBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          문장 복사
+        </button>
+        <button type="button" class="action-btn btn-share" id="shareBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          공유하기
+        </button>
+      </div>
+
+      <details class="more-details" id="moreDetails">
+        <summary>
+          <span>해설 · 반대 관점 문장 더 보기</span>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="details-body">
+          <div class="detail-item">
+            <p class="detail-title" id="detailBasisTitle">오늘의 기운 해설</p>
+            <p class="detail-desc" id="detailBasisDesc"></p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-title">함께 읽을 반대 관점의 문장</p>
+            <p class="detail-desc" id="detailOppositeQuote"></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      본 운세와 문장은 일상의 성찰을 돕는 참고용 콘텐츠이며, 의료·투자·법률 판단의 근거가 될 수 없습니다.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">클립보드에 복사되었습니다.</div>
+
+  <script>
+    // 1. 글반장 스타일 큐레이션 문장 36개 샘플 데이터
+    const QUOTES = [
+      { text: "방향이 맞다면 속도가 느린 것은 결함이 아니라 여백이다.", source: "신영복, 《담론》", opposite: "때로는 완벽한 지도보다 일단 출발하는 발걸음이 길을 만든다. — 작자 미상" },
+      { text: "지금 손에 쥔 것을 작게 여기는 사람은 더 큰 것을 쥐어도 허기지다.", source: "에피쿠로스", opposite: "더 나은 몫을 바라는 마음은 욕심이 아니라 성장을 향한 정직한 신호다. — 랄프 왈도 에머슨" },
+      { text: "말을 아끼면 후회할 일의 절반은 애초에 태어나지 않는다.", source: "발타자르 그라시안", opposite: "제때 건네지 못한 진심은 침묵 속에서 오해로 굳어진다. — 임경선" },
+      { text: "오늘의 피로는 어제 거절하지 못한 사소한 부탁들에서 온다.", source: "いれぶん, 《마흔에 읽는 쇼펜하우어》 인용", opposite: "기꺼이 내어준 시간은 돌고 돌아 가장 필요한 순간에 곁을 지킨다. — 작자 미상" },
+      { text: "인생에서 가장 위험한 순간은 모든 것이 계획대로 흘러간다고 믿을 때다.", source: "하워드 막스, 《투자에 대한 생각》", opposite: "단단히 세운 기준이 있어야 예기치 않은 파도 앞에서도 중심을 잡는다. — 피터 드러커" },
+      { text: "자극과 반응 사이에는 공간이 있고, 그 공간에 우리의 선택이 놓여 있다.", source: "빅터 프랭클, 《죽음의 수용소에서》", opposite: "머리로 오래 재단하기보다 몸이 먼저 반응하는 직관을 믿어야 할 때도 있다. — 앙리 베르그송" },
+      { text: "남의 속도에 내 시계를 맞추면 하루 종일 숨만 차고 남는 것이 없다.", source: "김은주, 《1cm 다이빙》", opposite: "함께 걷는 이들의 보폭을 살필 때 비로소 혼자서는 못 갈 거리를 간다. — 아프리카 속담" },
+      { text: "걱정은 내일의 슬픔을 덜어주지 못하고 오늘의 힘만 빼앗는다.", source: "코리 텐 붐", opposite: "최악의 시나리오를 미리 점검해 둔 사람만이 현장에서 침착할 수 있다. — 세네카" },
+      { text: "익숙한 방식이 편하게 느껴진다면 이미 배움이 멈췄다는 신호다.", source: "올더스 헉슬리", opposite: "수년간 손에 익은 기본기야말로 위기의 순간에 나를 살리는 무기다. — 무라카미 하루키" },
+      { text: "관계를 지키는 힘은 거창한 이벤트가 아니라 일관된 태도에서 나온다.", source: "알랭 드 보통", opposite: "때로는 예상을 깨는 작은 다정함이 무뎌진 관계에 숨을 불어넣는다. — 생텍쥐페리" },
+      { text: "비워내지 않으면 새 계절의 공기가 들어올 자리가 없다.", source: "법정, 《무소유》", opposite: "함부로 버리기 전에 그것이 품은 시간의 무게를 한 번 더 살펴야 한다. — 신영복" },
+      { text: "결정을 미루는 것 역시 현재 상태를 유지하겠다는 하나의 결정이다.", source: "윌리엄 제임스", opposite: "안개가 걷힐 때까지 닻을 내리고 기다리는 것도 항해술의 일부다. — 노자" },
+      { text: "오늘 해야 할 일은 내일의 나에게 미루지 않는 정직함에서 시작된다.", source: "벤자민 프랭클린", opposite: "오늘 못다 한 일은 내일의 더 맑은 정신에게 맡길 줄도 알아야 한다. — 스칼렛 오하라" },
+      { text: "타인의 평가라는 거울을 닦느라 정작 내 얼굴을 볼 시간을 놓치지 마라.", source: "아르투어 쇼펜하우어", opposite: "나를 가장 객관적으로 비춰주는 것은 곁에 있는 이들의 솔직한 시선이다. — 공자" },
+      { text: "작은 숫자가 새는 둑을 막지 못하면 큰 물길도 지킬 수 없다.", source: "탈무드", opposite: "푼돈을 아끼려다 더 큰 기회비용과 시간을 흘려보내서는 안 된다. — 애덤 스미스" },
+      { text: "마음이 어지러울 때는 생각을 정리하려 하지 말고 책상 위부터 치워라.", source: "조던 피터슨", opposite: "어질러진 공간은 때로 틀에 박히지 않은 발상이 자라나는 토양이 된다. — 알베르트 아인슈타인" },
+      { text: "모든 사람에게 좋은 사람으로 남으려는 시도는 결국 나 자신을 소외시킨다.", source: "기시미 이치로, 《미움받을 용기》", opposite: "타인의 입장을 한 번 더 헤아리는 배려가 결국 나를 가장 안전하게 보호한다. — 맹자" },
+      { text: "완벽해질 때까지 기다리면 시작할 수 있는 일은 세상에 하나도 없다.", source: "볼테르", opposite: "설익은 결과물을 서둘러 내놓기보다 묵묵히 완성도를 높이는 시간이 필요하다. — 장인 격언" },
+      { text: "지나간 선택을 후회하는 에너지를 오늘의 10분 행동으로 바꿔라.", source: "로버트 S. 엘리엇", opposite: "지난 실수를 충분히 복기하지 않으면 같은 자리에서 다시 걸려 넘어진다. — 조지 산타야나" },
+      { text: "진짜 여유는 통장 잔고가 아니라 내가 통제할 수 있는 시간에서 나온다.", source: "모건 하우절, 《돈의 심리학》", opposite: "현실적인 안전망이 단단할수록 마음의 여유도 흔들리지 않는다. — 버지니아 울프" },
+      { text: "듣는 사람이 준비되지 않았을 때 건네는 조언은 잔소리가 된다.", source: "데일 카네기", opposite: "쓴소리를 아끼지 않는 벗이 곁에 있다는 것은 인생의 큰 복이다. — 명심보감" },
+      { text: "하루를 잘 마무리하는 가장 좋은 방법은 내일 할 일 세 가지를 적어두는 것이다.", source: "아이비 리", opposite: "계획표의 빈칸을 남겨두어야 뜻밖의 행운이 머물 자리가 생긴다. — 헨리 데이비드 소로" },
+      { text: "감정이 격해질 때는 결론을 내리지 말고 물 한 잔을 마시는 시간만 벌어라.", source: "마르쿠스 아우렐리우스", opposite: "뜨거운 진심은 식기 전에 표현해야 상대의 마음에 온전히 닿는다. — 파스칼" },
+      { text: "큰 변화는 결심이 아니라 매일 반복하는 사소한 습관의 복리에서 온다.", source: "제임스 클리어, 《아주 작은 습관의 힘》", opposite: "인생의 궤적을 바꾸는 것은 때로 단 한 번의 단호한 결단이다. — 쇠렌 키르케고르" },
+      { text: "내가 통제할 수 없는 날씨를 탓하기보다 우산을 챙기는 편이 현명하다.", source: "에픽테토스", opposite: "비바람이 불 때는 억지로 걷기보다 처마 밑에서 비를 피하는 지혜가 필요하다. — 채근담" },
+      { text: "바쁘다는 말은 종종 우선순위를 정하지 못했다는 뜻의 다른 표현이다.", source: "팀 페리스", opposite: "묵묵히 자기 자리를 지키며 바쁘게 움직이는 성실함이 결국 기회를 부른다. — 정약용" },
+      { text: "상대의 침묵을 나에 대한 거절로 미리 해석하지 마라.", source: "에리히 프롬", opposite: "대답 없는 침묵 역시 분명한 의사표시임을 인정할 때 다음 걸음이 가벼워진다. — 작자 미상" },
+      { text: "오늘의 나를 지탱하는 것은 거창한 꿈이 아니라 어제 잘 자고 일어난 몸이다.", source: "무라카미 하루키", opposite: "몸의 피로를 잊게 만드는 것은 가슴 뛰는 목표가 주는 몰입의 힘이다. — 미하이 칙센트미하이" },
+      { text: "가진 것이 적을 때 배우는 절제는 훗날 풍요로울 때 품격이 된다.", source: "세네카", opposite: "쓸 때와 아낄 때를 구분하여 기꺼이 베풀 줄 아는 것이 진정한 부의 태도다. — 경주 최부자 가훈" },
+      { text: "혼자만의 시간이 충만한 사람만이 타인과도 건강하게 어울릴 수 있다.", source: "메이 사튼", opposite: "사람 사이의 온기 속에서 비로소 나라는 존재의 윤곽이 또렷해진다. — 마르틴 부버" },
+      { text: "설명해야 할 것이 너무 많다면 그 선택은 아직 무르익지 않은 것이다.", source: "워렌 버핏", opposite: "복잡한 문제일수록 충분한 맥락과 이유를 설명하는 수고를 아끼지 말아야 한다. — 찰리 멍거" },
+      { text: "어제의 기준을 오늘의 나에게 들이대면 성장한 만큼 억울해진다.", source: "헤르만 헤세", opposite: "초심의 기준을 잊지 않을 때 비로소 초라해지지 않고 길을 지킬 수 있다. — 논어" },
+      { text: "불안은 미래를 미리 앞당겨 살려는 마음의 부작용이다.", source: "에크하르트 톨레", opposite: "다가올 계절을 미리 준비하는 사람에게 겨울은 두려움의 대상이 아니다. — 이솝 우화" },
+      { text: "누군가를 돕고 싶다면 해결책을 주기 전에 먼저 끝까지 들어주어라.", source: "칼 로저스", opposite: "막막한 어둠 속에 있는 이에게는 구체적인 손전등 하나가 큰 힘이 된다. — 작자 미상" },
+      { text: "지출 내역을 들여다보는 일은 내 삶의 가치관을 정직하게 마주하는 일이다.", source: "유수진", opposite: "숫자 계산에만 갇히면 정작 돈으로 살 수 없는 경험의 가치를 놓치게 된다. — 오스카 와일드" },
+      { text: "오늘 하루가 평범하게 흘러갔다면 그것만으로도 이미 충분히 잘 해낸 것이다.", source: "류시화 엮음", opposite: "평범한 하루 속에 작은 물음표 하나를 던질 때 일상은 예술이 된다. — 알베르 카뮈" }
+    ];
+
+    // 2. 탭별 훅 카피
+    const HOOKS = {
+      saju: "내 생년월일의 기운과 오늘의 흐름이 만나는 지점을 읽습니다.",
+      zodiac: "복잡한 입력 없이, 오늘 내 띠에 머무는 기운을 가볍게 확인하세요.",
+      star: "오늘 밤하늘의 배치가 당신의 일상에 건네는 짧은 힌트입니다.",
+      tarot: "지금 가장 먼저 시선이 머무는 카드 한 장을 골라 뒤집어 보세요."
+    };
+
+    // 3. 사주 데이터 & 로직
+    const SajuTopics = {
+      "전체": [
+        { summary: "무리하게 판을 키우기보다 지금 진행 중인 일의 매듭을 단단히 조일 때입니다.", todo: "오늘 끝내야 할 핵심 업무 1가지를 정해 오전 중 먼저 처리하기", basis: "일간(日干)의 기운이 안정을 향하는 날입니다. 외부 확장보다 내실을 다지는 선택이 유리합니다." },
+        { summary: "주변의 속도에 휩쓸리지 않고 내 호흡을 지킬수록 유리한 흐름이 열립니다.", todo: "점심시간 10분간 스마트폰을 내려놓고 조용히 산책하기", basis: "오행의 수(水)와 목(木) 기운이 교차하며 차분한 판단력을 돕는 시기입니다." },
+        { summary: "작은 변수에 일희일비하지 않으면 오후부터 자연스럽게 가닥이 잡힙니다.", todo: "예상치 못한 연락이나 요청은 5분만 생각한 뒤 답변하기", basis: "식상(食傷)의 기운이 활발해 아이디어는 많으나 실행 순서를 정하는 절제가 필요합니다." },
+        { summary: "오래 미뤄둔 사소한 정리를 끝내면 막혀 있던 생각의 물꼬도 함께 트입니다.", todo: "책상 위나 스마트폰 사진첩에서 불필요한 항목 10개 지우기", basis: "토(土)의 기운이 강하게 작용해 주변 정돈이 곧 마음의 중심을 잡는 열쇠가 됩니다." }
+      ],
+      "일": [
+        { summary: "새로운 기획을 벌이기보다 기존 자료의 빈틈을 점검할 때 신뢰를 얻습니다.", todo: "발송 전 문서나 메일의 핵심 요약 3줄만 다시 읽어보기", basis: "관성(官星)의 기운이 비추어 꼼꼼한 마무리와 책임감 있는 태도가 돋보이는 날입니다." },
+        { summary: "혼자 모든 짐을 짊어지려 하지 말고, 역할을 명확히 나눌수록 효율이 오릅니다.", todo: "협업 상대에게 요청할 사항을 기한과 함께 한 문장으로 전달하기", basis: "비겁(比劫)의 기운이 들어와 동료와의 협력 및 업무 분담에서 실마리를 찾게 됩니다." }
+      ],
+      "돈": [
+        { summary: "충동적인 결제만 한 템포 늦추면 불필요한 지출을 깔끔하게 막을 수 있습니다.", todo: "장바구니에 담아둔 물건 중 당장 필요 없는 1개 삭제하기", basis: "재성(財星)의 흐름이 들어오나 변동성이 함께 있어 지출 통제가 곧 수익이 되는 날입니다." },
+        { summary: "당장의 작은 이익보다 고정비 구조를 점검하는 것이 긴 호흡에서 유리합니다.", todo: "이번 달 자동이체 및 구독 결제 내역 한 번 훑어보기", basis: "금(金)의 기운이 작동해 불필요한 비용을 가지치기하기에 적합한 타이밍입니다." }
+      ],
+      "관계": [
+        { summary: "설득하려 애쓰기보다 상대의 말을 끝까지 들어주는 것만으로 오해가 풀립니다.", todo: "대화 중 상대의 말을 끊지 않고 한 박자 쉬었다가 대답하기", basis: "인성(印星)의 기운이 머물러 포용력과 경청의 태도가 관계의 온도를 높여줍니다." },
+        { summary: "가까운 사이일수록 당연하게 여겼던 예의를 지킬 때 마음이 편안해집니다.", todo: "가족이나 고마운 지인에게 짧은 안부 메시지 한 줄 보내기", basis: "화(火)의 온기가 감돌아 작지만 진심 어린 표현이 좋은 울림으로 돌아옵니다." }
+      ],
+      "마음": [
+        { summary: "스스로에게 엄격한 잣대를 잠시 내려놓고 오늘 해낸 일만 인정해 주세요.", todo: "잠들기 전 오늘 내가 잘 넘긴 일 1가지를 노트에 적기", basis: "일간의 피로도가 다소 쌓이는 날이므로 자기 비난 대신 충분한 휴식이 우선입니다." },
+        { summary: "머릿속 복잡한 걱정을 종이 위에 꺼내 놓는 것만으로도 무게가 반으로 줄어듭니다.", todo: "지금 머릿속에 맴도는 생각 3가지를 메모장에 그대로 적어보기", basis: "수(水) 기운이 깊어 생각이 꼬리를 물기 쉬우니 외부로 시각화해 비워내는 것이 좋습니다." }
+      ]
+    };
+
+    // 4. 12지신(띠) 데이터
+    const ANIMALS = [
+      { id: "rat", name: "쥐띠", emoji: "🐭", summary: "작은 단서 하나가 막혔던 일의 실마리를 풀어주는 날입니다.", todo: "미뤄둔 메모나 메시지함을 열어 놓친 연락 확인하기", basis: "자(子)의 기운은 민첩한 관찰력을 뜻합니다. 세세한 부분을 살필수록 유리합니다." },
+      { id: "ox", name: "소띠", emoji: "🐮", summary: "서두르지 않고 묵묵히 제 페이스를 지킬 때 가장 단단한 결과가 쌓입니다.", todo: "오늘 루틴 중 가장 기본이 되는 일 1가지를 정시에 실행하기", basis: "축(丑)의 기운은 꾸준함과 지구력을 상징합니다. 속도보다 방향의 일관성이 빛납니다." },
+      { id: "tiger", name: "범띠", emoji: "🐯", summary: "결단력이 살아나는 날이지만, 한 번 더 확인한 뒤 움직이면 실수가 없습니다.", todo: "중요한 결정을 내리기 전 장점과 리스크를 각 1줄씩 적어보기", basis: "인(寅)의 기운은 추진력을 북돋웁니다. 에너지가 강한 만큼 호흡을 고르면 완성도가 높아집니다." },
+      { id: "rabbit", name: "토끼띠", emoji: "🐰", summary: "주변의 분위기를 부드럽게 조율하는 감각이 돋보이는 하루입니다.", todo: "함께 일하는 사람에게 가벼운 인사나 칭찬 한마디 건네기", basis: "묘(卯)의 기운은 유연함과 소통을 뜻합니다. 부드러운 태도가 의외의 도움을 부릅니다." },
+      { id: "dragon", name: "용띠", emoji: "🐲", summary: "큰 그림을 그리되 오늘 당장 실행할 작은 첫 단추에 집중해 보세요.", todo: "이번 주 목표 중 오늘 15분 안에 착수할 수 있는 작업 시작하기", basis: "진(辰)의 기운은 이상과 변화를 품고 있습니다. 현실적인 첫걸음이 아이디어를 살립니다." },
+      { id: "snake", name: "뱀띠", emoji: "🐍", summary: "겉으로 드러난 말보다 그 이면의 맥락을 차분히 읽을 수 있는 날입니다.", todo: "복잡한 사안일수록 핵심 질문 1가지만 추려서 정리해 보기", basis: "사(巳)의 기운은 통찰과 집중을 의미합니다. 불필요한 소음을 줄일수록 판단이 선명해집니다." },
+      { id: "horse", name: "말띠", emoji: "🐴", summary: "움직임이 활발해지는 만큼 에너지 분배를 잘해야 오후까지 지치지 않습니다.", todo: "일정 사이에 10분 이상의 빈 시간을 의도적으로 확보하기", basis: "오(午)의 기운은 역동성을 높입니다. 열정을 쏟을 곳과 쉴 곳을 구분하는 지혜가 필요합니다." },
+      { id: "sheep", name: "양띠", emoji: "🐑", summary: "타인의 기준에 맞추느라 소진된 마음을 따뜻하게 돌봐주어야 할 때입니다.", todo: "내가 좋아하는 따뜻한 차나 음료 한 잔을 천천히 마시기", basis: "미(未)의 기운은 배려와 온화함을 상징합니다. 타인만큼 나 자신에게도 너그러워지세요." },
+      { id: "monkey", name: "원숭이띠", emoji: "🐵", summary: "유연한 발상 전환으로 까다로운 문제를 의외로 가볍게 풀 수 있습니다.", todo: "늘 하던 방식 대신 조금 더 단순한 작업 순서 1가지 시도하기", basis: "신(申)의 기운은 재치와 응용력을 뜻합니다. 고정관념을 살짝 비틀면 해법이 보입니다." },
+      { id: "rooster", name: "닭띠", emoji: "🐔", summary: "흩어져 있던 일정과 생각을 깔끔하게 정돈하기에 더없이 좋은 날입니다.", todo: "내일 오전 일정을 미리 확인하고 준비물 챙겨두기", basis: "유(酉)의 기운은 정확성과 마무리를 의미합니다. 깔끔한 정리가 내일의 여유를 만듭니다." },
+      { id: "dog", name: "개띠", emoji: "🐶", summary: "신뢰를 지키는 꾸준한 태도가 주변 사람들에게 든든한 안도감을 줍니다.", todo: "약속된 시간보다 5분 일찍 도착하거나 미리 진행 상황 공유하기", basis: "술(戌)의 기운은 신의와 책임을 뜻합니다. 묵묵히 지킨 약속이 좋은 평판으로 이어집니다." },
+      { id: "pig", name: "돼지띠", emoji: "🐷", summary: "억지로 애쓰기보다 흘러가는 흐름을 수용할 때 마음이 한결 가벼워집니다.", todo: "오늘 하루 감사했거나 다행이었던 일 1가지 떠올리기", basis: "해(亥)의 기운은 포용과 마무리를 상징합니다. 마음을 비울수록 새로운 기운이 채워집니다." }
+    ];
+
+    // 5. 12별자리 데이터
+    const STARS = [
+      { id: "aries", name: "양자리", date: "3.21~4.19", summary: "망설이던 일에 작은 불씨를 지피기에 좋은 날입니다. 시작이 반입니다.", todo: "미뤄둔 일 중 가장 쉬운 첫 단계 5분만 실행하기", basis: "불의 기운이 활성화되어 주저함을 걷어내고 행동을 이끌어내는 배치입니다." },
+      { id: "taurus", name: "황소자리", date: "4.20~5.20", summary: "오감의 안정이 곧 마음의 평온으로 이어집니다. 익숙한 리듬을 지키세요.", todo: "식사 시간을 거르지 않고 천천히 음미하며 먹기", basis: "땅의 기운이 견고하게 자리 잡아 물리적 안정과 꾸준한 페이스가 힘을 발휘합니다." },
+      { id: "gemini", name: "쌍둥이자리", date: "5.21~6.21", summary: "가벼운 대화 속에서 뜻밖의 유용한 정보나 영감을 얻게 됩니다.", todo: "관심 있는 분야의 짧은 글이나 아티클 1편 읽어보기", basis: "공기의 기운이 호기심과 소통을 자극해 새로운 관점을 받아들이기 좋은 날입니다." },
+      { id: "cancer", name: "게자리", date: "6.22~7.22", summary: "외부의 소음에서 한 발 물러나 나만의 안전한 공간을 정돈할 때입니다.", todo: "퇴근 후 조명과 실내 온도를 편안하게 맞추고 휴식하기", basis: "물의 기운이 내면의 감수성을 높이는 시기이므로 정서적 충전이 우선입니다." },
+      { id: "leo", name: "사자자리", date: "7.23~8.22", summary: "내가 가진 강점을 숨기지 않고 담백하게 드러낼 때 자연스럽게 인정받습니다.", todo: "오늘 내가 잘 처리한 일의 결과를 스스로 기록해 두기", basis: "태양의 에너지가 자신감을 비추어 주체적인 태도가 긍정적인 반응을 이끕니다." },
+      { id: "virgo", name: "처녀자리", date: "8.23~9.22", summary: "복잡하게 얽힌 과제를 작은 단위로 쪼개면 훨씬 수월하게 해결됩니다.", todo: "오늘 할 일 목록을 3개 이하로 줄여서 우선순위 매기기", basis: "분석적인 시선이 또렷해지는 날로, 세밀한 점검이 불필요한 시행착오를 줄입니다." },
+      { id: "libra", name: "천칭자리", date: "9.23~10.22", summary: "한쪽으로 치우친 균형을 바로잡고 나와 타인 사이의 적정 거리를 찾을 때입니다.", todo: "무리한 부탁에는 정중하지만 분명하게 선 긋기", basis: "조화와 균형을 추구하는 별의 배치가 관계의 적정선을 다시 설정하도록 돕습니다." },
+      { id: "scorpio", name: "전갈자리", date: "10.23~11.22", summary: "산만한 관심을 거두고 가장 본질적인 한 가지에 깊이 몰입하기 좋은 날입니다.", todo: "알림을 30분간 끄고 한 가지 작업에만 집중하기", basis: "깊은 통찰의 기운이 머물러 표면적인 현상 너머의 핵심을 꿰뚫어 볼 수 있습니다." },
+      { id: "sagittarius", name: "사수자리", date: "11.23~12.21", summary: "답답한 일상에서 벗어나 시야를 조금만 넓히면 새로운 선택지가 보입니다.", todo: "평소 걷던 길과 다른 골목이나 산책로로 10분 걸어보기", basis: "확장의 기운이 작용해 익숙한 틀을 벗어난 시도가 기분 좋은 환기를 가져옵니다." },
+      { id: "capricorn", name: "염소자리", date: "12.22~1.19", summary: "단기적인 성과보다 긴 호흡으로 쌓아온 실력이 빛을 발하는 하루입니다.", todo: "이번 분기 또는 올해 세운 장기 계획의 현재 위치 점검하기", basis: "현실 감각과 책임감이 단단해지는 시기로, 차분한 실행이 신뢰를 쌓습니다." },
+      { id: "aquarius", name: "물병자리", date: "1.20~2.18", summary: "남들과 조금 다른 나만의 방식을 믿고 밀고 나가도 괜찮은 날입니다.", todo: "기존 관행 중 비효율적이라 느꼈던 부분 1가지 개선해 보기", basis: "독립적인 사고가 빛나는 배치로, 객관적인 시선이 문제 해결의 열쇠가 됩니다." },
+      { id: "pisces", name: "물고기자리", date: "2.19~3.20", summary: "논리적으로 따지기보다 마음이 편안해지는 방향을 선택해도 좋습니다.", todo: "좋아하는 음악을 들으며 하루의 긴장을 천천히 풀어주기", basis: "직관과 공감이 깊어지는 날이므로 감정의 흐름을 억누르지 말고 자연스럽게 흘려보내세요." }
+    ];
+
+    // 6. 타로 카드 풀 (메이저 아르카나 기반 자기성찰 해석)
+    const TAROT_POOL = [
+      { name: "0. 광대", keyword: "가벼운 시작", summary: "완벽한 준비보다 가벼운 호기심으로 첫발을 내딛기에 좋은 날입니다.", todo: "부담 없이 시도해 볼 수 있는 작은 일 1가지 바로 실행하기", basis: "광대 카드는 백지 상태의 가능성을 뜻합니다. 실패에 대한 두려움을 내려놓을 때 길이 열립니다." },
+      { name: "I. 마법사", keyword: "주도적 실행", summary: "필요한 도구는 이미 당신의 손안에 있습니다. 지금 가진 것으로 시작하세요.", todo: "오늘 활용할 수 있는 나의 강점이나 도구 1가지 적어보기", basis: "마법사는 창의적 실행력을 상징합니다. 외부 조건을 탓하기보다 현재 자원을 조합할 때입니다." },
+      { id: "II. 여사제", keyword: "고요한 직관", summary: "서둘러 답을 내리기보다 한 걸음 물러나 상황을 관조할 때 진실이 보입니다.", todo: "소음을 줄이고 10분간 조용히 내 생각 정리하기", basis: "여사제는 내면의 지혜와 침묵을 뜻합니다. 말수를 줄이고 관찰에 집중하면 답이 떠오릅니다." },
+      { id: "III. 여황제", keyword: "풍요와 돌봄", summary: "스스로를 다그치기보다 따뜻하게 돌보고 일상의 온기를 채워야 할 때입니다.", todo: "나를 위한 건강한 식사나 휴식 시간 온전히 챙기기", basis: "여황제는 성숙한 돌봄과 여유를 상징합니다. 내 마음이 넉넉해야 주변도 살필 수 있습니다." },
+      { id: "IV. 황제", keyword: "질서와 기준", summary: "흔들리는 원칙을 바로 세우고 감정이 아닌 명확한 기준으로 판단할 날입니다.", todo: "오늘 반드시 지킬 나만의 원칙 1가지를 정해 실천하기", basis: "황제는 구조와 책임감을 뜻합니다. 흐트러진 일정과 우선순위를 단단히 고정할 타이밍입니다." },
+      { id: "VI. 연인", keyword: "진심의 선택", summary: "타인의 시선이 아니라 내 마음이 진짜로 동의하는 선택을 내려야 합니다.", todo: "갈등되는 선택지 중 내 가치관에 더 가까운 쪽 고르기", basis: "연인 카드는 조화와 주체적 선택을 의미합니다. 진심이 담긴 결정은 후회를 남기지 않습니다." },
+      { id: "VII. 전차", keyword: "집중과 돌파", summary: "망설임을 거두고 정해진 목표를 향해 에너지를 한곳으로 모을 때입니다.", todo: "가장 중요한 과제 1개를 정해 끝까지 밀어붙이기", basis: "전차는 의지력과 추진력을 상징합니다. 상반된 마음을 다잡고 방향을 고정하면 돌파구가 열립니다." },
+      { id: "IX. 은둔자", keyword: "깊은 성찰", summary: "바깥의 인정을 구하기보다 내면의 등불을 켜고 스스로에게 질문할 시간입니다.", todo: "잠시 혼자만의 시간을 갖고 요즘 가장 중요한 가치 돌아보기", basis: "은둔자는 고독 속의 성찰을 뜻합니다. 속도를 멈추고 내면을 비출 때 진짜 방향이 선명해집니다." },
+      { id: "X. 운명의 수레바퀴", keyword: "흐름의 전환", summary: "내가 통제할 수 없는 변화의 흐름을 유연하게 받아들일 때 기회가 옵니다.", todo: "예상과 다르게 흘러가는 일에 불평 대신 대안 1가지 찾기", basis: "수레바퀴는 순환과 전환점을 의미합니다. 변화에 저항하기보다 흐름 위에 올라타는 지혜가 필요합니다." },
+      { id: "XIV. 절제", keyword: "균형과 조화", summary: "극단적인 선택을 피하고 서로 다른 요소들을 부드럽게 조율할 때입니다.", todo: "일과 휴식, 지출과 저축 사이의 균형점 점검하기", basis: "절제는 중용과 조화를 상징합니다. 한쪽으로 치우친 에너지를 가운데로 모으면 안정이 찾아옵니다." },
+      { id: "XVII. 별", keyword: "차분한 희망", summary: "당장 눈에 보이는 성과가 작더라도 지금 걷는 길의 방향을 믿어도 좋습니다.", todo: "내가 바라는 긍정적인 상태를 한 문장으로 적어보기", basis: "별 카드는 치유와 맑은 희망을 뜻합니다. 조급함을 내려놓으면 잔잔한 평온이 스며듭니다." },
+      { id: "XIX. 태양", keyword: "명료한 활력", summary: "숨기거나 계산하지 않고 솔직하고 밝은 태도로 임할 때 좋은 기운이 모입니다.", todo: "고마운 사람에게 밝은 인사와 긍정적인 피드백 전하기", basis: "태양은 명쾌함과 생명력을 상징합니다. 있는 그대로의 진솔함이 가장 강력한 힘이 됩니다." }
+    ];
+
+    // 상태 관리
+    const state = {
+      activeTab: 'saju',
+      sajuTopic: '전체',
+      tarotCards: [],
+      tarotSelectedIdx: null,
+      lastResultText: ''
+    };
+
+    // DOM 참조
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    const hookText = document.getElementById('hookText');
+    const resultBox = document.getElementById('resultBox');
+    const moreDetails = document.getElementById('moreDetails');
+
+    // 다크 모드 토글
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        themeLabel.textContent = '다크';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeLabel.textContent = '라이트';
+      }
+    });
+
+    // 날짜 셀렉트 초기화 (30~50대 중심 1965~2005 기본, 전체 1950~2010)
+    function initDateSelects() {
+      const yearSel = document.getElementById('birthYear');
+      const monthSel = document.getElementById('birthMonth');
+      const daySel = document.getElementById('birthDay');
+
+      for (let y = 1950; y <= 2010; y++) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = `${y}년`;
+        if (y === 1982) opt.selected = true;
+        yearSel.appendChild(opt);
+      }
+
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = `${m}월`;
+        if (m === 5) opt.selected = true;
+        monthSel.appendChild(opt);
+      }
+
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d}일`;
+        if (d === 15) opt.selected = true;
+        daySel.appendChild(opt);
+      }
+    }
+
+    // 오늘 날짜 기반 결정적 시드 생성 (같은 날 같은 선택 시 일관된 결과 제공)
+    function getDailySeed(extraStr) {
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}-${extraStr}`;
+      let hash = 0;
+      for (let i = 0; i < dateStr.length; i++) {
+        hash = ((hash << 5) - hash) + dateStr.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    // 결과 렌더링 공통 함수
+    function renderResult({ tag, summary, quoteIdx, todo, basisTitle, basisDesc }) {
+      const q = QUOTES[quoteIdx % QUOTES.length];
+      document.getElementById('resTag').textContent = tag;
+      document.getElementById('resSummary').textContent = summary;
+      document.getElementById('resQuote').textContent = `“${q.text}”`;
+      document.getElementById('resSource').textContent = `— 글반장 아카이브 · ${q.source}`;
+      document.getElementById('resTodo').textContent = todo;
+      document.getElementById('detailBasisTitle').textContent = basisTitle;
+      document.getElementById('detailBasisDesc').textContent = basisDesc;
+      document.getElementById('detailOppositeQuote').textContent = q.opposite;
+
+      moreDetails.removeAttribute('open');
+      resultBox.classList.add('visible');
+
+      state.lastResultText = `[글반장 오늘의 운세 · ${tag}]\n${summary}\n\n“${q.text}” (${q.source})\n\n오늘 할 일: ${todo}`;
+
+      setTimeout(() => {
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+
+    // 탭 전환
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        panels.forEach(p => p.classList.remove('active'));
+        document.getElementById(`panel-${target}`).classList.add('active');
+
+        hookText.textContent = HOOKS[target];
+        resultBox.classList.remove('visible');
+      });
+    });
+
+    // 1. 사주 이벤트
+    document.querySelectorAll('#sajuChips .chip-btn').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#sajuChips .chip-btn').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.sajuTopic = chip.dataset.topic;
+      });
+    });
+
+    document.getElementById('sajuSubmit').addEventListener('click', () => {
+      const y = document.getElementById('birthYear').value;
+      const m = document.getElementById('birthMonth').value;
+      const d = document.getElementById('birthDay').value;
+      const t = document.getElementById('birthTime').value;
+      const topic = state.sajuTopic;
+
+      const seed = getDailySeed(`saju-${y}-${m}-${d}-${t}-${topic}`);
+      const list = SajuTopics[topic];
+      const item = list[seed % list.length];
+      const quoteIdx = (seed + topic.charCodeAt(0)) % QUOTES.length;
+
+      renderResult({
+        tag: `사주 · ${topic} (${y}.${m}.${d})`,
+        summary: item.summary,
+        quoteIdx,
+        todo: item.todo,
+        basisTitle: "오행 · 일진 흐름 해설",
+        basisDesc: item.basis
+      });
+    });
+
+    // 2. 띠 그리드 렌더링 및 이벤트
+    function initAnimals() {
+      const grid = document.getElementById('animalGrid');
+      ANIMALS.forEach((animal, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'animal-btn';
+        btn.innerHTML = `<span class="emoji">${animal.emoji}</span><span class="name">${animal.name}</span>`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const seed = getDailySeed(`zodiac-${animal.id}`);
+          // 띠별로 겹치지 않도록 고유 오프셋 적용
+          const quoteIdx = (seed + idx * 3) % QUOTES.length;
+
+          renderResult({
+            tag: `오늘의 띠 · ${animal.name}`,
+            summary: animal.summary,
+            quoteIdx,
+            todo: animal.todo,
+            basisTitle: `${animal.name} 일진 풀이`,
+            basisDesc: animal.basis
+          });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // 3. 별자리 그리드 렌더링 및 이벤트
+    function initStars() {
+      const grid = document.getElementById('starGrid');
+      STARS.forEach((star, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-btn';
+        btn.innerHTML = `<span class="star-name">${star.name}</span><span class="star-date">${star.date}</span>`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const seed = getDailySeed(`star-${star.id}`);
+          const quoteIdx = (seed + idx * 3 + 1) % QUOTES.length;
+
+          renderResult({
+            tag: `별자리 · ${star.name}`,
+            summary: star.summary,
+            quoteIdx,
+            todo: star.todo,
+            basisTitle: `${star.name} (${star.date}) 배치 해설`,
+            basisDesc: star.basis
+          });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // 4. 타로 5장 덱 생성 및 뒤집기
+    function setupTarotDeck() {
+      const deckEl = document.getElementById('tarotDeck');
+      const hintEl = document.getElementById('tarotHint');
+      deckEl.innerHTML = '';
+      state.tarotSelectedIdx = null;
+      hintEl.textContent = '마음이 끌리는 카드 1장을 눌러주세요.';
+
+      // 셔플 후 5장 추출
+      const shuffled = [...TAROT_POOL].sort(() => Math.random() - 0.5).slice(0, 5);
+      state.tarotCards = shuffled;
+
+      shuffled.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tarot-card';
+        btn.setAttribute('aria-label', `${idx + 1}번째 타로 카드`);
+        btn.innerHTML = `<span class="card-mark">✦</span>`;
+
+        btn.addEventListener('click', () => {
+          if (state.tarotSelectedIdx !== null) return;
+          state.tarotSelectedIdx = idx;
+
+          const allCards = deckEl.querySelectorAll('.tarot-card');
+          allCards.forEach((c, i) => {
+            if (i === idx) {
+              c.classList.add('flipped');
+              c.innerHTML = `<span class="card-mark">${card.name.replace('. ', '.<br>')}</span>`;
+            } else {
+              c.classList.add('dimmed');
+            }
+          });
+
+          hintEl.textContent = `선택한 카드: ${card.name} (${card.keyword})`;
+
+          const tarotIdx = TAROT_POOL.findIndex(t => t.name === card.name);
+          const seed = getDailySeed(`tarot-${card.name}`);
+          const quoteIdx = (seed + tarotIdx * 3 + 2) % QUOTES.length;
+
+          renderResult({
+            tag: `타로 · ${card.name} (${card.keyword})`,
+            summary: card.summary,
+            quoteIdx,
+            todo: card.todo,
+            basisTitle: `${card.name} 카드 상징 해설`,
+            basisDesc: card.basis
+          });
+        });
+
+        deckEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('tarotReset').addEventListener('click', () => {
+      resultBox.classList.remove('visible');
+      setupTarotDeck();
+    });
+
+    // 토스트 알림
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // 복사 & 공유
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!state.lastResultText) return;
+      try {
+        await navigator.clipboard.writeText(state.lastResultText);
+        showToast('오늘의 운세와 문장을 복사했습니다.');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = state.lastResultText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('오늘의 운세와 문장을 복사했습니다.');
+      }
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (!state.lastResultText) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: '글반장 오늘의 문장 운세',
+            text: state.lastResultText
+          });
+        } catch (err) {
+          // 사용자 취소 시 무시
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(state.lastResultText);
+          showToast('공유용 텍스트가 클립보드에 복사되었습니다.');
+        } catch (e) {
+          showToast('복사 버튼을 눌러 텍스트를 공유해 주세요.');
+        }
+      }
+    });
+
+    // 초기 실행
+    initDateSelects();
+    initAnimals();
+    initStars();
+    setupTarotDeck();
+  </script>
+</body>
+</html>
