@@ -78,11 +78,12 @@ function shareOut(cfg){
   } else copyText(txt, '공유 문구를 복사했습니다');
 }
 
-function quoteBox(q, label){
+function quoteBox(q, label, why){
   if(!q) return '';
   return '<div class="qbox">' +
     '<p class="qtext">' + esc(q[1]) + '</p>' +
     '<p class="qmeta">— ' + esc(q[2]) + ' · No.' + q[0] + (label ? ' · ' + esc(label) : '') + '</p>' +
+    (why ? '<p class="qwhy">이 문장을 고른 이유 · ' + why + '</p>' : '') +
     '<div class="qacts">' +
       '<button class="btn" type="button" data-act="' + (label ? 'opp' : 'quote') + '">문장 복사</button>' +
       '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
@@ -102,7 +103,7 @@ function resultHTML(cfg){
   if(cfg.situRow) h += cfg.situRow;
   h += '<p class="headline">' + esc(cfg.headline) + '</p>';
   h += '<p class="axisline">오늘의 축 · <b>' + esc(pairName(cfg.axis, cfg.pole)) + '</b>' + (cfg.note ? ' · ' + esc(cfg.note) : '') + '</p>';
-  h += quoteBox(cfg.quote, '');
+  h += quoteBox(cfg.quote, '', cfg.reason || '');
   h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(cfg.action) + '</p></div>';
   h += '<div class="share">' +
          '<button class="btn primary" type="button" data-act="share">오늘의 문장 공유</button>' +
@@ -221,6 +222,7 @@ function renderSaju(profile, scroll){
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
     note: '오늘 십신 ' + set.god,
+    reason: esc(set.god) + ' → <b>' + esc(axisName) + '</b> 쪽에서 골랐습니다.',
     quote: set.empathy,
     action: set.action,
     opposite: opposite,
@@ -300,6 +302,7 @@ function renderTti(i, scroll){
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
     note: TTI[i] + '띠 · ' + EL_NAME[ZHI_EL[i]] + ' 기운',
+    reason: esc(TTI[i]) + '띠의 기질 → <b>' + esc(pairName(axis, pole)) + '</b> 쪽에서 골랐습니다.',
     quote: q,
     action: ACTIONS[axis][pole],
     opposite: oq,
@@ -367,6 +370,7 @@ function renderZod(i, scroll){
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
     note: z.n + ' · ' + z.range,
+    reason: esc(z.n) + '의 기질 「' + esc(z.t) + '」 → <b>' + esc(pairName(axis, pole)) + '</b> 쪽에서 골랐습니다.',
     quote: q,
     action: ACTIONS[axis][pole],
     opposite: oq,
@@ -421,10 +425,13 @@ function buildTarot(){
       '<div class="face back"><span class="mk">✦</span><span class="bk">글반장</span></div>' +
       '<div class="face front" aria-hidden="true"><span class="em" aria-hidden="true">' + c.em + '</span><span class="nm">' + esc(c.n) + '</span></div>' +
       '</div>';
+    b.classList.add('deal');
+    b.style.animationDelay = (pos * 80) + 'ms';
     b.addEventListener('click', function(){
       if(b.classList.contains('flip')) return;
       [].forEach.call(box.querySelectorAll('.tcard'), function(x){ if(x !== b) x.classList.add('dim'); });
-      b.classList.add('flip');
+      b.classList.add('flip', 'chosen');
+      try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
       var fr = b.querySelector('.face.front'); if(fr) fr.removeAttribute('aria-hidden');
       setTimeout(function(){ renderTarot(c, pos, true); }, 260);
     });
@@ -446,6 +453,7 @@ function renderTarot(c, pos, scroll){
     headline: c.line,
     axis: c.axis, pole: c.pole,
     note: '',
+    reason: '카드 「' + esc(c.n) + '」의 결 → <b>' + esc(pairName(c.axis, c.pole)) + '</b> 쪽에서 골랐습니다.',
     quote: q,
     action: ACTIONS[c.axis][c.pole],
     opposite: oq,
@@ -583,7 +591,7 @@ el('go').addEventListener('click', function(){
 
 /* 다시 뽑기 */
 el('tRedraw').addEventListener('click', function(){
-  [].forEach.call(el('tCards').querySelectorAll('.tcard'), function(x){ x.classList.remove('flip','dim'); });
+  [].forEach.call(el('tCards').querySelectorAll('.tcard'), function(x){ x.classList.remove('flip','dim','chosen'); });
   el('r-tarot').hidden = true;
   el('r-tarot').innerHTML = '';
   window.scrollTo({ top: 0, behavior: 'smooth' });

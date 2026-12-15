@@ -161,7 +161,11 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-b
 .face.front{transform:rotateY(180deg);background:var(--card);border:1px solid var(--accent-line)}
 .face.front .em{font-size:26px;line-height:1}
 .face.front .nm{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--accent-ink)}
+.tcard{transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .tcard.dim{opacity:.5}
+.tcard.chosen{transform:translateY(-4px) scale(1.035)}
+@keyframes dealIn{from{opacity:0;transform:translateY(10px) rotate(-2.5deg)}to{opacity:1;transform:none}}
+.tcard.deal{animation:dealIn .45s cubic-bezier(.2,.7,.2,1) both}
 .tcard.dim .tinner{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .trow2{margin-top:14px;display:flex;gap:8px}
 .trow2 .btn{flex:1}
@@ -185,6 +189,8 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-b
 .qbox{margin-top:18px;padding:18px 16px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
 .qtext{margin:0;font-size:19px;line-height:1.68;letter-spacing:-.022em;font-weight:500;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .qmeta{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.qwhy{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.qwhy b{color:var(--accent-ink);font-weight:650}
 .qacts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .qacts .btn{height:40px;font-size:13.5px;border-radius:10px;padding:0 12px}
 
