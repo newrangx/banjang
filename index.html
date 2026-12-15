@@ -468,6 +468,12 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:30px 0 60px;colo
 .pin-bnrwrap{margin:16px auto 2px}
 .pin-bnrwrap .bnr{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
 .pin-bnrwrap .bnr img{max-height:220px;border-radius:16px}
+/* 배너 원본이 1920x300이라 그대로 넣으면 좌우가 비어 보인다 — 넓은 화면에서만 4:1로 잘라 채운다 */
+@media(min-width:641px){
+  .pin-bnrwrap .bnr{aspect-ratio:4/1}
+  .pin-bnrwrap .bnr a,.pin-bnrwrap .bnr picture{display:block;height:100%}
+  .pin-bnrwrap .bnr img{height:100%;max-height:none;object-fit:cover;object-position:center;border-radius:16px}
+}
 @media(max-width:640px){
   .pin-bnrwrap{margin:12px auto 0;padding:0 14px}
   .pin-bnrwrap .bnr,.pin-bnrwrap .bnr img{border-radius:13px}
