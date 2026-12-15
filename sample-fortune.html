@@ -111,7 +111,7 @@ h1 em{font-style:normal;color:var(--accent-ink)}
   -webkit-overflow-scrolling:touch;margin:0 -20px;padding:2px 20px 6px}
 .track::-webkit-scrollbar{display:none}
 .qcard{flex:0 0 86%;scroll-snap-align:center;border:1px solid var(--line);background:var(--card);border-radius:18px;
-  padding:22px 20px 18px;display:flex;flex-direction:column;min-height:250px}
+  padding:22px 20px 18px;display:flex;flex-direction:column;min-height:190px}
 .qcard .kind{font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:600}
 .qcard .kind i{font-style:normal;color:var(--accent-ink);margin-right:6px}
 .qcard blockquote{margin:12px 0 0;font-size:19px;line-height:1.66;letter-spacing:-.02em;font-weight:500;
@@ -119,12 +119,15 @@ h1 em{font-style:normal;color:var(--accent-ink)}
 .qcard .who{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .qcard .go{margin-top:auto;padding-top:16px;font-size:13px;color:var(--accent-ink);font-weight:600;
   display:inline-flex;align-items:center;gap:5px}
-.qcard.big{background:var(--accent-soft);border-color:var(--accent-line);justify-content:center}
-.qcard.big .han{font-size:44px;line-height:1;font-weight:700;color:var(--accent-ink);letter-spacing:-.02em}
-.qcard.big .han span{font-size:15px;font-weight:600;margin-left:8px;letter-spacing:0}
-.qcard.big p{margin:12px 0 0;font-size:15.5px;line-height:1.7;word-break:keep-all}
-.qcard.big .kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.qcard.big .kws span{font-size:11.5px;color:var(--accent-ink);background:var(--card);border:1px solid var(--accent-line);
+.elstrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--accent-line);
+  background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.elstrip .han{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--card);border:1px solid var(--accent-line);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--accent-ink)}
+.elstrip .et{flex:1 1 220px;min-width:0}
+.elstrip .et b{display:block;font-size:15.5px;font-weight:650;letter-spacing:-.02em}
+.elstrip .et span{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.elstrip .kws{display:flex;flex-wrap:wrap;gap:5px;flex:0 0 auto}
+.elstrip .kws span{font-size:11.5px;color:var(--accent-ink);background:var(--card);border:1px solid var(--accent-line);
   border-radius:999px;padding:3px 9px}
 .todo{margin:14px 0 0;border:1px dashed var(--accent-line);border-radius:16px;padding:15px 16px;background:var(--card)}
 .todo b{display:block;font-size:11.5px;color:var(--accent-ink);letter-spacing:.04em;margin-bottom:6px}
@@ -145,7 +148,7 @@ footer .fl a:hover{color:var(--accent-ink);border-color:var(--accent-line)}
 @media(min-width:880px){
   h1{font-size:34px}
   .track{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:visible;margin:0;padding:0}
-  .qcard{flex:1 1 auto;min-height:240px}
+  .qcard{flex:1 1 auto;min-height:200px}
   .dots,.swipehint{display:none}
   .elems{grid-template-columns:repeat(5,1fr);gap:10px}
   .el{padding:14px 8px}
@@ -168,7 +171,7 @@ footer .fl a:hover{color:var(--accent-ink);border-color:var(--accent-line)}
   .btn.solid{width:100%;flex:1 1 100%}
   .btn.ghostbtn{width:100%;flex:1 1 100%;height:46px}
   .track{margin:0 -14px;padding:2px 14px 6px}
-  .qcard{flex-basis:88%;padding:18px 16px 16px;min-height:230px}
+  .qcard{flex-basis:88%;padding:18px 16px 16px;min-height:190px}
   .qcard blockquote{font-size:17.5px}
   .res-head{flex-wrap:wrap}
   .res-head .sub{margin-left:0;width:100%;text-align:left}
@@ -222,6 +225,7 @@ footer .fl a:hover{color:var(--accent-ink);border-color:var(--accent-line)}
       <h2 id="res-title">오늘의 문장</h2>
       <div class="sub" id="res-sub"></div>
     </div>
+    <div class="elstrip" id="elstrip"></div>
     <div class="track" id="track"></div>
     <div class="dots" id="dots"></div>
     <p class="swipehint">옆으로 넘겨서 세 장을 봅니다</p>
@@ -350,14 +354,13 @@ function render(elName, rotate){
   var two = pickTwo(pool, seed);
   var opp = two[0].o || two[1].o;
 
+  docEl('elstrip').innerHTML = '<div class="han">'+e.han+'</div>'+
+    '<div class="et"><b>'+elName+' 기운 · '+e.kw[0]+'</b><span>'+e.line+'</span></div>'+
+    '<div class="kws">'+e.kw.map(function(k){return '<span>'+k+'</span>';}).join('')+'</div>';
   var cards = [];
-  cards.push('<article class="qcard big"><div class="kind"><i>1</i>기운 풀이</div>'+
-    '<div class="han" style="margin-top:14px">'+e.han+'<span>'+elName+'</span></div>'+
-    '<p>'+e.line+'</p>'+
-    '<div class="kws">'+e.kw.map(function(k){return '<span>'+k+'</span>';}).join('')+'</div></article>');
-  cards.push(qcard('2','기운에 맞는 문장', two[0]));
-  cards.push(qcard('3','같은 기운, 다른 각도', two[1]));
-  if (opp) cards.push(qcard('4','반대편 문장', opp));
+  cards.push(qcard('1','기운에 맞는 문장', two[0]));
+  cards.push(qcard('2','같은 기운, 다른 각도', two[1]));
+  if (opp) cards.push(qcard('3','반대편 문장', opp));
 
   docEl('track').innerHTML = cards.join('');
   docEl('todo-t').textContent = e.todo;
