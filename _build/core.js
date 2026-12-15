@@ -465,6 +465,7 @@ function luckOf(key, todayStr){
   var base = 'luck|' + key + '|' + todayStr;
   var hw = hash32(base+'|w'), hc = hash32(base+'|c'), hn = hash32(base+'|n');
   return { word: LUCK_WORDS[hw % LUCK_WORDS.length], color: LUCK_COLORS[hc % LUCK_COLORS.length], num: (hn % 99) + 1 };
+}
 
 /* ───────────────────────── 상황 태그 ───────────────────────── */
 var SITU_LABEL = { work:'일', money:'돈', relation:'관계', mind:'마음' };
