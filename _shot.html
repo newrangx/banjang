@@ -10,10 +10,10 @@
 var p = new URLSearchParams(location.search);
 var u = p.get('u') || 'index.html';
 var w = +(p.get('w') || 390), h = +(p.get('h') || 844), y = +(p.get('y') || 0);
-var act = p.get('act') || '';
+var act = p.get('act') || '', bust = p.get('p') || '';
 var f = document.getElementById('f');
 f.style.width = w + 'px'; f.style.height = h + 'px';
-f.src = './' + u;
+f.src = './' + u + (bust ? '?p=' + bust : '');
 f.addEventListener('load', function(){
   var win = f.contentWindow, doc = f.contentDocument;
   if (act) {
