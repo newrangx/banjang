@@ -557,3 +557,63 @@ function saveSeen(key, obj){
 }
 function daysBetween(d1, d2){ return Math.round((new Date(d2+'T00:00:00') - new Date(d1+'T00:00:00'))/DAY_MS); }
 
+
+function buildSet(profile, today, todayStr, situKey){
+  var p = profile.pillars;
+  var counts = elementCount(p);
+  var min = Math.min.apply(null, counts), max = Math.max.apply(null, counts);
+  var lack = counts.indexOf(min), excess = counts.indexOf(max);
+  var god = tenGod(p.day.stem, today.stem);
+  var rel = branchRelation(today.branch, p.day.branch);
+
+  var seed = hash32(profile.key + '|' + todayStr + '|' + (situKey || ''));
+  /* 오늘의 축은 상황과 무관하게 고정한다(상황은 문장만 다시 고른다) */
+  var axisSeed = hash32(profile.key + '|' + todayStr);
+  var sup = SUPPLY[lack], exc = EXCESS[excess], gax = GOD_AXIS[god];
+  var useExcess = (counts[excess] >= 3 && counts[lack] === 0);
+  var a1c = useExcess ? exc : sup;
+  var a1 = a1c[axisSeed % a1c.length];
+  var a2axis = gax[(axisSeed >>> 5) % gax.length];
+  if(a2axis === a1[0]) a2axis = gax[(gax.indexOf(a2axis) + 1) % gax.length];
+  var a2pole = (axisSeed >>> 9) % 2;
+
+  /* 최근 노출 쿨다운 */
+  var store = seenStore(profile.key);
+  var seen30 = {}, seen7 = {};
+  Object.keys(store).forEach(function(dt){
+    var gap = daysBetween(dt, todayStr);
+    if(gap <= 0) return;
+    if(gap <= 30) store[dt].forEach(function(n){ seen30[n] = 1; });
+    if(gap <= 7) store[dt].forEach(function(n){ seen7[n] = 1; });
+  });
+
+  var tags = situTags(situKey);
+  var opts = { seen30: seen30, seen7: seen7, tags: tags, lack: lack };
+
+  var empathy = chooseQuote(a1[0], a1[1], seed + 11, opts);
+  var avoid = empathy ? [empathy[0]] : [];
+  var complement = chooseQuote(a2axis, a2pole, seed + 23, {
+    seen30: seen30, seen7: seen7, tags: tags, lack: lack, avoid: avoid
+  });
+  if(!complement) complement = chooseQuote(a1[0], 1 - a1[1], seed + 29, { seen30: seen30, seen7: seen7, tags: tags, lack: lack, avoid: avoid });
+  if(complement) avoid.push(complement[0]);
+  var opposite = chooseQuote(a1[0], 1 - a1[1], seed + 37, {
+    seen30: seen30, seen7: seen7, tags: tags, lack: lack, avoid: avoid, maxLen: 220
+  });
+  if(!opposite) opposite = chooseQuote(a1[0], 1 - a1[1], seed + 41, { maxLen: 4000, minRel: 0, avoid: avoid });
+
+  var picked = [empathy, complement, opposite].filter(Boolean);
+  if(picked.length){
+    var dayNums = picked.map(function(x){ return x[0]; }).concat(store[todayStr] || []);
+    store[todayStr] = dayNums.filter(function(n, i){ return dayNums.indexOf(n) === i; });
+    Object.keys(store).forEach(function(dt){ if(daysBetween(dt, todayStr) > 30) delete store[dt]; });
+    saveSeen(profile.key, store);
+  }
+
+  return {
+    counts: counts, lack: lack, excess: excess, god: god, rel: rel,
+    useExcess: useExcess, a1: a1, a2axis: a2axis, a2pole: a2pole,
+    empathy: empathy, complement: complement, opposite: opposite,
+    action: ACTIONS[a1[0]][a1[1]]
+  };
+}
