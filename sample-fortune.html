@@ -1658,26 +1658,34 @@ function buildTarotMulti(){
   });
   updateFlipAll();
 }
-function flipMultiCard(pos){
+function flipMultiCard(pos, silent){
   var b = el('tSlots').querySelector('.tcard[data-pos="' + pos + '"]');
   if(!b || b.classList.contains('flip') || TSTATE.flipped[pos]) return;
   var c = TAROT[TSTATE.multiCards[pos]];
   TSTATE.flipped[pos] = true;
   revealTcard(b, c);
-  try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+  try{ if(navigator.vibrate && !silent) navigator.vibrate(10); }catch(e){}
   updateFlipAll();
+  if(silent) return;
   setTimeout(function(){
-    renderMultiRead(pos);
+    renderMultiRead();
     var art = el('tReadMulti').querySelector('.tdetail[data-pos="' + pos + '"]');
     if(art && art.scrollIntoView) art.scrollIntoView({ behavior:'smooth', block:'start' });
   }, 420);
 }
 function flipAllTarot(){
-  for(var i = 0; i < TSTATE.count; i++){
+  var total = TSTATE.count;
+  for(var i = 0; i < total; i++){
     if(!TSTATE.flipped[i]){
-      setTimeout((function(pos){ return function(){ flipMultiCard(pos); }; })(i), i * 120);
+      setTimeout((function(pos){ return function(){ flipMultiCard(pos, true); }; })(i), i * 110);
     }
   }
+  /* 한 번에 뒤집을 때는 카드가 다 뒤집힌 뒤 첫 번째 해석부터 보여 준다 */
+  setTimeout(function(){
+    renderMultiRead();
+    var art = el('tReadMulti').querySelector('.tdetail');
+    if(art && art.scrollIntoView) art.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, total * 110 + 320);
 }
 function updateFlipAll(){
   var btn = el('tFlipAll');
