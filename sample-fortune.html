@@ -36,7 +36,7 @@
   --on-accent:#FFFFFF;
   --header-bg:rgba(244,246,248,.88); --bar-bg:rgba(244,246,248,.94);
   --shadow:0 1px 2px rgba(25,31,40,.06); --focus:rgba(12,100,75,.20);
-  --cardback-a:#0C644B; --cardback-b:#06301F;
+  --cardback-a:#0C644B; --cardback-b:#06301F; --tgold:#D9B56C;
 }
 [data-theme="dark"]{
   color-scheme:dark;
@@ -47,7 +47,7 @@
   --on-accent:#FFFFFF;
   --header-bg:rgba(11,15,20,.76); --bar-bg:rgba(11,15,20,.88);
   --shadow:0 1px 2px rgba(0,0,0,.5); --focus:rgba(16,127,95,.30);
-  --cardback-a:#107F5F; --cardback-b:#0A3E30;
+  --cardback-a:#107F5F; --cardback-b:#0A3E30; --tgold:#E2C283;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -157,28 +157,67 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-b
 .pickbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
 
 /* 타로 */
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center}
-.tcard{position:relative;width:100%;aspect-ratio:5/8;border-radius:14px;perspective:900px;padding:0;background:none}
-.tinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.tsegs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tseg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.tseg button{height:40px;padding:0 16px;border-radius:999px;font-size:14.5px;font-weight:650;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.tseg button:hover{color:var(--text)}
+.tseg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow)}
+.tseg-sub button{height:36px;padding:0 13px;font-size:13.5px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tcard{position:relative;width:100%;aspect-ratio:3/5;border-radius:10px;perspective:800px;padding:0;background:none;
+  transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.tinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.25,.8,.3,1)}
 .tcard.flip .tinner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;text-align:center;padding:6px}
-.face.back{background:linear-gradient(158deg,var(--cardback-a),var(--cardback-b));border:1px solid rgba(255,255,255,.18);color:#fff}
-.face.back .mk{font-size:30px;line-height:1;opacity:.92}
-.face.back .bk{font-size:10.5px;letter-spacing:.14em;opacity:.7}
-.face.back::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.22);border-radius:9px}
-.face.front{transform:rotateY(180deg);background:var(--card);border:1px solid var(--accent-line)}
-.face.front .em{font-size:26px;line-height:1}
-.face.front .nm{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--accent-ink)}
-.tcard{transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.tcard.dim{opacity:.5}
-.tcard.chosen{transform:translateY(-4px) scale(1.035)}
-@keyframes dealIn{from{opacity:0;transform:translateY(10px) rotate(-2.5deg)}to{opacity:1;transform:none}}
-.tcard.deal{animation:dealIn .45s cubic-bezier(.2,.7,.2,1) both}
-.tcard.dim .tinner{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.face{position:absolute;inset:0;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{background:linear-gradient(158deg,var(--cardback-a),var(--cardback-b));border:1px solid rgba(217,181,108,.55);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.face.back::after{content:"";position:absolute;inset:0;border-radius:10px;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.12),transparent 60%)}
+.face.back .bartsvg{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--tgold)}
+.face.front{transform:rotateY(180deg);background:#EDE6D6;border:1px solid rgba(217,181,108,.6)}
+.face.front img{display:block;width:100%;height:100%;object-fit:cover}
+[data-theme="dark"] .face.front img,[data-theme="dark"] .tdimg img{filter:brightness(.9) contrast(1.06)}
+.tcard.dim{opacity:.32;transform:scale(.96)}
+.tcard.chosen{transform:translateY(-4px) scale(1.04);z-index:2}
+.tcard:not(.flip):hover .tinner{transform:translateY(-2px)}
+.tcard:not(.flip):active .tinner{transform:scale(.97)}
+@keyframes dealIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tcard.deal{animation:dealIn .4s cubic-bezier(.2,.7,.2,1) backwards}
 .trow2{margin-top:14px;display:flex;gap:8px}
 .trow2 .btn{flex:1}
 .tip{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.tslots{display:grid;gap:8px;margin-top:4px}
+.tslots.n3{grid-template-columns:repeat(3,1fr);gap:10px}
+.tslots.n5{grid-template-columns:repeat(5,1fr);gap:6px}
+.tslot{min-width:0}
+.tslot .tlabel{display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:2.7em;margin-bottom:6px;
+  font-size:11.5px;font-weight:650;color:var(--muted);letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.tslots.n5 .tlabel{font-size:10px;min-height:2.9em}
+.tread{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.tread:empty{display:none}
+.tdetail{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);scroll-margin-top:120px}
+.tdtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tdpos{font-size:12.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.tdnum{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.tdimg{width:min(58%,210px);margin:0 auto;border-radius:12px;overflow:hidden;background:#EDE6D6;
+  border:1px solid rgba(217,181,108,.55);box-shadow:0 5px 16px rgba(0,0,0,.14)}
+.tdetail.compact .tdimg{width:min(44%,150px)}
+.tdimg img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover}
+.tdname{margin:12px 0 0;text-align:center;font-size:20px;font-weight:750;letter-spacing:-.02em;word-break:keep-all}
+.tdname span{display:block;margin-top:4px;font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+.tdetail.compact .tdname{font-size:18px}
+.tkeys{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tkey{font-size:12.5px;font-weight:650;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;letter-spacing:-.01em}
+.tdline{margin:14px 0 0;font-size:17px;line-height:1.55;font-weight:700;letter-spacing:-.02em;word-break:keep-all;text-align:center}
+.tdetail.compact .tdline{font-size:15.5px}
+.tddesc{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.tdetail .qbox{margin-top:14px}
+.tdetail .actbox{margin-top:14px}
+.tdetail .actbox p{font-size:15.5px}
+@media(min-width:640px){
+  .tgrid{grid-template-columns:repeat(6,1fr);gap:10px}
+  .tdimg{width:210px}
+  .tdetail.compact .tdimg{width:160px}
+}
 
 /* 결과 카드 */
 .res{margin-top:20px;scroll-margin-top:124px}
@@ -264,7 +303,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}
   .hero{padding:34px 0 6px}
   .hero p{font-size:15px}
   .grid12{grid-template-columns:repeat(4,1fr)}
-  .tgrid{grid-template-columns:repeat(5,1fr)}
+  .tgrid{grid-template-columns:repeat(6,1fr);gap:10px}
   .rescard{padding:22px 22px 20px}
   .resit{margin:12px -22px 0;padding:0 22px 2px}
   .headline{font-size:22px}
@@ -277,6 +316,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}
 }
 @media (prefers-reduced-motion:reduce){
   .tinner{transition:none!important}
+  .tcard{transition:none!important}
+  .tcard.deal{animation:none!important}
 }
 </style>
 <script type="application/ld+json">
@@ -296,6 +337,13 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="tpat" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M5 0 L10 5 L5 10 L0 5 Z" fill="none" stroke="#D9B56C" stroke-opacity=".26" stroke-width=".55"/>
+    </pattern>
+  </defs>
+</svg>
 <header class="top">
   <div class="top-in wrap">
     <a class="brand" href="index.html" aria-label="글반장 문장 수집 홈">글반장</a>
@@ -384,13 +432,37 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}
 
     <!-- ④ 타로 -->
     <section class="panel" id="p-tarot" role="tabpanel" aria-labelledby="tb-tarot" hidden>
-      <p class="pick">카드 다섯 장 중 끌리는 한 장<span>마음이 가는 카드를 한 번 눌러 뒤집으세요.</span></p>
-      <div class="tgrid" id="tCards"></div>
-      <div class="trow2">
-        <button class="btn" id="tRedraw" type="button">다시 뽑기</button>
+      <div class="tsegs">
+        <div class="tseg" role="group" aria-label="타로 뽑기 방식">
+          <button type="button" id="tModeOne" aria-pressed="true">1장 뽑기</button>
+          <button type="button" id="tModeMulti" aria-pressed="false">여러 장 뽑기</button>
+        </div>
+        <div class="tseg tseg-sub" id="tCountSeg" role="group" aria-label="뽑을 장수" hidden>
+          <button type="button" id="tCount3" aria-pressed="true">3장</button>
+          <button type="button" id="tCount5" aria-pressed="false">5장</button>
+        </div>
       </div>
-      <p class="tip">같은 날 다시 뽑아도 카드는 그대로입니다. 하루에 한 장이면 충분합니다.</p>
-      <div class="res" id="r-tarot" hidden aria-live="polite"></div>
+
+      <div id="tPaneOne">
+        <p class="pick">22장 중 펼쳐진 12장, 끌리는 한 장<span>마음이 가는 카드를 한 번 눌러 뒤집으세요.</span></p>
+        <div class="tgrid" id="tCards" role="group" aria-label="타로 카드 12장"></div>
+        <div class="trow2">
+          <button class="btn" id="tRedraw" type="button">다시 뽑기</button>
+        </div>
+        <p class="tip">같은 날 다시 봐도 카드는 그대로입니다. 하루에 한 장이면 충분합니다.</p>
+        <div class="tread" id="tReadOne" aria-live="polite"></div>
+      </div>
+
+      <div id="tPaneMulti" hidden>
+        <p class="pick" id="tMultiPick">세 장으로 오늘의 흐름을 봅니다<span>과거/원인 · 현재 · 조언/결과 순서입니다.</span></p>
+        <div class="tslots n3" id="tSlots" role="group" aria-label="여러 장 타로 카드"></div>
+        <div class="trow2">
+          <button class="btn primary" id="tFlipAll" type="button">한 번에 뒤집기</button>
+          <button class="btn" id="tRedrawMulti" type="button">다시 뽑기</button>
+        </div>
+        <p class="tip" id="tMultiTip">카드를 하나씩 눌러 뒤집어도 되고, 한 번에 뒤집어도 됩니다. 같은 날 다시 봐도 카드는 그대로입니다.</p>
+        <div class="tread" id="tReadMulti" aria-live="polite"></div>
+      </div>
     </section>
   </div>
 </main>
@@ -409,7 +481,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}
       <a href="faq.html">자주 묻는 질문</a>
       <a href="notices.html">공지사항</a>
     </div>
-    <p class="notice">문장과 번호·저자는 글반장 문장 수집의 실제 데이터에서 가져왔습니다. 일진·오행·십신은 표준 만세력 규칙으로 계산했고, 띠·별자리·타로는 날짜와 카드로만 정합니다. 운세는 문장을 고르는 입구이며 길흉을 단정하지 않습니다. 의료·법률·투자 조언이 아닙니다.</p>
+    <p class="notice">문장과 번호·저자는 글반장 문장 수집의 실제 데이터에서 가져왔습니다. 일진·오행·십신은 표준 만세력 규칙으로 계산했고, 띠·별자리·타로는 날짜와 카드로만 정합니다. 운세는 문장을 고르는 입구이며 길흉을 단정하지 않습니다. 의료·법률·투자 조언이 아닙니다. 타로 앞면 이미지는 1909년 Rider-Waite(Pam-A, 퍼블릭 도메인) 원본을 <a href="https://www.themystica.com/free-tarot-card-images/" target="_blank" rel="noopener" style="text-decoration:underline">The Mystica</a> 무료 배포본에서 받았습니다.</p>
   </div>
 </footer>
 
@@ -1440,87 +1512,270 @@ function renderZod(i, scroll){
 }
 
 /* ───────────────────────── ④ 타로 ───────────────────────── */
+/* 메이저 아르카나 22장. 앞면 이미지는 1909 Rider-Waite(Pam-A, 퍼블릭 도메인) 원본을
+   The Mystica 무료 배포본에서 받아 480×800 JPG로 경량화해 assets/tarot/ 에 둔다. */
 var TAROT = [
-  { n:'바보',    em:'🌱', axis:0,  pole:0, line:'아직 정해지지 않은 것이 오늘의 가장 큰 무기입니다.', d:'아무것도 정하지 않은 상태로 한 걸음 내딛는 카드. 준비가 끝난 뒤에 시작하는 게 아니라, 시작하면서 준비가 붙습니다.' },
-  { n:'마법사',  em:'🕯️', axis:4,  pole:0, line:'가진 도구는 이미 다 있습니다. 오늘은 도구를 꺼내는 날입니다.', d:'손에 쥔 것을 실제 결과로 바꾸는 카드. 재주보다 착수 순서가 결과를 가릅니다.' },
-  { n:'여사제',  em:'🌙', axis:9,  pole:1, line:'지금은 말보다 눈치가 앞서는 날입니다. 아는 것을 다 말하지 마십시오.', d:'드러내지 않고 지켜보는 카드. 답은 이미 안에 있고, 오늘은 그것을 꺼내지 않는 편이 낫습니다.' },
-  { n:'여황',    em:'🌾', axis:8,  pole:0, line:'지금 있는 것으로 충분한 날입니다. 더 채우기보다 돌보십시오.', d:'기르고 돌보는 카드. 사람과 일 모두, 오늘은 키우는 쪽이 맞습니다.' },
-  { n:'황제',    em:'🏛️', axis:5,  pole:0, line:'오늘은 기준을 하나 세우는 쪽이 낫습니다. 세운 기준은 오늘만 지키십시오.', d:'질서와 책임의 카드. 감정보다 규칙이 일을 굴립니다.' },
-  { n:'연인',    em:'🤝', axis:2,  pole:0, line:'혼자 정하지 말고 한 사람에게 물어보십시오. 오늘 답은 사람에게 있습니다.', d:'선택과 관계의 카드. 마음이 가는 쪽을 고르되, 그 선택이 누구에게 닿는지 보십시오.' },
-  { n:'힘',      em:'🦁', axis:7,  pole:0, line:'세게 누르지 않아도 되는 날입니다. 오래 버티는 쪽이 이깁니다.', d:'부드러운 힘의 카드. 소리 지르지 않고 끝까지 가는 방식이 통합니다.' },
-  { n:'수레바퀴', em:'🎡', axis:11, pole:0, line:'흐름이 바뀌는 자리입니다. 버티기보다 방향을 잡으십시오.', d:'전환과 타이밍의 카드. 같은 노력도 시점에 따라 결과가 달라집니다.' },
-  { n:'변화',    em:'🍂', axis:8,  pole:1, line:'하나를 접어야 다음이 들어옵니다. 오늘은 비우는 쪽입니다.', d:'끝과 시작의 카드. 잃는 것처럼 보이는 정리가 자리를 만듭니다.' },
-  { n:'절제',    em:'⚖️', axis:13, pole:1, line:'오늘은 계획을 조금 흘려도 됩니다. 맞추는 것이 이기는 게 아닙니다.', d:'조율과 균형의 카드. 과하지 않게, 모자라지 않게 나누는 일이 핵심입니다.' },
-  { n:'별',      em:'✨', axis:6,  pole:0, line:'오늘은 좋은 쪽으로 한 번 기대 봐도 되는 날입니다.', d:'희망과 회복의 카드. 근거는 조금 늦게 붙어도 됩니다.' },
-  { n:'달',      em:'🌊', axis:10, pole:1, line:'확실하지 않은 것이 많습니다. 오늘은 결론보다 확인입니다.', d:'불안과 직관의 카드. 보이는 것과 실제가 다를 수 있으니 한 번 더 확인하십시오.' },
-  { n:'태양',    em:'☀️', axis:9,  pole:0, line:'오늘은 숨기지 말고 말해도 되는 날입니다.', d:'드러남과 기쁨의 카드. 준비한 사람에게는 오늘 말할 자리가 열립니다.' },
-  { n:'세계',    em:'🌍', axis:3,  pole:0, line:'한 칸 더 올려도 되는 날입니다. 다만 올린 목표는 오늘 증명하지 마십시오.', d:'완성과 다음 단계의 카드. 끝을 확인한 사람만 다음을 시작할 수 있습니다.' }
+  { id:'the-fool', arc:'0', en:'The Fool', n:'바보', em:'🌱', img:'the-fool.jpg', kw:['새 출발','자유','가능성'], axis:0, pole:0, line:'아직 정해지지 않은 것이 오늘의 가장 큰 무기입니다.', d:'아무것도 정하지 않은 상태로 한 걸음 내딛는 카드. 준비가 끝난 뒤에 시작하는 게 아니라, 시작하면서 준비가 붙습니다.' },
+  { id:'the-magician', arc:'I', en:'The Magician', n:'마법사', em:'🕯️', img:'the-magician.jpg', kw:['실행','재능','집중'], axis:4, pole:0, line:'가진 도구는 이미 다 있습니다. 오늘은 도구를 꺼내는 날입니다.', d:'손에 쥔 것을 실제 결과로 바꾸는 카드. 재주보다 착수 순서가 결과를 가릅니다.' },
+  { id:'the-high-priestess', arc:'II', en:'The High Priestess', n:'여사제', em:'🌙', img:'the-high-priestess.jpg', kw:['직관','침묵','비밀'], axis:9, pole:1, line:'지금은 말보다 눈치가 앞서는 날입니다. 아는 것을 다 말하지 마십시오.', d:'드러내지 않고 지켜보는 카드. 답은 이미 안에 있고, 오늘은 그것을 꺼내지 않는 편이 낫습니다.' },
+  { id:'the-empress', arc:'III', en:'The Empress', n:'여황', em:'🌾', img:'the-empress.jpg', kw:['풍요','돌봄','생명력'], axis:8, pole:0, line:'지금 있는 것으로 충분한 날입니다. 더 채우기보다 돌보십시오.', d:'기르고 돌보는 카드. 사람과 일 모두, 오늘은 키우는 쪽이 맞습니다.' },
+  { id:'the-emperor', arc:'IV', en:'The Emperor', n:'황제', em:'🏛️', img:'the-emperor.jpg', kw:['질서','책임','기준'], axis:5, pole:0, line:'오늘은 기준을 하나 세우는 쪽이 낫습니다. 세운 기준은 오늘만 지키십시오.', d:'질서와 책임의 카드. 감정보다 규칙이 일을 굴립니다.' },
+  { id:'the-hierophant', arc:'V', en:'The Hierophant', n:'교황', em:'📜', img:'the-hierophant.jpg', kw:['가르침','전통','배움'], axis:12, pole:1, line:'오늘은 아는 것을 한 사람에게 나눠 주면 좋은 날입니다. 설명하다 보면 나도 더 분명해집니다.', d:'전통과 가르침의 카드. 새로 시작하기보다 배운 것을 정리해 나눌 때 뜻이 커집니다.' },
+  { id:'the-lovers', arc:'VI', en:'The Lovers', n:'연인', em:'🤝', img:'the-lovers.jpg', kw:['선택','관계','마음'], axis:2, pole:0, line:'혼자 정하지 말고 한 사람에게 물어보십시오. 오늘 답은 사람에게 있습니다.', d:'선택과 관계의 카드. 마음이 가는 쪽을 고르되, 그 선택이 누구에게 닿는지 보십시오.' },
+  { id:'the-chariot', arc:'VII', en:'The Chariot', n:'전차', em:'🐎', img:'the-chariot.jpg', kw:['전진','의지','방향'], axis:3, pole:0, line:'오늘은 목표를 정하고 앞으로 나아가십시오. 양쪽으로 당기는 마음을 한 방향으로 묶는 것이 핵심입니다.', d:'전진과 의지의 카드. 속도보다 핸들을 놓지 않는 것이 중요합니다.' },
+  { id:'strength', arc:'VIII', en:'Strength', n:'힘', em:'🦁', img:'strength.jpg', kw:['용기','인내','부드러움'], axis:7, pole:0, line:'세게 누르지 않아도 되는 날입니다. 오래 버티는 쪽이 이깁니다.', d:'부드러운 힘의 카드. 소리 지르지 않고 끝까지 가는 방식이 통합니다.' },
+  { id:'the-hermit', arc:'IX', en:'The Hermit', n:'은둔자', em:'🏮', img:'the-hermit.jpg', kw:['성찰','고독','지혜'], axis:2, pole:1, line:'오늘은 잠시 사람들 사이에서 빠져나와 혼자 정리하는 시간이 필요한 날입니다.', d:'성찰과 지혜의 카드. 답을 밖에서 찾기보다 안으로 불을 켜는 쪽입니다.' },
+  { id:'wheel-of-fortune', arc:'X', en:'Wheel of Fortune', n:'수레바퀴', em:'🎡', img:'wheel-of-fortune.jpg', kw:['전환','타이밍','흐름'], axis:11, pole:0, line:'흐름이 바뀌는 자리입니다. 버티기보다 방향을 잡으십시오.', d:'전환과 타이밍의 카드. 같은 노력도 시점에 따라 결과가 달라집니다.' },
+  { id:'justice', arc:'XI', en:'Justice', n:'정의', em:'⚖️', img:'justice.jpg', kw:['공정','균형','판단'], axis:10, pole:0, line:'오늘은 감정보다 기준으로 판단해야 하는 일이 있습니다. 양쪽 말을 다 들어 보고 결정하십시오.', d:'균형과 판단의 카드. 한쪽 말만 듣고 내린 결론은 오늘 틀어지기 쉽습니다.' },
+  { id:'the-hanged-man', arc:'XII', en:'The Hanged Man', n:'매달린 사람', em:'🙃', img:'the-hanged-man.jpg', kw:['멈춤','관점','내려놓음'], axis:1, pole:1, line:'오늘은 안 풀리는 일을 억지로 풀지 말고 한 발짝 물러나 보십시오. 거꾸로 보면 답이 보입니다.', d:'멈춤과 관점 전환의 카드. 아무것도 하지 않는 시간이 오늘은 쌓는 시간입니다.' },
+  { id:'death', arc:'XIII', en:'Death', n:'변화', em:'🍂', img:'death.jpg', kw:['끝과 시작','정리','전환'], axis:8, pole:1, line:'하나를 접어야 다음이 들어옵니다. 오늘은 비우는 쪽입니다.', d:'끝과 시작의 카드. 잃는 것처럼 보이는 정리가 자리를 만듭니다.' },
+  { id:'temperance', arc:'XIV', en:'Temperance', n:'절제', em:'🌗', img:'temperance.jpg', kw:['조율','균형','절제'], axis:13, pole:1, line:'오늘은 계획을 조금 흘려도 됩니다. 맞추는 것이 이기는 게 아닙니다.', d:'조율과 균형의 카드. 과하지 않게, 모자라지 않게 나누는 일이 핵심입니다.' },
+  { id:'the-devil', arc:'XV', en:'The Devil', n:'악마', em:'⛓️', img:'the-devil.jpg', kw:['집착','유혹','욕심'], axis:15, pole:0, line:'오늘은 붙잡고 싶은 욕심이 눈에 들어오는 날입니다. 그게 정말 필요한 것인지 한 번 물어보십시오.', d:'집착과 유혹의 카드. 손에 쥐고 싶은 것이 생기면 그 대가를 먼저 보십시오.' },
+  { id:'the-tower', arc:'XVI', en:'The Tower', n:'탑', em:'⚡', img:'the-tower.jpg', kw:['급변','각성','정리'], axis:6, pole:1, line:'오늘은 예상하지 못한 일로 흐름이 끊길 수 있습니다. 무너진 자리에서 다시 세울 것만 고르십시오.', d:'붕괴와 각성의 카드. 오래 버티던 것이 한 번에 흔들릴 때, 남아야 할 것만 남습니다.' },
+  { id:'the-star', arc:'XVII', en:'The Star', n:'별', em:'✨', img:'the-star.jpg', kw:['희망','회복','기대'], axis:6, pole:0, line:'오늘은 좋은 쪽으로 한 번 기대 봐도 되는 날입니다.', d:'희망과 회복의 카드. 근거는 조금 늦게 붙어도 됩니다.' },
+  { id:'the-moon', arc:'XVIII', en:'The Moon', n:'달', em:'🌊', img:'the-moon.jpg', kw:['불안','직관','확인'], axis:10, pole:1, line:'확실하지 않은 것이 많습니다. 오늘은 결론보다 확인입니다.', d:'불안과 직관의 카드. 보이는 것과 실제가 다를 수 있으니 한 번 더 확인하십시오.' },
+  { id:'the-sun', arc:'XIX', en:'The Sun', n:'태양', em:'☀️', img:'the-sun.jpg', kw:['기쁨','드러남','활력'], axis:9, pole:0, line:'오늘은 숨기지 말고 말해도 되는 날입니다.', d:'드러남과 기쁨의 카드. 준비한 사람에게는 오늘 말할 자리가 열립니다.' },
+  { id:'judgement', arc:'XX', en:'Judgement', n:'심판', em:'📯', img:'judgement.jpg', kw:['각성','재기','결정'], axis:14, pole:1, line:'오늘은 지난일을 정리하고 다시 시작하기 좋은 날입니다. 미루던 결정을 꺼내십시오.', d:'각성과 재기의 카드. 지나간 것을 판단하되, 그 판단은 앞으로 나아가기 위한 것이어야 합니다.' },
+  { id:'the-world', arc:'XXI', en:'The World', n:'세계', em:'🌍', img:'the-world.jpg', kw:['완성','통합','다음 단계'], axis:3, pole:0, line:'한 칸 더 올려도 되는 날입니다. 다만 올린 목표는 오늘 증명하지 마십시오.', d:'완성과 다음 단계의 카드. 끝을 확인한 사람만 다음을 시작할 수 있습니다.' }
 ];
-function drawTarot(){
-  var idx = shuffle(TAROT.map(function(_, i){ return i; }), hash32('tarot|' + TODAYSTR));
-  return idx.slice(0, 5);
+var TAROT_POS = {
+  3: ['과거/원인', '현재', '조언/결과'],
+  5: ['과거/원인', '현재', '걸림돌', '조언', '결과']
+};
+var TSTATE = { mode:'one', count:3, oneCard:-1, onePool:[], multiCards:[], flipped:{} };
+var TQ = {};
+
+function tarotImg(c){ return 'assets/tarot/' + c.img; }
+function tarotBack(){
+  return '<svg class="bartsvg" viewBox="0 0 120 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect x="3.5" y="3.5" width="113" height="193" rx="7" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="1.1"/>' +
+    '<rect x="8" y="8" width="104" height="184" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width=".6"/>' +
+    '<rect x="10" y="10" width="100" height="180" rx="3" fill="url(#tpat)" opacity=".85"/>' +
+    '<path d="M14 22 Q14 14 22 14 M106 22 Q106 14 98 14 M14 178 Q14 186 22 186 M106 178 Q106 186 98 186" fill="none" stroke="currentColor" stroke-opacity=".75" stroke-width="1"/>' +
+    '<g transform="translate(60 100)" fill="none" stroke="currentColor">' +
+      '<circle r="33" stroke-opacity=".5" stroke-width=".8"/>' +
+      '<circle r="27" stroke-opacity=".8" stroke-width=".7" stroke-dasharray="1.6 2.4"/>' +
+      '<path d="M0 -27 L6.5 -6.5 L27 0 L6.5 6.5 L0 27 L-6.5 6.5 L-27 0 L-6.5 -6.5 Z" stroke-opacity=".85" stroke-width=".8"/>' +
+      '<path d="M0 -19 L4.5 -4.5 L19 0 L4.5 4.5 L0 19 L-4.5 4.5 L-19 0 L-4.5 -4.5 Z" stroke-opacity=".55" stroke-width=".6" transform="rotate(45)"/>' +
+      '<circle r="7.5" stroke-opacity=".9" stroke-width=".8"/>' +
+      '<circle r="2.6" fill="currentColor" fill-opacity=".9" stroke="none"/>' +
+      '<path d="M0 -33 V-39 M0 33 V39 M-33 0 H-39 M33 0 H39" stroke-opacity=".7" stroke-width=".7"/>' +
+      '<g fill="currentColor" fill-opacity=".9" stroke="none">' +
+        '<circle cx="0" cy="-42" r="1.2"/><circle cx="0" cy="42" r="1.2"/><circle cx="-42" cy="0" r="1.2"/><circle cx="42" cy="0" r="1.2"/>' +
+      '</g>' +
+    '</g>' +
+    '<g fill="currentColor" fill-opacity=".85">' +
+      '<path d="M60 14 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/>' +
+      '<path d="M60 173 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/>' +
+      '<circle cx="17" cy="100" r="1"/><circle cx="103" cy="100" r="1"/>' +
+      '<circle cx="24" cy="34" r="1.2"/><circle cx="96" cy="34" r="1.2"/>' +
+      '<circle cx="24" cy="166" r="1.2"/><circle cx="96" cy="166" r="1.2"/>' +
+    '</g>' +
+  '</svg>';
 }
-function buildTarot(){
+function tarotCardInner(){
+  /* 앞면 이미지는 뒤집는 순간 data-src → src 로 불러온다(첫 화면 로딩 절약) */
+  return '<div class="tinner">' +
+    '<div class="face back">' + tarotBack() + '</div>' +
+    '<div class="face front" aria-hidden="true"><img data-src="" alt="" decoding="async"></div>' +
+  '</div>';
+}
+function revealTcard(btn, c){
+  var img = btn.querySelector('.face.front img');
+  if(img && !img.getAttribute('src')){ img.src = tarotImg(c); img.alt = c.n + ' 타로 카드 앞면'; }
+  var fr = btn.querySelector('.face.front');
+  if(fr) fr.removeAttribute('aria-hidden');
+  btn.classList.add('flip');
+}
+
+/* 1장 뽑기: 22장 중 12장을 오늘 날짜 시드로 섞어 4×3(PC 6×2)으로 펼친다 */
+function buildTarotOne(){
   var box = el('tCards');
   box.innerHTML = '';
-  drawTarot().forEach(function(ci, pos){
+  TSTATE.oneCard = -1;
+  el('tReadOne').innerHTML = '';
+  TSTATE.onePool = shuffle(TAROT.map(function(_, i){ return i; }), hash32('tarot|one|' + TODAYSTR)).slice(0, 12);
+  TSTATE.onePool.forEach(function(ci, pos){
     var c = TAROT[ci];
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tcard';
+    b.className = 'tcard deal';
     b.dataset.pos = pos;
     b.setAttribute('aria-label', '카드 ' + (pos + 1) + ' 뒤집기');
-    b.innerHTML = '<div class="tinner">' +
-      '<div class="face back"><span class="mk">✦</span><span class="bk">글반장</span></div>' +
-      '<div class="face front" aria-hidden="true"><span class="em" aria-hidden="true">' + c.em + '</span><span class="nm">' + esc(c.n) + '</span></div>' +
-      '</div>';
-    b.classList.add('deal');
-    b.style.animationDelay = (pos * 80) + 'ms';
-    b.addEventListener('click', function(){
-      if(b.classList.contains('flip')) return;
-      [].forEach.call(box.querySelectorAll('.tcard'), function(x){ if(x !== b) x.classList.add('dim'); });
-      b.classList.add('flip', 'chosen');
-      try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
-      var fr = b.querySelector('.face.front'); if(fr) fr.removeAttribute('aria-hidden');
-      setTimeout(function(){ renderTarot(c, pos, true); }, 260);
-    });
+    b.innerHTML = tarotCardInner();
+    b.style.animationDelay = (pos * 32) + 'ms';
+    b.addEventListener('click', function(){ pickOneCard(b, pos); });
     box.appendChild(b);
   });
-  el('r-tarot').hidden = true;
 }
-function renderTarot(c, pos, scroll){
-  var key = 'tarot';
-  var seed = hash32('tarot|' + TODAYSTR + '|' + pos + '|' + c.n);
-  var q = pickSlim(key, c.axis, c.pole, seed + 7, {});
-  if(!q) q = pickSlim(key, c.axis, c.pole, seed + 11, {});
-  if(!q) return;
-  var oq = pickQuote(key, c.axis, 1 - c.pole, seed + 23, { avoid:[q[0]] });
+function pickOneCard(btn, pos){
+  if(TSTATE.oneCard !== -1 || btn.classList.contains('flip')) return;
+  TSTATE.oneCard = pos;
+  var c = TAROT[TSTATE.onePool[pos]];
+  var box = el('tCards');
+  [].forEach.call(box.querySelectorAll('.tcard'), function(x){ if(x !== btn) x.classList.add('dim'); });
+  btn.classList.add('chosen');
+  revealTcard(btn, c);
+  try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+  setTimeout(function(){
+    var read = el('tReadOne');
+    read.innerHTML = tarotDetail(c, '오늘의 카드', 0, false, -1);
+    var art = read.querySelector('.tdetail');
+    if(art && art.scrollIntoView) art.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 480);
+}
 
-  var cfg = {
-    tag: '타로 · ' + c.n,
-    situRow: '',
-    headline: c.line,
-    axis: c.axis, pole: c.pole,
-    note: '',
-    reason: '카드 「' + esc(c.n) + '」의 결 → <b>' + esc(pairName(c.axis, c.pole)) + '</b> 쪽에서 골랐습니다.',
-    quote: q,
-    action: ACTIONS[c.axis][c.pole],
-    opposite: oq,
-    details: [
-      { title:'자세히 보기 · 이 카드의 뜻', html:
-          rowsHTML([
-            ['카드', '<b>' + c.n + ' (' + c.em + ')</b>'],
-            ['뜻', esc(c.d)],
-            ['연결', '<span>이 카드의 결에 맞춰 「' + esc(pairName(c.axis, c.pole)) + '」 축에서 문장을 골랐습니다.</span>']
-          ]) },
-      { title:'반대편 문장', html: oq
-          ? '<p>' + esc(oq[1]) + '</p><p>— ' + esc(oq[2]) + ' · No.' + oq[0] + ' · ' + esc(pairName(oq.axis, oq.pole)) + '</p>' +
-            '<div class="qacts"><button class="btn" type="button" data-act="opp">문장 복사</button></div>'
-          : '<p>오늘은 반대편 문장을 고르지 않았습니다.</p>' }
-    ]
-  };
-  paintRes(el('r-tarot'), cfg, scroll);
+/* 여러 장 뽑기: 3장 또는 5장을 오늘 날짜 시드로 펼쳐 두고 하나씩 뒤집는다 */
+function buildTarotMulti(){
+  var n = TSTATE.count;
+  var labels = TAROT_POS[n];
+  var box = el('tSlots');
+  box.className = 'tslots n' + n;
+  box.innerHTML = '';
+  el('tReadMulti').innerHTML = '';
+  TSTATE.flipped = {};
+  TSTATE.multiCards = shuffle(TAROT.map(function(_, i){ return i; }), hash32('tarot|multi' + n + '|' + TODAYSTR)).slice(0, n);
+  el('tMultiPick').innerHTML = (n === 3 ? '세 장으로 오늘의 흐름을 봅니다' : '다섯 장으로 더 깊게 봅니다') +
+    '<span>' + labels.join(' · ') + '</span>';
+  TSTATE.multiCards.forEach(function(ci, pos){
+    var c = TAROT[ci];
+    var slot = document.createElement('div');
+    slot.className = 'tslot';
+    var lab = document.createElement('span');
+    lab.className = 'tlabel';
+    lab.textContent = labels[pos];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tcard deal';
+    b.dataset.pos = pos;
+    b.setAttribute('aria-label', labels[pos] + ' 자리 카드 뒤집기');
+    b.innerHTML = tarotCardInner();
+    b.style.animationDelay = (pos * 45) + 'ms';
+    b.addEventListener('click', function(){ flipMultiCard(pos); });
+    slot.appendChild(lab);
+    slot.appendChild(b);
+    box.appendChild(slot);
+  });
+  updateFlipAll();
 }
+function flipMultiCard(pos){
+  var b = el('tSlots').querySelector('.tcard[data-pos="' + pos + '"]');
+  if(!b || b.classList.contains('flip') || TSTATE.flipped[pos]) return;
+  var c = TAROT[TSTATE.multiCards[pos]];
+  TSTATE.flipped[pos] = true;
+  revealTcard(b, c);
+  try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+  updateFlipAll();
+  setTimeout(function(){
+    renderMultiRead(pos);
+    var art = el('tReadMulti').querySelector('.tdetail[data-pos="' + pos + '"]');
+    if(art && art.scrollIntoView) art.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 420);
+}
+function flipAllTarot(){
+  for(var i = 0; i < TSTATE.count; i++){
+    if(!TSTATE.flipped[i]){
+      setTimeout((function(pos){ return function(){ flipMultiCard(pos); }; })(i), i * 120);
+    }
+  }
+}
+function updateFlipAll(){
+  var btn = el('tFlipAll');
+  var total = TSTATE.count;
+  var done = Object.keys(TSTATE.flipped).length;
+  if(done >= total){ btn.disabled = true; btn.textContent = '모두 뒤집었습니다'; }
+  else { btn.disabled = false; btn.textContent = done ? '남은 카드 뒤집기' : '한 번에 뒤집기'; }
+}
+function renderMultiRead(scrollPos){
+  var box = el('tReadMulti');
+  var labels = TAROT_POS[TSTATE.count];
+  var h = '';
+  TSTATE.multiCards.forEach(function(ci, pos){
+    if(!TSTATE.flipped[pos]) return;
+    h += tarotDetail(TAROT[ci], labels[pos], pos, true, pos);
+  });
+  box.innerHTML = h;
+}
+
+function pickTarotQuote(c, posIdx){
+  if(!DATA) return null;
+  var seed = hash32('tarot|' + TODAYSTR + '|' + posIdx + '|' + c.n);
+  var q = chooseQuote(c.axis, c.pole, seed + 7, {});
+  if(!q) q = chooseQuote(c.axis, c.pole, seed + 11, {});
+  if(!q) q = chooseQuote(c.axis, c.pole, seed + 13, { maxLen:4000, minRel:0 });
+  return q;
+}
+function tarotDetail(c, posLabel, posIdx, compact, domPos){
+  var q = pickTarotQuote(c, posIdx);
+  var action = ACTIONS[c.axis][c.pole];
+  var h = '<article class="tdetail' + (compact ? ' compact' : '') + '" data-card="' + c.id + '"' +
+    (domPos >= 0 ? ' data-pos="' + domPos + '"' : '') + '>';
+  h += '<div class="tdtop"><span class="tdpos">' + esc(posLabel) + '</span><span class="tdnum">' + esc(c.arc) + '</span></div>';
+  h += '<div class="tdimg"><img src="' + tarotImg(c) + '" alt="' + esc(c.n) + ' 타로 카드 앞면" loading="lazy" decoding="async"></div>';
+  h += '<h3 class="tdname">' + esc(c.n) + '<span>' + esc(c.en) + '</span></h3>';
+  h += '<div class="tkeys">' + c.kw.map(function(k){ return '<span class="tkey">' + esc(k) + '</span>'; }).join('') + '</div>';
+  h += '<p class="tdline">' + esc(c.line) + '</p>';
+  h += '<p class="tddesc">' + esc(c.d) + '</p>';
+  if(q){
+    TQ[q[0]] = q;
+    h += '<div class="qbox">' +
+      '<p class="qtext">' + esc(q[1]) + '</p>' +
+      '<p class="qmeta">— ' + esc(q[2]) + ' · No.' + q[0] + '</p>' +
+      '<div class="qacts">' +
+        '<button class="btn" type="button" data-tcopy="' + q[0] + '">문장 복사</button>' +
+        '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
+      '</div></div>';
+  } else {
+    h += '<p class="tip">문장 데이터를 불러오는 중입니다. 잠시 뒤 다시 열면 명언이 붙습니다.</p>';
+  }
+  h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(action) + '</p></div>';
+  h += '</article>';
+  return h;
+}
+
+function setTarotCountBtn(){
+  el('tCount3').setAttribute('aria-pressed', TSTATE.count === 3 ? 'true' : 'false');
+  el('tCount5').setAttribute('aria-pressed', TSTATE.count === 5 ? 'true' : 'false');
+}
+function setTarotMode(mode){
+  TSTATE.mode = mode;
+  var one = mode === 'one';
+  el('tModeOne').setAttribute('aria-pressed', one ? 'true' : 'false');
+  el('tModeMulti').setAttribute('aria-pressed', one ? 'false' : 'true');
+  el('tPaneOne').hidden = !one;
+  el('tPaneMulti').hidden = one;
+  el('tCountSeg').hidden = one;
+  if(one) buildTarotOne();
+  else { setTarotCountBtn(); buildTarotMulti(); }
+}
+function buildTarot(){
+  TSTATE.mode = 'one';
+  TSTATE.count = 3;
+  setTarotCountBtn();
+  setTarotMode('one');
+  el('tModeOne').addEventListener('click', function(){ if(TSTATE.mode !== 'one') setTarotMode('one'); });
+  el('tModeMulti').addEventListener('click', function(){ if(TSTATE.mode !== 'multi') setTarotMode('multi'); });
+  el('tCount3').addEventListener('click', function(){ if(TSTATE.count !== 3){ TSTATE.count = 3; setTarotCountBtn(); buildTarotMulti(); } });
+  el('tCount5').addEventListener('click', function(){ if(TSTATE.count !== 5){ TSTATE.count = 5; setTarotCountBtn(); buildTarotMulti(); } });
+  el('tFlipAll').addEventListener('click', flipAllTarot);
+  el('tRedraw').addEventListener('click', buildTarotOne);
+  el('tRedrawMulti').addEventListener('click', buildTarotMulti);
+}
+window.__tarotRefresh = function(){
+  if(TSTATE.mode === 'one'){
+    if(TSTATE.oneCard >= 0){
+      el('tReadOne').innerHTML = tarotDetail(TAROT[TSTATE.onePool[TSTATE.oneCard]], '오늘의 카드', 0, false, -1);
+    }
+  } else if(!el('tPaneMulti').hidden){
+    renderMultiRead();
+  }
+};
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-tcopy]') : null;
+  if(!b) return;
+  var q = TQ[b.dataset.tcopy];
+  if(q) copyText(q[1] + '\n— ' + q[2], '문장을 복사했습니다');
+});
 
 /* ───────────────────────── 탭 ───────────────────────── */
 function selectTab(name){
@@ -1638,14 +1893,6 @@ el('go').addEventListener('click', function(){
   el('f-leap').checked = !!o.leap;
 })();
 
-/* 다시 뽑기 */
-el('tRedraw').addEventListener('click', function(){
-  [].forEach.call(el('tCards').querySelectorAll('.tcard'), function(x){ x.classList.remove('flip','dim','chosen'); });
-  el('r-tarot').hidden = true;
-  el('r-tarot').innerHTML = '';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
 /* ───────────────────────── 시작 ───────────────────────── */
 buildTti();
 buildZod();
@@ -1653,7 +1900,6 @@ buildTarot();
 bindBox(el('r-saju'));
 bindBox(el('r-tti'));
 bindBox(el('r-zod'));
-bindBox(el('r-tarot'));
 syncSituBtns();
 window.__showErrs = true;
 
@@ -1663,6 +1909,7 @@ fetch('fortune-data.json?v=20261216')
     DATA = d;
     el('dataState').textContent = '문장 ' + d.items.length.toLocaleString('ko-KR') + '건 연결됨';
     el('go').disabled = false;
+    if(window.__tarotRefresh) window.__tarotRefresh();
   })
   .catch(function(e){
     el('dataState').textContent = '데이터를 불러오지 못했습니다';
