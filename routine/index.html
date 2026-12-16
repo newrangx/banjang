@@ -416,6 +416,7 @@ function findFile_() {
 }
 </script>
 
+<script src="/dsync.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -540,6 +541,70 @@ function save(){ clearTimeout(save._t); save._t=setTimeout(saveNow,220); }
 function saveNow(){ st.updatedAt=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(st)); setSaveState('저장됨');}
   catch(e){ setSaveState('자동저장 실패 — 데이터 탭에서 JSON 내보내기',true); }
+  rtPush();
+}
+
+/* ───────── 폰·PC 동기화 (체크 상태만) ─────────
+   할 일·블록·마감·이번 주 체크를 기기끼리 맞춘다.
+   수입·회고·질문 답변은 이 기기에만 둔다(공개 표에 올리지 않음). */
+var SYNC_APP='routine', RT_FLAGS='routine-checks-v1', rtSync=null, rtApplying=false;
+function rtLoadFlags(){ try{var v=JSON.parse(localStorage.getItem(RT_FLAGS)||'{}'); return (v&&typeof v==='object')?v:{}; }catch(e){ return {}; } }
+function rtSaveFlags(f){ try{localStorage.setItem(RT_FLAGS,JSON.stringify(f));}catch(e){} }
+function rtKey(dk,kind,id){ return dk+'|'+kind+'|'+id; }
+function rtMakeFlags(now){
+  var cur=rtLoadFlags(), next={};
+  Object.keys(cur).forEach(function(k){ next[k]=cur[k]; });
+  function on(k){ var prev=cur[k]; next[k]=(prev&&prev.v)?{v:1,t:prev.t||0}:{v:1,t:now||0}; }
+  Object.keys(st.days||{}).forEach(function(dk){
+    var d=st.days[dk]; if(!d) return;
+    if(d.closed) on(rtKey(dk,'closed','1'));
+    Object.keys(d.blocks||{}).forEach(function(b){ if(d.blocks[b]) on(rtKey(dk,'block',b)); });
+    (d.todos||[]).forEach(function(td){ if(td.done) on(rtKey(dk,'todo',td.id)); });
+  });
+  Object.keys(st.weekActions||{}).forEach(function(k){ if(st.weekActions[k]) on(rtKey('week','act',k)); });
+  Object.keys(cur).forEach(function(k){ if(next[k]) return; if(cur[k]&&cur[k].v) next[k]={v:0,t:now||Date.now()}; });
+  rtSaveFlags(next);
+  return next;
+}
+function rtPush(){
+  if(rtApplying||!rtSync) return;
+  rtSync.put('checks', rtMakeFlags(Date.now()));
+}
+function rtApply(remote){
+  if(!remote||typeof remote!=='object') return;
+  var merged=window.DSync?DSync.mergeFlags(rtLoadFlags(),remote):remote;
+  rtSaveFlags(merged);
+  var changed=false;
+  Object.keys(merged).forEach(function(k){
+    var p=k.split('|'); if(p.length<3) return;
+    var dk=p[0], kind=p[1], id=p.slice(2).join('|'), v=!!(merged[k]&&merged[k].v);
+    if(dk==='week'){
+      if(!!st.weekActions[id]!==v){ st.weekActions[id]=v; changed=true; }
+      return;
+    }
+    if(kind==='todo'){
+      var d0=st.days[dk]; if(!d0) return;
+      (d0.todos||[]).forEach(function(td){ if(td.id===id&&!!td.done!==v){ td.done=v; changed=true; } });
+      return;
+    }
+    var d=day(dk);
+    if(kind==='block'){ if(!!d.blocks[id]!==v){ d.blocks[id]=v; changed=true; } return; }
+    if(kind==='closed'){ if(!!d.closed!==v){ d.closed=v; changed=true; } return; }
+  });
+  if(changed){
+    rtApplying=true;
+    try{ st.updatedAt=Date.now(); localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
+    rtApplying=false;
+    render();
+  }
+  if(rtSync&&!(window.DSync&&DSync.sameJSON(merged,remote))) rtSync.put('checks', merged);
+}
+function rtInitSync(){
+  rtMakeFlags(0);
+  if(!window.DSync) return;
+  rtSync=DSync.open(SYNC_APP);
+  rtSync.on(function(key,value){ if(key==='checks') rtApply(value); });
+  rtSync.start();
 }
 function setSaveState(t,err){
   var el=document.getElementById('saveState');
@@ -1370,6 +1435,7 @@ function boot(){
   if(!st.ui.day) st.ui.day=todayK();
   if(!st.ui.month) st.ui.month=todayK().slice(0,7);
   render();
+  rtInitSync();
   // 자정이 지나면 오늘 날짜로 자동 이동
   var bootDay=todayK();
   setInterval(function(){
