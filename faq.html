@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
 <script>
-(function(){try{var t=localStorage.getItem('gb_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+(function(){try{var t=localStorage.getItem('gb_theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>자주 묻는 질문 · 글반장 문장 수집</title>
-<meta name="description" content="글반장 문장 수집 쓰는 방법과 문장 제보, 댓글·답글, 테마 설정에 대해 자주 묻는 질문을 모았습니다.">
+<meta name="description" content="글반장 문장 수집 쓰는 방법과 문장 제보, 댓글·답글, 테마 설정, 오늘의 운세×문장(타로·사주·띠·별자리) 이용 방법을 정리했습니다.">
 <meta property="og:title" content="자주 묻는 질문 · 글반장 문장 수집">
 <meta property="og:description" content="글반장 문장 수집 사용법과 문장 제보, 댓글 정책을 정리했습니다.">
 <meta property="og:type" content="website">
@@ -26,18 +26,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#000; --text:#EDECEA; --muted:rgba(255,255,255,.70); --line:rgba(255,255,255,.10);
-  --card:#0E0E0E; --card2:#141414; --pill:rgba(255,255,255,.06); --copy:#F5F4F0;
-  --gold:#D4A359; --gold-ink:#151618; --accent-ink:#D4A359; --accent-soft:rgba(212,163,89,.10); --accent-line:rgba(212,163,89,.32);
-  --header-bg:rgba(0,0,0,.72); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
-}
-[data-theme="light"]{
   color-scheme:light;
-  --bg:#FAFAF9; --text:#1C1917; --muted:#6B6560; --line:#E7E5E4;
-  --card:#FFFFFF; --card2:#F7F5F2; --pill:rgba(28,25,23,.045); --copy:#1C1917;
-  --gold:#C4632A; --gold-ink:#FFFFFF; --accent-ink:#B4561E; --accent-soft:rgba(196,99,42,.08); --accent-line:rgba(196,99,42,.26);
-  --header-bg:rgba(250,250,249,.86); --line-strong:#D6D3D1; --shadow:0 1px 2px rgba(28,25,23,.05);
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05); --copy:#191F28;
+  --gold:#0C644B; --gold-ink:#FFFFFF; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06); --copy:#E9EBEE;
+  --gold:#107F5F; --gold-ink:#FFFFFF; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
@@ -58,8 +58,8 @@ header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop
 .themebtn:hover{color:var(--text);border-color:var(--line-strong)}
 .themebtn svg{width:17px;height:17px;display:block}
 .themebtn .ic-sun{display:none}
-[data-theme="light"] .themebtn .ic-sun{display:block}
-[data-theme="light"] .themebtn .ic-moon{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
 @media(max-width:640px){.top-r .nm{display:none}}
 main{padding:52px 0 20px}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
@@ -128,6 +128,31 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;colo
           "@type": "Question",
           "name": "비슷한 문장과 반대 관점의 문장은 무엇인가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "문장마다 주제 축(예: 밀어붙이기 ↔ 멈추고 쉬기)이 정해져 있습니다. 같은 축의 같은 편 문장을 비슷한 문장, 반대편 문장을 반대 관점의 문장으로 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "오늘의 운세 × 문장은 어떻게 작동하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "타로·사주·띠·별자리 가운데 하나를 고르면, 오늘 날짜와 그 결과로 문장 수집 2,898개에서 오늘의 문장 한 장과 오늘 할 일 한 줄을 뽑아 줍니다. 운세는 문장을 고르는 입구입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 날 다시 뽑으면 왜 같은 카드가 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "오늘의 결과는 날짜와 고른 대상으로 정해집니다. 같은 날 같은 카드·띠를 다시 고르면 같은 문장이 나오고, 날짜가 바뀌면 결과도 바뀝니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사주 생년월일은 서버에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "저장하지 않습니다. 생년월일·시간은 브라우저 안에서만 계산에 쓰고 서버로 보내지 않습니다. 공유 문구에도 생년월일과 사주 용어는 넣지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "띠·별자리를 하나만 고를 수 있는데 다른 것도 보려면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "띠·별자리는 한 번에 하나만 고를 수 있고, 나머지는 잠깁니다. 문장을 공유하면 잠금이 풀리고, 화면을 새로 고치면 처음 상태로 돌아갑니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "타로 1장 뽑기와 3장 뽑기의 차이는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1장 뽑기는 12장 중 한 장을 골라 오늘의 문장과 할 일을 바로 받습니다. 3장 뽑기는 22장 덱에서 세 장을 골라 과거·현재·조언으로 읽고 한 문장으로 묶어 줍니다." }
         }
       ]
     },
@@ -167,7 +192,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;colo
     <details open>
       <summary>글반장은 무엇인가요?</summary>
       <div class="a">
-        <p>2016년부터 하루 한 문장씩 모아 온 문장 수집입니다. 책·인터뷰·광고·포스터에서 건진 문장을 상황과 감정으로 다시 찾을 수 있게 정리했습니다.</p>
+        <p>2016년부터 하루 한 문장씩 모아 온 문장 수집입니다. 책·인터뷰·광고·포스터에서 건진 문장을 상황과 감정으로 다시 찾을 수 있게 정리했습니다. (예전 이름은 <b>글반장 문장 아카이브</b>이며, 지금은 <b>글반장 문장 수집</b>으로 부릅니다.)</p>
         <p>문장을 열면 그 문장과 <b>비슷한 생각</b>과 <b>반대 시선</b>을 나란히 보여 줍니다. 한쪽으로 기울지 않고 견주어 읽는 것이 이 문장 수집의 목적입니다.</p>
       </div>
     </details>
@@ -233,6 +258,57 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;colo
   </div>
 
   <div class="grp">
+    <h2>오늘의 운세 × 문장</h2>
+    <details>
+      <summary>오늘의 운세 × 문장은 어떻게 작동하나요?</summary>
+      <div class="a">
+        <p>타로·사주·띠·별자리 가운데 하나를 고르면, 오늘 날짜와 그 결과로 <b>문장 수집 2,898개에서 오늘의 문장 한 장</b>과 <b>오늘 할 일 한 줄</b>을 뽑아 줍니다.</p>
+        <ul>
+          <li><b>타로</b> — 카드를 고르면 카드가 가리키는 주제 축에서 문장을 고릅니다.</li>
+          <li><b>사주</b> — 생년월일·시간으로 사주를 계산해 부족한 기운과 오늘 일진을 함께 봅니다.</li>
+          <li><b>띠·별자리</b> — 생년월일 없이 태어난 해·달만으로 오늘의 결을 봅니다.</li>
+        </ul>
+        <p>운세는 문장을 고르는 입구입니다. 좋고 나쁨을 점치기보다, 오늘 읽을 문장 하나와 할 일 하나를 건네는 데 목적이 있습니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>같은 날 다시 뽑으면 왜 같은 카드·같은 문장이 나오나요?</summary>
+      <div class="a">
+        <p>오늘의 결과는 <b>날짜와 고른 대상으로 정해집니다</b>. 같은 날 같은 카드·같은 띠를 다시 고르면 같은 문장이 나옵니다. 하루에 여러 번 바꿔 가며 뽑는 대신, 하루 한 장을 오래 보시라는 뜻입니다.</p>
+        <p>날짜가 바뀌면 결과도 바뀝니다. 카드만 새로 뽑고 싶으면 타로의 <b>다시 뽑기</b>를 누르면 됩니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>사주에 입력한 생년월일은 서버에 저장되나요?</summary>
+      <div class="a">
+        <p><b>저장하지 않습니다.</b> 생년월일·시간은 브라우저 안에서만 계산에 쓰고, 서버로 보내지 않습니다.</p>
+        <p>공유 문구에도 생년월일과 사주 용어는 넣지 않습니다. 나가는 것은 <b>문장과 오늘 할 일</b>뿐입니다. 만 14세 미만은 이용하지 않습니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>띠·별자리를 하나만 고를 수 있는데 다른 것도 보려면 어떻게 하나요?</summary>
+      <div class="a">
+        <p>띠나 별자리는 <b>한 번에 하나만</b> 고를 수 있습니다. 하나를 고르면 나머지는 잠기고, <b>문장을 공유하면 잠금이 풀립니다</b>. 공유 버튼은 결과 카드 오른쪽 위 아이콘과 명언 박스의 <b>[공유]</b> 두 곳에 있습니다.</p>
+        <p>화면을 새로 고치면 처음 상태로 돌아가 다시 고를 수 있습니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>타로 1장 뽑기와 3장 뽑기는 무엇이 다른가요?</summary>
+      <div class="a">
+        <p><b>1장 뽑기</b>는 펼쳐진 12장 중 끌리는 한 장을 골라 오늘의 문장과 할 일을 바로 받습니다. 짧게 보고 싶을 때 맞습니다.</p>
+        <p><b>3장 뽑기</b>는 22장 덱에서 세 장을 골라 <b>과거/원인 · 현재 · 조언/결과</b>로 읽고, 세 장을 한 문장으로 묶어 줍니다. 흐름을 보고 싶을 때 맞습니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>운세 결과의 문장은 어디서 가져오나요?</summary>
+      <div class="a">
+        <p>모두 <b>글반장 문장 수집</b>에 실제로 등록된 문장입니다. 문장마다 정해 둔 주제 축(예: 밀어붙이기 ↔ 멈추고 쉬기)과 오늘의 기운을 맞춰 고르고, 결과에는 문장 번호와 출처를 함께 표시합니다.</p>
+        <p><b>글반장에서 더 보기</b>를 누르면 그 문장과 비슷한 문장·반대 관점의 문장을 함께 볼 수 있습니다.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="grp">
     <h2>화면과 알림</h2>
     <details>
       <summary>다크/라이트 테마를 바꾸려면?</summary>
@@ -281,11 +357,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;colo
 (function(){
   'use strict';
   function el(id){ return document.getElementById(id); }
-  function currentTheme(){ return document.documentElement.getAttribute('data-theme')==='light' ? 'light':'dark'; }
+  function currentTheme(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark':'light'; }
   function setTheme(t){
-    if (t==='light') document.documentElement.setAttribute('data-theme','light');
-    else document.documentElement.removeAttribute('data-theme');
-    try{ localStorage.setItem('gb_theme', t==='light'?'light':'dark'); }catch(e){}
+    document.documentElement.setAttribute('data-theme', t==='dark' ? 'dark':'light');
+    try{ localStorage.setItem('gb_theme', t==='dark'?'dark':'light'); }catch(e){}
   }
   var b = el('theme-btn');
   if (b) b.onclick = function(){ setTheme(currentTheme()==='light' ? 'dark' : 'light'); };

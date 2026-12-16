@@ -1213,6 +1213,89 @@ main.wrap .meta{padding:14px 0 0}
 }
 #gbf .dcard:active{translate:0 -3px}
 
+
+/* =====================================================================
+   2026-12-16 v2 개선 — 반짝임 · 잠금 · 공유 아이콘 · 펼침 배지 · PC 2단
+   ===================================================================== */
+/* 1) 컴팩트 바: 별빛 반짝임 + 은은한 빛 스침(쉬머) */
+.gbf-toggle{position:relative;overflow:hidden;isolation:isolate}
+.gbf-toggle>*{position:relative;z-index:1}
+.gbf-toggle::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,rgba(12,100,75,0) 18%,rgba(12,100,75,.10) 44%,rgba(217,181,108,.08) 55%,rgba(12,100,75,0) 82%);
+  transform:translateX(-130%);animation:gbfSheen 7s cubic-bezier(.36,.2,.3,1) infinite}
+[data-theme="dark"] .gbf-toggle::after{
+  background:linear-gradient(105deg,rgba(16,127,95,0) 18%,rgba(16,127,95,.20) 44%,rgba(226,194,131,.09) 55%,rgba(16,127,95,0) 82%)}
+.gbf-spark{position:relative}
+.gbf-spark svg{transform-origin:50% 50%;animation:gbfTwinkle 3.2s ease-in-out infinite}
+.gbf-spark::before{content:"";position:absolute;inset:-4px;border-radius:999px;pointer-events:none;
+  background:radial-gradient(circle,rgba(12,100,75,.20),rgba(12,100,75,0) 70%);opacity:.55;animation:gbfGlow 3.2s ease-in-out infinite}
+[data-theme="dark"] .gbf-spark::before{background:radial-gradient(circle,rgba(60,194,152,.30),rgba(60,194,152,0) 70%)}
+@keyframes gbfTwinkle{0%,100%{opacity:.6;transform:scale(.94) rotate(-5deg)}45%{opacity:1;transform:scale(1.10) rotate(4deg)}}
+@keyframes gbfGlow{0%,100%{opacity:.35}45%{opacity:.75}}
+@keyframes gbfSheen{0%{transform:translateX(-130%)}16%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){
+  .gbf-toggle::after{animation:none;transform:translateX(140%)}
+  .gbf-spark svg,.gbf-spark::before{animation:none}
+}
+/* 2) 띠·별자리 1회 선택 잠금 */
+#gbf .locknote{display:flex;align-items:center;gap:7px;margin:10px 0 0;padding:9px 12px;border-radius:11px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);
+  font-size:12.5px;font-weight:650;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+#gbf .locknote svg{width:14px;height:14px;flex:0 0 auto}
+#gbf .grid12 .pickbtn.is-locked{opacity:.34;filter:saturate(.35);pointer-events:none}
+#gbf .grid12 .pickbtn.is-locked:hover{border-color:var(--line)}
+#gbf .grid12 .pickbtn.is-locked:hover .em{transform:none}
+#gbf .grid12.locked{transition:opacity .2s}
+/* 3) 공유 아이콘 · 명언 박스 [공유] */
+#gbf .icobtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--accent-ink);box-shadow:var(--shadow)}
+#gbf .icobtn:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+#gbf .icobtn:active{transform:translateY(1px)}
+#gbf .icobtn svg{width:17px;height:17px;display:block}
+#gbf .rtop .icobtn{margin-left:auto}
+#gbf .tdtop .icobtn{margin-left:auto}
+#gbf .qacts .btn{white-space:nowrap}
+/* 4) 접힌 상세 펼침 배지 */
+#gbf details.more summary{min-height:48px;padding:12px 14px 12px 16px}
+#gbf details.more summary .arw{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:999px;background:rgba(12,100,75,.10);color:var(--accent-ink);
+  transition:transform .24s cubic-bezier(.4,0,.2,1),background .2s}
+[data-theme="dark"] #gbf details.more summary .arw{background:rgba(16,127,95,.22)}
+#gbf details.more summary .arw svg{width:16px;height:16px;display:block}
+#gbf details.more[open] summary .arw{transform:rotate(180deg);background:rgba(12,100,75,.16)}
+[data-theme="dark"] #gbf details.more[open] summary .arw{background:rgba(16,127,95,.30)}
+#gbf details.more summary:hover .arw{background:rgba(12,100,75,.16)}
+/* 5) PC 타로: 덱 가로 전체 + 결과 좌(카드)우(해석) 2단 */
+@media(min-width:960px){
+  #gbf .tarot-cols{display:block}
+  #gbf .tarot-cols>.tcol-a{max-width:none}
+  #gbf .tarot-cols>.tcol-a .pgrid{grid-template-columns:repeat(6,1fr);gap:12px}
+  #gbf .tarot-cols>.tcol-a .deckwrap{margin:0;--cw:clamp(132px,11.5vw,156px);height:calc(var(--cw) * 5 / 3 + 44px)}
+  #gbf .tarot-cols>.tcol-b{margin-top:26px}
+  #gbf .tarot-cols>.tcol-b .tslots.n3{grid-template-columns:repeat(3,1fr);max-width:680px;margin-left:auto;margin-right:auto}
+  #gbf .tread{margin-top:0}
+  #gbf .tdetail:not(.tsynth){display:grid;grid-template-columns:minmax(220px,268px) minmax(0,1fr);
+    gap:12px 30px;align-items:start}
+  #gbf .tdetail:not(.tsynth)>.tdtop{grid-column:1 / -1;margin-bottom:2px}
+  #gbf .tdetail:not(.tsynth)>.tdmedia{grid-column:1;min-width:0}
+  #gbf .tdetail:not(.tsynth)>.tdbody{grid-column:2;min-width:0}
+  #gbf .tdetail:not(.tsynth) .tdimg{width:100%;max-width:none;margin:0 0 12px}
+  #gbf .tdetail:not(.tsynth) .tdline{text-align:left;margin-top:2px}
+  #gbf .tdetail:not(.tsynth) .tddesc{font-size:14.5px}
+  #gbf .tdetail:not(.tsynth) .tkeys{justify-content:flex-start}
+  #gbf .tdetail:not(.tsynth) .qbox{margin-top:16px}
+  /* 사주: 좌 입력 + 우 결과 밸런스 */
+  #gbf .saju-cols:has(> .res[hidden]){grid-template-columns:minmax(0,520px);justify-content:center}
+  #gbf .saju-cols{grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:30px}
+  #gbf .saju-cols>.form{position:sticky;top:96px}
+}
+/* 6) 모바일 타로 텍스트 한 단계 축소 */
+@media(max-width:639px){
+  #gbf .tdetail .tdline{font-size:15.5px;line-height:1.5}
+  #gbf .tdetail .tddesc{font-size:13.5px;line-height:1.65}
+  #gbf .tdetail .qtext{font-size:16.5px;line-height:1.62}
+  #gbf .tdetail.compact .tdline{font-size:15px}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQPB5MSEZV"></script>
 <script>
@@ -1368,12 +1451,14 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
 <section class="panel" id="p-tti" role="tabpanel" aria-labelledby="tb-tti" hidden>
       <p class="pick">내 띠를 하나 고르세요<span>생년월일 없이 띠 하나로 오늘의 결을 봅니다.</span></p>
       <div class="grid12" id="ttiBtns" role="group" aria-label="띠 선택"></div>
+      <p class="locknote" id="ttiLock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>다른 띠·별자리는 문장을 공유하면 열려요</p>
       <div class="res" id="r-tti" hidden aria-live="polite"></div>
     </section>
 
 <section class="panel" id="p-zod" role="tabpanel" aria-labelledby="tb-zod" hidden>
       <p class="pick">내 별자리를 하나 고르세요<span>태어난 달의 자리로 오늘을 읽습니다.</span></p>
       <div class="grid12" id="zodBtns" role="group" aria-label="별자리 선택"></div>
+      <p class="locknote" id="zodLock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>다른 띠·별자리는 문장을 공유하면 열려요</p>
       <div class="res" id="r-zod" hidden aria-live="polite"></div>
     </section>
     </div>
@@ -3683,16 +3768,19 @@ function toast(msg){
   var t = el('gbfToast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200);
 }
-function copyText(txt, okMsg){
+function copyText(txt, okMsg, done){
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); }, function(){ fallbackCopy(txt, okMsg); });
-  } else fallbackCopy(txt, okMsg);
+    navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); if(done) done(true); },
+      function(){ fallbackCopy(txt, okMsg, done); });
+  } else fallbackCopy(txt, okMsg, done);
 }
-function fallbackCopy(txt, okMsg){
+function fallbackCopy(txt, okMsg, done){
   var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast(okMsg); }catch(e){ toast('복사하지 못했습니다'); }
+  var ok = false;
+  try{ document.execCommand('copy'); ok = true; toast(okMsg); }catch(e){ toast('복사하지 못했습니다'); }
   document.body.removeChild(ta);
+  if(done) done(ok);
 }
 
 /* ───────────────────────── 별자리·띠 ───────────────────────── */
@@ -3978,17 +4066,62 @@ function pickQuote(key, axis, pole, seed, opt){
 }
 
 /* ───────────────────────── 공유 · 복사 ───────────────────────── */
-function shareOut(cfg){
-  var txt = cfg.quote[1] + '\n— ' + cfg.quote[2] +
-    '\n\n오늘 할 일: ' + cfg.action +
-    '\n\n글반장 · 오늘의 문장 (No.' + cfg.quote[0] + ')' +
+var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+var CHEV_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+function buildShareText(q, action){
+  return q[1] + '\n— ' + q[2] + (action ? '\n\n오늘 할 일: ' + action : '') +
+    '\n\n글반장 · 오늘의 문장 (No.' + q[0] + ')' +
     '\nhttps://newrangx.github.io/banjang/sample-fortune.html';
-  if(navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches){
-    navigator.share({ title:'글반장 · 오늘의 문장', text:txt }).catch(function(err){
-      if(err && err.name === 'AbortError') return;
-      copyText(txt, '공유 문구를 복사했습니다');
+}
+function shareText(txt, done){
+  var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  if(navigator.share && coarse){
+    navigator.share({ title:'글반장 · 오늘의 문장', text:txt }).then(function(){
+      if(done) done(true, 'share');
+    }).catch(function(err){
+      if(err && err.name === 'AbortError'){ if(done) done(false, 'cancel'); return; }
+      copyText(txt, '공유 문구를 복사했습니다', function(ok){ if(done) done(ok, ok ? 'copy' : 'fail'); });
     });
-  } else copyText(txt, '공유 문구를 복사했습니다');
+    return;
+  }
+  copyText(txt, '공유 문구를 복사했습니다', function(ok){ if(done) done(ok, ok ? 'copy' : 'fail'); });
+}
+function shareOut(cfg, done){
+  shareText(buildShareText(cfg.quote, cfg.action), done);
+}
+
+/* ── 띠·별자리 1회 선택 잠금 (메모리 상태 · 새로고침하면 초기화) ── */
+var PICKLOCK = { locked:false };
+function setPickLock(on){
+  PICKLOCK.locked = !!on;
+  [['ttiBtns','ttiLock'],['zodBtns','zodLock']].forEach(function(p){
+    var box = el(p[0]); if(!box) return;
+    box.classList.toggle('locked', PICKLOCK.locked);
+    [].forEach.call(box.querySelectorAll('.pickbtn'), function(b){
+      var sel = b.getAttribute('aria-pressed') === 'true';
+      var off = PICKLOCK.locked && !sel;
+      b.classList.toggle('is-locked', off);
+      if(off){
+        b.setAttribute('aria-disabled', 'true');
+        b.setAttribute('tabindex', '-1');
+        b.disabled = true;
+      } else {
+        b.removeAttribute('aria-disabled');
+        b.removeAttribute('tabindex');
+        b.disabled = false;
+      }
+    });
+    var nt = el(p[1]); if(nt) nt.hidden = !PICKLOCK.locked;
+  });
+}
+function unlockPicks(){
+  if(!PICKLOCK.locked) return;
+  setPickLock(false);
+  toast('공유 완료 · 다른 띠·별자리를 골라 볼 수 있어요');
+}
+function afterShare(ok, how){
+  if(how === 'cancel'){ toast('공유를 취소했습니다. 공유하면 다른 띠·별자리가 열립니다'); return; }
+  if(ok) unlockPicks();
 }
 
 function quoteBox(q, label, why){
@@ -4000,6 +4133,7 @@ function quoteBox(q, label, why){
     '<div class="qacts">' +
       '<button class="btn" type="button" data-act="' + (label ? 'opp' : 'quote') + '">문장 복사</button>' +
       '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
+      (label ? '' : '<button class="btn" type="button" data-act="share">공유</button>') +
     '</div></div>';
 }
 
@@ -4012,18 +4146,15 @@ function rowsHTML(list){
 /* ───────────────────────── 결과 카드 그리기 ───────────────────────── */
 function resultHTML(cfg){
   var h = '<div class="rescard">';
-  h += '<div class="rtop"><span class="rtag">' + esc(cfg.tag) + '</span><span class="rdate">' + esc(dateLabel()) + '</span></div>';
+  h += '<div class="rtop"><span class="rtag">' + esc(cfg.tag) + '</span><span class="rdate">' + esc(dateLabel()) + '</span>' +
+       '<button class="icobtn" type="button" data-act="share" aria-label="문장 공유" title="공유">' + SHARE_ICON + '</button></div>';
   if(cfg.situRow) h += cfg.situRow;
   h += '<p class="headline">' + esc(cfg.headline) + '</p>';
   h += '<p class="axisline">오늘의 축 · <b>' + esc(pairName(cfg.axis, cfg.pole)) + '</b>' + (cfg.note ? ' · ' + esc(cfg.note) : '') + '</p>';
   h += quoteBox(cfg.quote, '', cfg.reason || '');
   h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(cfg.action) + '</p></div>';
-  h += '<div class="share">' +
-         '<button class="btn primary" type="button" data-act="share">오늘의 문장 공유</button>' +
-         '<button class="btn" type="button" data-act="action">할 일 복사</button>' +
-       '</div>';
   (cfg.details || []).forEach(function(d){
-    h += '<details class="more"><summary>' + esc(d.title) + '<span class="arw">▾</span></summary><div class="mbody">' + d.html + '</div></details>';
+    h += '<details class="more"><summary>' + esc(d.title) + '<span class="arw" aria-hidden="true">' + CHEV_ICON + '</span></summary><div class="mbody">' + d.html + '</div></details>';
   });
   h += '<p class="fineprint">공유 문구에는 생년월일·사주 용어를 넣지 않습니다. 문장과 오늘 할 일만 나갑니다.</p>';
   h += '</div>';
@@ -4035,8 +4166,7 @@ function bindBox(box){
     if(!t) return;
     var cfg = box.__cfg; if(!cfg) return;
     var act = t.dataset.act;
-    if(act === 'share') shareOut(cfg);
-    else if(act === 'action') copyText(cfg.action, '오늘 할 일을 복사했습니다');
+    if(act === 'share') shareOut(cfg, afterShare);
     else if(act === 'quote') copyText(cfg.quote[1] + '\n— ' + cfg.quote[2], '문장을 복사했습니다');
     else if(act === 'opp' && cfg.opposite) copyText(cfg.opposite[1] + '\n— ' + cfg.opposite[2], '문장을 복사했습니다');
   });
@@ -4195,11 +4325,13 @@ function buildTti(){
   }).join('');
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-tti]'); if(!b) return;
+    if(PICKLOCK.locked && b.getAttribute('aria-pressed') !== 'true'){ toast('문장을 공유하면 다른 띠를 고를 수 있어요'); return; }
     var i = +b.dataset.tti;
     [].forEach.call(box.querySelectorAll('.pickbtn'), function(x){
       x.setAttribute('aria-pressed', +x.dataset.tti === i ? 'true' : 'false');
     });
     renderTti(i, true);
+    setPickLock(true);
   });
 }
 function renderTti(i, scroll){
@@ -4269,11 +4401,13 @@ function buildZod(){
   }).join('');
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-zod]'); if(!b) return;
+    if(PICKLOCK.locked && b.getAttribute('aria-pressed') !== 'true'){ toast('문장을 공유하면 다른 별자리를 고를 수 있어요'); return; }
     var i = +b.dataset.zod;
     [].forEach.call(box.querySelectorAll('.pickbtn'), function(x){
       x.setAttribute('aria-pressed', +x.dataset.zod === i ? 'true' : 'false');
     });
     renderZod(i, true);
+    setPickLock(true);
   });
 }
 function renderZod(i, scroll){
@@ -4776,10 +4910,15 @@ function tarotDetail(c, posLabel, posIdx, compact, domPos, noImg, noQuote){
   var action = ACTIONS[c.axis][c.pole];
   var h = '<article class="tdetail' + (compact ? ' compact' : '') + '" data-card="' + c.id + '"' +
     (domPos >= 0 ? ' data-pos="' + domPos + '"' : '') + '>';
-  h += '<div class="tdtop"><span class="tdpos">' + esc(posLabel) + '</span><span class="tdnum">' + esc(c.arc) + '</span></div>';
+  h += '<div class="tdtop"><span class="tdpos">' + esc(posLabel) + '</span>' +
+    '<button class="icobtn" type="button" data-tshare="' + (q ? q[0] : '') + '" aria-label="문장 공유" title="공유"' + (q ? '' : ' hidden') + '>' + SHARE_ICON + '</button>' +
+    '<span class="tdnum">' + esc(c.arc) + '</span></div>';
+  h += '<div class="tdmedia">';
   if(!noImg) h += '<div class="tdimg"><img src="' + tarotImg(c) + '" alt="' + esc(c.n) + ' 타로 카드 앞면" loading="lazy" decoding="async"></div>';
   h += '<h3 class="tdname">' + esc(c.n) + '<span>' + esc(c.en) + '</span></h3>';
   h += '<div class="tkeys">' + c.kw.map(function(k){ return '<span class="tkey">' + esc(k) + '</span>'; }).join('') + '</div>';
+  h += '</div>';
+  h += '<div class="tdbody">';
   h += '<p class="tdline">' + esc(c.line) + '</p>';
   h += '<p class="tddesc">' + esc(c.d) + '</p>';
   if(q && !noQuote){
@@ -4790,6 +4929,7 @@ function tarotDetail(c, posLabel, posIdx, compact, domPos, noImg, noQuote){
       '<div class="qacts">' +
         '<button class="btn" type="button" data-tcopy="' + q[0] + '">문장 복사</button>' +
         '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
+        '<button class="btn" type="button" data-tshare="' + q[0] + '">공유</button>' +
       '</div></div>';
   } else if(q && noQuote){
     /* 3장 종합에서는 카드별 명언을 붙이지 않는다(명언은 종합에서 하나만) */
@@ -4797,6 +4937,7 @@ function tarotDetail(c, posLabel, posIdx, compact, domPos, noImg, noQuote){
     h += '<p class="tip">문장 데이터를 불러오는 중입니다. 잠시 뒤 다시 열면 명언이 붙습니다.</p>';
   }
   h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(action) + '</p></div>';
+  h += '</div>';
   h += '</article>';
   return h;
 }
@@ -4826,12 +4967,13 @@ function tarotSynth(){
       '<div class="qacts">' +
         '<button class="btn" type="button" data-tcopy="' + q[0] + '">문장 복사</button>' +
         '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
+        '<button class="btn" type="button" data-tshare="' + q[0] + '">공유</button>' +
       '</div></div>';
   }
 
   h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(ACTIONS[c3.axis][c3.pole]) + '</p></div>';
 
-  h += '<details class="more"><summary>카드별 해석 보기<span class="arw">▾</span></summary><div class="mbody">' +
+  h += '<details class="more"><summary>카드별 해석 보기<span class="arw" aria-hidden="true">' + CHEV_ICON + '</span></summary><div class="mbody">' +
     cards.map(function(c, i){
       return '<div class="minidet"><b>' + esc(labels[i]) + ' · ' + esc(c.n) + '</b>' +
         '<p>' + esc(c.d) + '</p></div>';
@@ -4885,6 +5027,15 @@ document.addEventListener('click', function(e){
   if(!b) return;
   var q = TQ[b.dataset.tcopy];
   if(q) copyText(q[1] + '\n— ' + q[2], '문장을 복사했습니다');
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-tshare]') : null;
+  if(!b) return;
+  var q = TQ[b.dataset.tshare];
+  if(!q) return;
+  var card = b.closest ? b.closest('.tdetail') : null;
+  var ap = card ? card.querySelector('.actbox p') : null;
+  shareText(buildShareText(q, ap ? ap.textContent.trim() : ''), afterShare);
 });
 
 /* ───────────────────────── 탭 ───────────────────────── */
