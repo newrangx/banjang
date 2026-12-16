@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /banjang/admin.html
 
-# AI 검색·답변 엔진 크롤러 — 아카이브 본문 열람 허용 (관리자 화면은 제외)
+# AI 검색·답변 엔진 크롤러 — 문장 수집 본문 열람 허용 (관리자 화면은 제외)
 User-agent: GPTBot
 Allow: /banjang/
 Disallow: /banjang/admin.html

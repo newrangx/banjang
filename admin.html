@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>글반장 · 관리자</title>
+<title>글반장 문장 수집 · 관리자</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -214,7 +214,7 @@ h3.sec:first-child{margin-top:0}
     <div class="top-r">
       <span class="who" id="who"></span>
       <a href="notices.html" target="_blank" rel="noopener">공지 보기</a>
-      <a href="./">아카이브 홈</a>
+      <a href="./">문장 수집 홈</a>
       <button id="logout" hidden>로그아웃</button>
     </div>
   </div>
@@ -223,7 +223,7 @@ h3.sec:first-child{margin-top:0}
 <main class="wrap">
   <section class="login" id="login">
     <h1>관리자 로그인</h1>
-    <p class="d">글반장 아카이브 운영 계정으로 로그인합니다. 댓글·제보·하트·지표·배너·공지를 여기서 관리합니다.</p>
+    <p class="d">글반장 문장 수집 운영 계정으로 로그인합니다. 댓글·제보·하트·지표·배너·공지를 여기서 관리합니다.</p>
     <form id="login-form" autocomplete="on">
       <label for="email">이메일</label>
       <input id="email" type="email" inputmode="email" autocomplete="username" placeholder="admin@example.com" required>
@@ -322,7 +322,7 @@ h3.sec:first-child{margin-top:0}
       </div>
       <p class="meta" id="meta-rel"></p>
       <div class="list" id="list-rel"><div class="empty">불러오는 중…</div></div>
-      <p class="hint"><b>숨김</b>을 누르면 그 문장쌍은 아카이브 상세 화면의 비슷한·반대 목록에서 바로 빠집니다. <b>신고 비우기</b>는 검토를 마쳤다는 뜻으로 큐에서 지웁니다(추천은 그대로 유지).</p>
+      <p class="hint"><b>숨김</b>을 누르면 그 문장쌍은 문장 상세 화면의 비슷한·반대 목록에서 바로 빠집니다. <b>신고 비우기</b>는 검토를 마쳤다는 뜻으로 큐에서 지웁니다(추천은 그대로 유지).</p>
     </div>
 
     <div class="pane" id="pane-banner" hidden>
@@ -389,7 +389,7 @@ h3.sec:first-child{margin-top:0}
             <div class="frow">
               <div class="fcol">
                 <label for="n-title">제목</label>
-                <input id="n-title" type="text" maxlength="120" placeholder="예: 11월 24일 아카이브 점검 안내">
+                <input id="n-title" type="text" maxlength="120" placeholder="예: 11월 24일 사이트 점검 안내">
               </div>
             </div>
             <div class="frow">
@@ -702,7 +702,7 @@ function renderCmt(){
   el('list-cmt').innerHTML = rows.length ? ordered.map(function(r){ return cmtRow(r, r.parent_id ? byId[r.parent_id] : null); }).join('')
     : (CMTS.length
       ? '<div class="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>'
-      : '<div class="empty"><b>아직 댓글이 없습니다</b>방문자가 문장 상세 화면에서 한 줄 댓글을 남기면 이 자리에 쌓입니다.<br><a href="./" target="_blank" rel="noopener">아카이브 열어 확인하기</a></div>');
+      : '<div class="empty"><b>아직 댓글이 없습니다</b>방문자가 문장 상세 화면에서 한 줄 댓글을 남기면 이 자리에 쌓입니다.<br><a href="./" target="_blank" rel="noopener">사이트 열어 확인하기</a></div>');
 }
 function loadCmt(){
   el('list-cmt').innerHTML = '<div class="empty">불러오는 중…</div>';
@@ -738,7 +738,7 @@ function renderSub(){
   el('list-sub').innerHTML = rows.length ? rows.map(subRow).join('')
     : (SUBS.length
       ? '<div class="empty">검색 결과가 없습니다.</div>'
-      : '<div class="empty"><b>아직 제보가 없습니다</b>방문자가 <b>문장 제보하기</b>로 보낸 문장이 이 자리에 쌓입니다. 보낸 문장은 아카이브의 “방문자 제보 문장”에 바로 노출됩니다.</div>');
+      : '<div class="empty"><b>아직 제보가 없습니다</b>방문자가 <b>문장 제보하기</b>로 보낸 문장이 이 자리에 쌓입니다. 보낸 문장은 문장 수집의 “방문자 제보 문장”에 바로 노출됩니다.</div>');
 }
 function loadSub(){
   el('list-sub').innerHTML = '<div class="empty">불러오는 중…</div>';
@@ -1030,7 +1030,7 @@ function renderBanners(){
   el('cnt-banner').textContent = BANNERS.length || '';
   el('meta-banner').textContent = BANNERS.length ? '전체 ' + BANNERS.length + '건 · 노출 중 ' + BANNERS.filter(function(b){return b.active;}).length + '건' : '';
   el('list-banner').innerHTML = BANNERS.length ? BANNERS.map(bannerRow).join('')
-    : '<div class="empty"><b>올라간 배너가 없습니다</b>위에서 PC(1140×180)와 모바일(750×250) 이미지를 올리면 아카이브 맨 위에 한 장만 노출됩니다.</div>';
+    : '<div class="empty"><b>올라간 배너가 없습니다</b>위에서 PC(1140×180)와 모바일(750×250) 이미지를 올리면 첫 화면 맨 위에 한 장만 노출됩니다.</div>';
 }
 function loadBanners(){
   var op = el('og-prev');
