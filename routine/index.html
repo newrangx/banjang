@@ -604,7 +604,9 @@ function rtInitSync(){
   if(!window.DSync) return;
   rtSync=DSync.open(SYNC_APP);
   rtSync.on(function(key,value){ if(key==='checks') rtApply(value); });
-  rtSync.start();
+  rtSync.start().then(function(ok){
+    if(ok && rtSync.value('checks')===undefined) rtSync.put('checks', rtMakeFlags(0));
+  });
 }
 function setSaveState(t,err){
   var el=document.getElementById('saveState');

@@ -1112,7 +1112,9 @@ function initBMSync(){
   if (!window.DSync) return;
   dsync = DSync.open(SYNC_APP);
   dsync.on(function(key, value){ if (key === 'bm') applyRemoteBM(value); });
-  dsync.start();
+  dsync.start().then(function(ok){
+    if (ok && dsync.value('bm') === undefined) dsync.put('bm', bmToFlags(0));
+  });
 }
 
 var results = [];
