@@ -1428,7 +1428,7 @@ main.wrap .meta{padding:14px 0 0}
 .dga-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .dga-body{display:grid;gap:13px;padding:13px}
 @media(min-width:760px){.dga-body{grid-template-columns:168px minmax(0,1fr);align-items:start}}
-.dga-card{position:relative;margin:0 auto;width:132px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.dga-card{position:relative;margin:0 auto;width:132px;aspect-ratio:3/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
 .dga-card img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover}
 .dga-card .dga-icon{display:flex;align-items:center;justify-content:center;aspect-ratio:3/5}
 .dga-card .dga-icon img{width:64%;height:auto;aspect-ratio:1;object-fit:contain}
@@ -5329,7 +5329,7 @@ function elRel(a, b){
 }
 function ttiYears(i){
   var out = [];
-  for(var y = 1944; y <= 2004; y++){ if(((((y - 4) % 12) + 12) % 12) === i) out.push(y); }
+  for(var y = 1956; y <= 2004; y++){ if(((((y - 4) % 12) + 12) % 12) === i) out.push(y); }
   return out;
 }
 function yearText(i, Y){
