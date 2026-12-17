@@ -862,7 +862,7 @@ main.wrap .meta{padding:14px 0 0}
 .gb-fortune{
   --gbf-face:linear-gradient(180deg,#121C18 0%,#0E1512 100%); /* 다크: 페이지(#0B0F14)보다 한 톤 다른 서피스 */
   --gbf-edge:rgba(255,255,255,.09);
-  max-width:1180px;margin:14px auto 22px;border:1px solid var(--gbf-edge);border-radius:22px;
+  max-width:min(1180px,calc(100% - 32px));margin:14px auto 22px;border:1px solid var(--gbf-edge);border-radius:22px;
   background:var(--gbf-face)}
 [data-theme="light"] .gb-fortune{
   --gbf-face:linear-gradient(180deg,#F1F7F4 0%,#E8F1EC 100%); /* 라이트: 차분한 그린 틴트 미색 */
@@ -914,7 +914,7 @@ main.wrap .meta{padding:14px 0 0}
 #gbf .toast{position:fixed}
 #gbf .rescard,#gbf .tdetail,#gbf #tSlots,#gbf .res,#gbf .qbox{scroll-margin-top:76px}
 @media(max-width:640px){
-  .gb-fortune{margin:12px 12px 18px;border-radius:18px}
+  .gb-fortune{margin:12px auto 18px;max-width:calc(100% - 24px);border-radius:18px}
   .gb-fortune .gbf-in{padding:20px 0 8px}
   #gbf .deckwrap{margin-left:-14px;margin-right:-14px}
 }
