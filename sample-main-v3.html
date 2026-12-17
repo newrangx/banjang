@@ -1634,6 +1634,23 @@ main.wrap .meta{padding:14px 0 0}
 #gbf .tcard.sel{box-shadow:0 0 0 2px var(--tgold),0 12px 22px rgba(0,0,0,.22);border-radius:9px}
 #gbf .tcard.sel .tnum{color:#1F1806;background:var(--tgold);border-radius:999px;margin:0 7px;padding:2px 0;bottom:6px}
 #gbf .tcard.dim{opacity:.5}
+#gbf .dockwrap{position:relative}
+#gbf .docknav{position:absolute;top:52%;transform:translateY(-50%);width:38px;height:38px;padding:0;z-index:60;
+  display:none;align-items:center;justify-content:center;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+#gbf .docknav.prev{left:4px}
+#gbf .docknav.next{right:4px}
+#gbf .docknav svg{width:16px;height:16px;display:block}
+#gbf .docknav:hover{border-color:var(--accent-line);color:var(--accent-ink)}
+#gbf .docknav:active{transform:translateY(-50%) scale(.94)}
+@media(min-width:641px){
+  #gbf .docknav{display:inline-flex}
+  #gbf .dock{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+  #gbf .dock::-webkit-scrollbar{height:7px;display:block}
+  #gbf .dock::-webkit-scrollbar-track{background:transparent}
+  #gbf .dock::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}
+  #gbf .dock::-webkit-scrollbar-thumb:hover{background:var(--accent-line)}
+}
 #gbf .dockhint{display:flex;justify-content:space-between;gap:8px;margin:2px 0 0;padding:0 2px;
   font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 @media(min-width:640px){#gbf .tcard{--dcw:88px}#gbf .dock{gap:9px;padding:40px 16px 14px}}
@@ -1890,6 +1907,12 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
 
       <div class="dockwrap" id="tDockWrap">
         <div class="dock" id="tDock" role="group" aria-label="오늘의 타로 카드 72장. 번호를 보고 한 장을 고릅니다."></div>
+        <button class="docknav prev" id="tPrev" type="button" aria-label="앞 카드로">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        </button>
+        <button class="docknav next" id="tNext" type="button" aria-label="뒤 카드로">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
       </div>
       <p class="dockhint" id="tDockHint" aria-hidden="true"><span>1 – 72</span><span>좌우로 넘겨 고르세요</span></p>
 
@@ -5931,6 +5954,23 @@ function buildTarot(){
     else if(e.key === 'ArrowLeft'){ e.preventDefault(); var pv = b.previousElementSibling; if(pv) pv.focus(); }
     else if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tarotPick(p); }
   });
+  function scrollDock(dir){
+    var box = el('tDock');
+    if(!box) return;
+    if(!TSTATE.step) measureDock();
+    box.scrollBy({ left: dir * TSTATE.step * 4, behavior:'smooth' });
+  }
+  el('tPrev').addEventListener('click', function(){ scrollDock(-1); });
+  el('tNext').addEventListener('click', function(){ scrollDock(1); });
+  dock.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var max = dock.scrollWidth - dock.clientWidth;
+    if(max <= 0) return;
+    var atStart = dock.scrollLeft <= 0, atEnd = dock.scrollLeft >= max - 1;
+    if((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
+    dock.scrollLeft += e.deltaY;
+    if(e.cancelable) e.preventDefault();
+  }, { passive:false });
   el('tMode1').addEventListener('click', function(){ if(TSTATE.mode !== 'one') setTarotMode('one'); });
   el('tMode3').addEventListener('click', function(){ if(TSTATE.mode !== 'three') setTarotMode('three'); });
   el('tRedraw').addEventListener('click', function(){ tarotReset(); toast('카드를 다시 펼쳤습니다'); });
