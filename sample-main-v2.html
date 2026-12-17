@@ -1296,6 +1296,208 @@ main.wrap .meta{padding:14px 0 0}
   #gbf .tdetail .qtext{font-size:16.5px;line-height:1.62}
   #gbf .tdetail.compact .tdline{font-size:15px}
 }
+
+/* =====================================================================
+   2026-12-17 개편 — ① 운세 바 글로우 이펙트 ② 공유 시인성
+   ③ 타로 6×2 / PC 1줄 ④ 띠·별자리 문구 정리 ⑤ 상세 운세 3안
+   ===================================================================== */
+
+/* ①-1 운세 바: 안쪽 은은한 그라데이션 + 상단 테두리 빛 + 별빛 입자 */
+.sheet,.gbf-bar,.dfvbar{--accent:var(--gold);--on-accent:var(--gold-ink)}
+.gbf-toggle{
+  background:
+    radial-gradient(120% 170% at 6% -30%, rgba(12,100,75,.16), rgba(12,100,75,0) 60%),
+    radial-gradient(100% 150% at 98% 118%, rgba(60,194,152,.18), rgba(60,194,152,0) 62%),
+    linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,0) 58%),
+    var(--card);
+  border:1px solid var(--accent-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 16px 26px -20px rgba(60,194,152,.95),
+    inset 0 -14px 24px -22px rgba(12,100,75,.55),
+    0 8px 22px -14px rgba(12,100,75,.55),
+    var(--shadow);
+}
+[data-theme="dark"] .gbf-toggle{
+  background:
+    radial-gradient(120% 170% at 6% -30%, rgba(16,127,95,.34), rgba(16,127,95,0) 62%),
+    radial-gradient(100% 150% at 98% 118%, rgba(60,194,152,.26), rgba(60,194,152,0) 64%),
+    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0) 58%),
+    var(--card);
+  border-color:rgba(60,194,152,.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 16px 26px -20px rgba(60,194,152,.85),
+    0 8px 24px -14px rgba(0,0,0,.7),
+    var(--shadow);
+}
+/* 상단 테두리에 걸리는 빛 */
+.gbf-toggle::before{content:"";position:absolute;left:7%;right:7%;top:-0.5px;height:1.6px;z-index:2;pointer-events:none;
+  border-radius:2px;
+  background:linear-gradient(90deg,rgba(12,100,75,0),rgba(60,194,152,.85) 20%,rgba(238,252,246,.98) 50%,rgba(60,194,152,.85) 80%,rgba(12,100,75,0));
+  opacity:.9}
+[data-theme="dark"] .gbf-toggle::before{
+  background:linear-gradient(90deg,rgba(16,127,95,0),rgba(60,194,152,.9) 20%,rgba(214,247,235,.95) 50%,rgba(60,194,152,.9) 80%,rgba(16,127,95,0));
+  opacity:1}
+/* 별빛 입자 (4각 별 · 순수 CSS) */
+.gbf-toggle>.gbf-p{position:absolute;z-index:1;width:6px;height:6px;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#F4FFFA 0%,#7FE1C0 55%,rgba(60,194,152,0) 100%);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  animation:gbfStar 5.2s ease-in-out infinite}
+.gbf-toggle>.gbf-p.p1{left:9%;top:24%;width:7px;height:7px;animation-delay:.1s}
+.gbf-toggle>.gbf-p.p2{left:32%;top:64%;width:4px;height:4px;animation-delay:1.4s;animation-duration:4.4s}
+.gbf-toggle>.gbf-p.p3{left:58%;top:18%;width:5px;height:5px;animation-delay:2.6s;animation-duration:6s}
+.gbf-toggle>.gbf-p.p4{left:74%;top:72%;width:4px;height:4px;animation-delay:.9s;animation-duration:5.6s}
+.gbf-toggle>.gbf-p.p5{left:88%;top:38%;width:6px;height:6px;animation-delay:3.3s;animation-duration:6.4s}
+.gbf-toggle>.gbf-p.p6{left:46%;top:82%;width:3px;height:3px;animation-delay:2s;animation-duration:4.2s}
+@keyframes gbfStar{
+  0%,62%,100%{opacity:0;transform:scale(.35) rotate(0deg)}
+  72%{opacity:.95;transform:scale(1.05) rotate(12deg)}
+  80%{opacity:.35;transform:scale(.7) rotate(22deg)}
+  88%{opacity:.8;transform:scale(.95) rotate(30deg)}
+}
+/* ①-2 우측 접기/펼치기 버튼 */
+.gbf-more{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;margin-left:4px;
+  padding:7px 10px 7px 12px;border-radius:999px;background:var(--accent);color:#fff;
+  font-size:12px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 4px 12px -6px rgba(12,100,75,.9)}
+[data-theme="dark"] .gbf-more{box-shadow:0 4px 14px -6px rgba(0,0,0,.85)}
+.gbf-more svg{width:14px;height:14px;display:block;transition:transform .26s ease}
+.gbf-toggle[aria-expanded="true"] .gbf-more svg{transform:rotate(180deg)}
+.gbf-toggle:hover .gbf-more{filter:brightness(1.06)}
+@media(max-width:400px){.gbf-txt span{font-size:12px}.gbf-more{font-size:11.5px;padding:6px 9px 6px 10px}}
+@media(max-width:700px){.dfvbar em{display:none}}
+@media (prefers-reduced-motion:reduce){.gbf-toggle>.gbf-p{animation:none;opacity:0}}
+
+/* ② 결과 카드 [공유] 시인성 · 잠금 안내를 공유 버튼으로 */
+#gbf .sharepill{display:inline-flex;align-items:center;gap:6px;margin-left:auto;min-height:40px;padding:0 15px;
+  border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  font-size:13px;font-weight:750;letter-spacing:-.01em;
+  box-shadow:0 8px 18px -10px rgba(12,100,75,.95)}
+#gbf .sharepill svg{width:15px;height:15px}
+#gbf .sharepill:hover{filter:brightness(1.06)}
+#gbf .sharepill:active{transform:translateY(1px)}
+#gbf .qacts .btn[data-act="share"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#gbf button.locknote{width:100%;justify-content:center;gap:8px;cursor:pointer;text-align:center;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);
+  font-size:12.5px;font-weight:700;line-height:1.45;min-height:42px}
+#gbf button.locknote:hover{background:rgba(12,100,75,.14)}
+[data-theme="dark"] #gbf button.locknote:hover{background:rgba(16,127,95,.26)}
+#gbf button.locknote b{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  background:var(--accent);color:#fff;font-weight:750}
+#gbf button.locknote svg{width:14px;height:14px;flex:0 0 auto}
+#gbf .locknote[hidden]{display:none!important}
+
+/* ③ 타로 카드: 모바일 6×2 · PC 1줄 12장 */
+#gbf .pgrid{grid-template-columns:repeat(6,1fr);gap:6px}
+#gbf .pgrid .gcard{border-radius:8px;aspect-ratio:3/5}
+#gbf .pgrid .gcard .face{border-radius:8px}
+@media(min-width:640px){#gbf .pgrid{grid-template-columns:repeat(6,1fr);gap:9px}}
+@media(min-width:960px){
+  #gbf .pgrid,#gbf .tarot-cols>.tcol-a .pgrid{grid-template-columns:repeat(12,1fr);gap:8px}
+  #gbf .pgridwrap{max-width:none}
+}
+
+/* ④ 띠·별자리 결과: 띠/별자리 설명 + 추천 이유 한 줄 */
+#gbf .rsub{margin:12px 0 0;padding:10px 12px;border-radius:11px;border:1px solid var(--accent-line);
+  background:var(--accent-soft);font-size:12.8px;line-height:1.6;color:var(--text);word-break:keep-all}
+#gbf .rsub b{color:var(--accent-ink);font-weight:750}
+#gbf .rsub .why{display:block;margin-top:3px;color:var(--muted);font-size:12.2px}
+
+/* ⑤ 상세 시트 · 오늘의 운세 3안 공통 */
+.dfv-note{margin:0 0 10px;font-size:11.8px;color:var(--muted);line-height:1.5}
+.dfv-lk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.dfv-lk>div{border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--card2);text-align:left;min-width:0}
+.dfv-lk i{display:block;font-style:normal;font-size:11.2px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dfv-lk b{display:block;margin-top:3px;font-size:14.5px;font-weight:750;color:var(--text);word-break:keep-all}
+.dfv-sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
+.dfv-acts{display:flex;gap:8px;margin-top:14px}
+.dfv-acts .btn{flex:1 1 auto;justify-content:center;min-height:44px}
+.dfv-acts .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:750}
+.sheet .acts .btn.fort{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);font-weight:750}
+.sheet .acts .btn.fort[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ⑤-A 지과장 안: 시트 안 인라인 아코디언 */
+.dga{margin-top:14px;border:1px solid var(--accent-line);border-radius:14px;background:var(--surface-a);overflow:hidden}
+.dga-top{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.dga-top h3{margin:0;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--text)}
+.dga-top span{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.dga-chiprow{display:flex;gap:6px;padding:12px 13px 0}
+.dga-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;
+  font-size:12.5px;font-weight:650;color:var(--text);min-height:34px}
+.dga-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dga-body{display:grid;gap:13px;padding:13px}
+@media(min-width:760px){.dga-body{grid-template-columns:168px minmax(0,1fr);align-items:start}}
+.dga-card{margin:0 auto;width:132px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.dga-card img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover}
+.dga-card .dga-icon{display:flex;align-items:center;justify-content:center;aspect-ratio:3/5}
+.dga-card .dga-icon img{width:64%;height:auto;aspect-ratio:1;object-fit:contain}
+@media(min-width:760px){.dga-card{width:100%}}
+.dga-name{margin:0;font-size:13px;font-weight:750;color:var(--accent-ink)}
+.dga-line{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--copy);word-break:keep-all}
+.dga-kw{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0}
+.dga-kw span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:650}
+.dga-selrow{margin:10px 0 0}
+.dga-selrow select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  color:var(--text);font-size:13.5px;padding:0 10px}
+.dga-hint{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.dga-hint a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+
+/* ⑤-B 뮤대리 안: 문장이 곧 오늘의 운세인 카드 */
+.dmu{margin-top:14px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:16px;
+  background:var(--card);box-shadow:var(--shadow)}
+.dmu-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dmu-top h3{margin:0;font-size:14px;font-weight:750;letter-spacing:-.01em;color:var(--text)}
+.dmu-top span{font-size:11.8px;color:var(--muted)}
+.dmu-verdict{margin:11px 0 0;font-size:19px;line-height:1.5;font-weight:750;letter-spacing:-.025em;color:var(--accent-ink);word-break:keep-all}
+@media(max-width:380px){.dmu-verdict{font-size:17.5px}}
+.dmu-q{margin:11px 0 0;padding:0 0 0 12px;border-left:3px solid var(--accent);
+  font-size:13.5px;line-height:1.62;color:var(--muted);word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.dmu-todo{margin:14px 0 0;padding-top:13px;border-top:1px dashed var(--line);
+  font-size:14px;line-height:1.55;color:var(--text);word-break:keep-all}
+.dmu-todo b{display:block;margin-bottom:4px;font-size:11.3px;letter-spacing:.04em;color:var(--muted);font-weight:700}
+
+/* ⑤-C 피클 안: 카드 뽑기 패널 */
+.dpf-hero{position:relative;border-radius:18px;padding:20px 16px 22px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -12%, #1E8564 0%, #0C644B 52%, #05291C 100%);
+  color:#EAF7F1;box-shadow:0 16px 36px -24px rgba(6,48,31,.9)}
+.dpf-hero::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1.4px;
+  background:linear-gradient(90deg,rgba(12,100,75,0),rgba(126,225,192,.85) 50%,rgba(12,100,75,0));opacity:.85}
+.dpf-eyebrow{position:relative;font-size:11px;letter-spacing:.1em;color:rgba(234,247,241,.78)}
+.dpf-title{position:relative;margin:6px 0 0;font-size:16.5px;font-weight:750;letter-spacing:-.02em}
+.dpf-card{position:relative;display:block;width:146px;height:243px;margin:16px auto 0;padding:0;border:0;background:none;
+  perspective:1000px;-webkit-tap-highlight-color:transparent}
+.dpf-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.2,1,.3,1)}
+.dpf-card.on .dpf-inner{transform:rotateY(180deg)}
+.dpf-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.75)}
+.dpf-back{display:flex;align-items:center;justify-content:center;color:#D9B56C;background:#06301F;
+  border:1px solid rgba(217,181,108,.45)}
+.dpf-back svg{width:82%;height:88%}
+.dpf-front{transform:rotateY(180deg);background:#fff}
+.dpf-front img{width:100%;height:100%;object-fit:cover;display:block}
+.dpf-name{position:relative;margin:13px 0 0;font-size:12.5px;font-weight:750;letter-spacing:.04em;color:#B7E8D6}
+.dpf-line{position:relative;margin:7px auto 0;max-width:28em;font-size:15.5px;line-height:1.6;color:#F3FBF8;word-break:keep-all}
+.dpf-why{position:relative;margin:10px auto 0;max-width:30em;font-size:11.5px;line-height:1.5;color:rgba(234,247,241,.6)}
+.dpf-tap{position:relative;display:inline-flex;align-items:center;gap:5px;margin:12px auto 0;padding:7px 13px;
+  border-radius:999px;border:1px solid rgba(234,247,241,.28);background:rgba(255,255,255,.07);
+  font-size:11.8px;color:rgba(234,247,241,.9)}
+.dpf-quote{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:13.8px;line-height:1.6;
+  color:var(--copy);word-break:keep-all;white-space:pre-line}
+.dpf-quote cite{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--muted)}
+
+/* ⑤-D 시안 비교 런처 (검수용 · index 승격 시 제거) */
+.dfvbar{border-bottom:1px solid var(--line);background:var(--surface-a)}
+.dfvbar .wrap{display:flex;align-items:center;gap:7px;padding:7px 0;overflow-x:auto;scrollbar-width:none}
+.dfvbar .wrap::-webkit-scrollbar{display:none}
+.dfvbar .lbl{flex:0 0 auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.dfvbar a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--text);text-decoration:none}
+.dfvbar a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dfvbar em{font-style:normal;opacity:.7;font-size:11px}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQPB5MSEZV"></script>
 <script>
@@ -1326,6 +1528,17 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
   </div>
 </header>
 
+<!-- 검수용: 문장 상세 '오늘의 운세' 3안 비교 런처 (index 승격 시 제거) -->
+<nav class="dfvbar" id="dfvbar" aria-label="상세 운세 시안 선택">
+  <div class="wrap">
+    <span class="lbl">상세 운세 시안</span>
+    <a href="?detail_ver=gemini" data-dfv="gemini" onclick="location.href=location.pathname+'?detail_ver=gemini'+location.hash;return false;">1 지과장</a>
+    <a href="?detail_ver=muse" data-dfv="muse" onclick="location.href=location.pathname+'?detail_ver=muse'+location.hash;return false;">2 뮤대리</a>
+    <a href="?detail_ver=pickle" data-dfv="pickle" onclick="location.href=location.pathname+'?detail_ver=pickle'+location.hash;return false;">3 피클</a>
+    <em>문장을 눌러 [오늘의 운세]로 비교하세요</em>
+  </div>
+</nav>
+
 <div class="wrap pin-head">
   <h1 class="sr-only">글반장 문장 수집 — 2,898개 명언·좋은 글 검색</h1>
   <div class="searchbox pin-search">
@@ -1339,9 +1552,10 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
 <section class="gbf-bar" aria-label="오늘의 운세">
   <div class="wrap">
     <button class="gbf-toggle" id="gbfToggle" type="button" aria-expanded="false" aria-controls="gbfBody">
+      <span class="gbf-p p1" aria-hidden="true"></span><span class="gbf-p p2" aria-hidden="true"></span><span class="gbf-p p3" aria-hidden="true"></span><span class="gbf-p p4" aria-hidden="true"></span><span class="gbf-p p5" aria-hidden="true"></span><span class="gbf-p p6" aria-hidden="true"></span>
       <span class="gbf-spark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 2.4l1.7 4.3 4.3 1.7-4.3 1.7L10 14.4l-1.7-4.3L4 8.4l4.3-1.7z"/><path d="M15.6 13.4l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
       <span class="gbf-txt"><b>오늘의 운세 × 문장</b><span>타로 · 사주 · 띠 · 별자리로 오늘의 문장 뽑기</span></span>
-      <span class="gbf-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span>
+      <span class="gbf-more" aria-hidden="true"><span id="gbfMoreTxt">펼치기</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span>
     </button>
   </div>
 </section>
@@ -1451,14 +1665,14 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
 <section class="panel" id="p-tti" role="tabpanel" aria-labelledby="tb-tti" hidden>
       <p class="pick">내 띠를 하나 고르세요<span>생년월일 없이 띠 하나로 오늘의 결을 봅니다.</span></p>
       <div class="grid12" id="ttiBtns" role="group" aria-label="띠 선택"></div>
-      <p class="locknote" id="ttiLock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>다른 띠·별자리는 문장을 공유하면 열려요</p>
+      <button class="locknote" id="ttiLock" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg><span>다른 띠·별자리는 문장을 공유하면 열려요</span><b>공유하기</b></button>
       <div class="res" id="r-tti" hidden aria-live="polite"></div>
     </section>
 
 <section class="panel" id="p-zod" role="tabpanel" aria-labelledby="tb-zod" hidden>
       <p class="pick">내 별자리를 하나 고르세요<span>태어난 달의 자리로 오늘을 읽습니다.</span></p>
       <div class="grid12" id="zodBtns" role="group" aria-label="별자리 선택"></div>
-      <p class="locknote" id="zodLock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>다른 띠·별자리는 문장을 공유하면 열려요</p>
+      <button class="locknote" id="zodLock" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg><span>다른 띠·별자리는 문장을 공유하면 열려요</span><b>공유하기</b></button>
       <div class="res" id="r-zod" hidden aria-live="polite"></div>
     </section>
     </div>
@@ -2104,7 +2318,9 @@ var I = {
   next:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M8.6 4.4 12.2 8l-3.6 3.6"/></svg>',
   image:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.8" width="11.2" height="10.4" rx="1.8"/><circle cx="5.9" cy="6.1" r="1.05"/><path d="m3.2 11.9 3-3a1.3 1.3 0 0 1 1.8 0l4 3.5"/></svg>',
   heart:'<svg class="ic ic-heart" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.1S2.6 10.1 2.6 6.5a3 3 0 0 1 5.4-1.7 3 3 0 0 1 5.4 1.7c0 3.6-5.4 6.6-5.4 6.6Z"/></svg>',
-  play:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 3.5v9c0 .4.45.65.79.44l7.1-4.5a.52.52 0 0 0 0-.88l-7.1-4.5a.52.52 0 0 0-.79.44Z"/></svg>'
+  play:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 3.5v9c0 .4.45.65.79.44l7.1-4.5a.52.52 0 0 0 0-.88l-7.1-4.5a.52.52 0 0 0-.79.44Z"/></svg>',
+  fort:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 2.1l1.25 3.15 3.15 1.25-3.15 1.25L7.4 10.9 6.15 7.75 3 6.5l3.15-1.25z"/><path d="M12.3 10.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg>',
+  share:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.6V2.6"/><path d="M5.3 5.3 8 2.6l2.7 2.7"/><path d="M3.3 8.8v3.2a1.4 1.4 0 0 0 1.4 1.4h6.6a1.4 1.4 0 0 0 1.4-1.4V8.8"/></svg>'
 };
 
 /* ---------- today ---------- */
@@ -2164,12 +2380,12 @@ function shareQuote(num, from){
       .then(function(){ gbEvent('share_kakao', { quote_num: num, from: from, via: 'webshare' }); })
       .catch(function(err){
         if (err && err.name === 'AbortError') return;
-        copyText(text ? text + '\n\n' + url : url, '카톡에 붙여넣을 문장과 링크를 복사했습니다');
+        copyText(text ? text + '\n\n' + url : url, '공유할 문장과 링크를 복사했습니다');
         gbEvent('share_copy', { quote_num: num, from: from, via: 'clipboard' });
       });
     return;
   }
-  copyText(text ? text + '\n\n' + url : url, '카톡에 붙여넣을 문장과 링크를 복사했습니다');
+  copyText(text ? text + '\n\n' + url : url, '공유할 문장과 링크를 복사했습니다');
   gbEvent('share_copy', { quote_num: num, from: from, via: 'clipboard' });
 }
 
@@ -2220,7 +2436,7 @@ function openDetail(i, noPush, from){
   }
   lastFocus = document.activeElement;
   var it = ITEMS[i];
-  gbEvent('view_quote', { quote_num: it[NUM], category: CATS[it[CAT]], from: from || 'grid' });
+  if (from !== 'restore') gbEvent('view_quote', { quote_num: it[NUM], category: CATS[it[CAT]], from: from || 'grid' });
   var axis = PAIRS[it[PAIR]];
   var side = it[POLE] === 0 ? axis[0] : axis[1];
   var other = it[POLE] === 0 ? axis[1] : axis[0];
@@ -2245,10 +2461,11 @@ function openDetail(i, noPush, from){
     '<div class="acts">'+
       (IMG_EXISTS(i) ? '<button class="btn solid" id="s-img">'+I.image+'이미지 보기</button>' : '')+
       '<button class="btn" id="s-copy">'+I.copy+'문장 복사</button>'+
-      '<button class="btn" id="s-link">'+I.link+'링크 복사</button>'+
+      '<button class="btn" id="s-share">'+I.share+'공유하기</button>'+
       '<button class="btn'+(BMSET[it[NUM]]?' on':'')+'" id="s-bm">'+I.heart+'<span id="s-bm-t">'+heartLabel(it[NUM], hc)+'</span></button>'+
-      '<button class="btn" id="s-kakao">'+I.kakao+'카톡 공유</button>'+
+      '<button class="btn fort" id="s-fort" aria-expanded="false">'+I.fort+'오늘의 운세</button>'+
     '</div>'+
+    '<div class="fortslot" id="s-fort-slot"></div>'+
     commentsHTML(it[NUM])+
     '</div>'+
     (relBody ? '<div class="relband">'+relBody+'</div>' : '');
@@ -2257,7 +2474,8 @@ function openDetail(i, noPush, from){
   document.body.style.overflow = 'hidden';
   el('s-close').onclick = closeDetail;
   el('s-copy').onclick = function(){ copyText(it[AUTH] ? it[TXT] + '\n\n— ' + it[AUTH] : it[TXT]); gbEvent('copy_quote', { quote_num: it[NUM] }); };
-  el('s-link').onclick = function(){ copyText('https://newrangx.github.io/banjang/#s=' + it[NUM], '문장 링크를 복사했습니다'); gbEvent('share_copy', { quote_num: it[NUM], from: 'sheet' }); };
+  el('s-share').onclick = function(){ shareQuote(it[NUM], 'sheet'); };
+  el('s-fort').onclick = function(){ toggleFortune(i); };
   if (el('s-img')) el('s-img').onclick = function(){ openImg(i, 'sheet'); };
   el('s-bm').onclick = function(){ toggleBM(it[NUM]); };
   el('s-auth').onclick = function(){
@@ -2271,7 +2489,6 @@ function openDetail(i, noPush, from){
     window.scrollTo({top: el('grid').offsetTop - 170, behavior:'smooth'});
     toast('저자 · '+a+' 문장을 찾았습니다');
   };
-  el('s-kakao').onclick = function(){ shareQuote(it[NUM], 'sheet'); };
   loadComments(it[NUM]);
   commentsInit(it[NUM]);
   Array.prototype.forEach.call(el('sheetin').querySelectorAll('.mini'), function(b){
@@ -2288,6 +2505,258 @@ function openDetail(i, noPush, from){
   if (!noPush) setHash({ s: ITEMS[i][NUM] });
   setTimeout(function(){ el('s-close').focus(); }, 30);
 }
+
+/* ───────────────── 문장 상세 · 오늘의 운세 (3안: gemini | muse | pickle) ───────────────── */
+/* 비교용 URL 파라미터 ?detail_ver=gemini|muse|pickle (기본 pickle) */
+var DFV = (function(){
+  var m = /[?&]detail_ver=(gemini|muse|pickle)/.exec(location.search);
+  return m ? m[1] : 'pickle';
+})();
+(function(){
+  var a = document.querySelector('#dfvbar a[data-dfv="' + DFV + '"]');
+  if(a) a.classList.add('on');
+})();
+
+var DMU_VERDICT = [
+  '일은 벌이기보다 마무리하는 쪽이 맞습니다.',
+  '고르기 전에 하루만 두어도 늦지 않습니다.',
+  '말보다 한 번 더 듣는 쪽이 오늘은 이깁니다.',
+  '마음을 설명하지 않아도 되는 사람이 있습니다.',
+  '오늘은 버티기보다 쉬어 가는 쪽이 맞습니다.',
+  '작게 정한 하나를 오늘 지키면 됩니다.',
+  '오늘은 답을 정하지 않아도 되는 날입니다.',
+  '오늘은 쓰는 돈보다 남는 돈을 먼저 봅니다.'
+];
+var DMU_TODO = [
+  '오늘 끝낼 일 하나만 지금 정하십시오.',
+  '미뤄 둔 연락 하나만 먼저 하십시오.',
+  '하고 싶던 말 한 문장만 오늘 꺼내십시오.',
+  '고맙다는 말 한 번, 점심 전에 하십시오.',
+  '10분만 창가에서 숨을 고르십시오.',
+  '안 쓰는 물건 3개를 지금 치우십시오.',
+  '내일 첫 할 일 하나를 지금 적으십시오.',
+  '고정지출 하나만 오늘 확인하십시오.'
+];
+
+function dfvToday(){
+  var d = new Date();
+  var dow = ['일','월','화','수','목','금','토'][d.getDay()];
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + dow + ')';
+}
+function dfvLuck(num){
+  var g = window.GBF;
+  try{ if(g && g.luckOf && g.TODAYSTR) return g.luckOf('q' + num, g.TODAYSTR()); }catch(e){}
+  return { word:'먼저 인사', color:{ n:'올리브', c:'#6B7A4B' }, num:7 };
+}
+function dfvCard(i){
+  var it = ITEMS[i], g = window.GBF || {}, T = g.TAROT || window.TAROT || [];
+  if(!T.length) return null;
+  var axis = it[PAIR], pole = it[POLE];
+  var same = T.filter(function(c){ return c.axis === axis && c.pole === pole; });
+  if(!same.length) same = T.filter(function(c){ return c.axis === axis; });
+  if(!same.length) same = T;
+  var seed = (g.TODAYSTR && g.TODAYSTR()) || dfvToday();
+  var k = hash('fort|' + it[NUM] + '|' + seed) % same.length;
+  return same[k];
+}
+function dfvImg(c){ var g = window.GBF || {}; return (g.tarotImg ? g.tarotImg(c) : ('assets/tarot/' + c.img)); }
+function dfvIcon(file){
+  var g = window.GBF || {};
+  var dir = g.ICON_DIR || 'assets/fortune-icons/';
+  return '<img src="' + dir + file + '.webp" alt="" width="96" height="96" loading="lazy" decoding="async">';
+}
+function dfvBackSvg(){ var g = window.GBF || {}; return (g.tarotBack ? g.tarotBack() : ''); }
+function dfvLuckRow(lk){
+  return '<div class="dfv-lk">' +
+    '<div><i>행운 키워드</i><b>' + esc(lk.word) + '</b></div>' +
+    '<div><i>행운의 색</i><b><span class="dfv-sw" style="background:' + lk.color.c + '"></span>' + esc(lk.color.n) + '</b></div>' +
+    '<div><i>행운의 숫자</i><b>' + lk.num + '</b></div>' +
+  '</div>';
+}
+function dfvShare(i){
+  var it = ITEMS[i], c = dfvCard(i), lk = dfvLuck(it[NUM]);
+  var url = 'https://newrangx.github.io/banjang/sample-main-v2.html#s=' + it[NUM];
+  var txt = it[TXT] + '\n— ' + it[AUTH];
+  if(c && (DFV !== 'muse')) txt += '\n\n오늘의 카드 · ' + c.arc + ' ' + c.n + '\n' + c.line;
+  txt += '\n행운 ' + lk.word + ' · ' + lk.color.n + ' · ' + lk.num;
+  txt += '\n\n글반장 · 오늘의 운세';
+  if(navigator.share){
+    navigator.share({ text: txt, url: url })
+      .then(function(){ gbEvent('fortune_share', { quote_num: it[NUM], ver: DFV, via: 'webshare' }); })
+      .catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        copyText(txt + '\n\n' + url, '운세 문구를 복사했습니다');
+        gbEvent('fortune_share', { quote_num: it[NUM], ver: DFV, via: 'clipboard' });
+      });
+    return;
+  }
+  copyText(txt + '\n\n' + url, '운세 문구를 복사했습니다');
+  gbEvent('fortune_share', { quote_num: it[NUM], ver: DFV, via: 'clipboard' });
+}
+function gotoFortune(){
+  closeDetail();
+  var btn = document.getElementById('gbfToggle');
+  if(btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+  setTimeout(function(){
+    var s = document.getElementById('gbf');
+    if(s && s.scrollIntoView) s.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 220);
+}
+function bindFortActs(root, i){
+  if(!root) return;
+  var sh = root.querySelector('[data-fshare]');
+  if(sh) sh.onclick = function(){ dfvShare(i); };
+  var bk = root.querySelector('[data-fback]');
+  if(bk) bk.onclick = function(){ openDetail(i, true, 'restore'); };
+  var mo = root.querySelector('[data-fmore]');
+  if(mo) mo.onclick = function(){ gotoFortune(); };
+}
+function toggleFortune(i){
+  gbEvent('fortune_open', { quote_num: ITEMS[i][NUM], ver: DFV });
+  if(DFV === 'pickle'){ openFortunePickle(i); return; }
+  var slot = el('s-fort-slot'), btn = el('s-fort');
+  if(!slot) return;
+  if(slot.getAttribute('data-open') === '1'){
+    slot.innerHTML = ''; slot.removeAttribute('data-open');
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  slot.innerHTML = (DFV === 'gemini') ? dgaHTML(i) : dmuHTML(i);
+  slot.setAttribute('data-open', '1');
+  if(btn) btn.setAttribute('aria-expanded', 'true');
+  bindFortActs(slot, i);
+  if(DFV === 'gemini') dgaBind(i);
+  setTimeout(function(){ if(slot.scrollIntoView) slot.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 80);
+}
+
+/* ── 1안 지과장: 시트 안 인라인 아코디언 + 타로·띠·별자리 칩 ── */
+var DGA = { lens:'tarot', tti:2, zod:3 };
+function dgaHTML(i){
+  DGA = { lens:'tarot', tti:2, zod:3 };
+  return '<div class="dga">' +
+    '<div class="dga-top"><h3>이 문장으로 보는 오늘의 운세</h3><span>' + esc(dfvToday()) + '</span></div>' +
+    '<div class="dga-chiprow" role="group" aria-label="운세 방식">' +
+      '<button class="dga-chip" type="button" data-lens="tarot" aria-pressed="true">타로</button>' +
+      '<button class="dga-chip" type="button" data-lens="tti" aria-pressed="false">띠</button>' +
+      '<button class="dga-chip" type="button" data-lens="zod" aria-pressed="false">별자리</button>' +
+    '</div>' +
+    '<div class="dga-body" id="dgaBody">' + dgaBody(i) + '</div>' +
+  '</div>';
+}
+function dgaBody(i){
+  var it = ITEMS[i], lk = dfvLuck(it[NUM]);
+  var fig = '', name = '', line = '', kw = '', sel = '';
+  if(DGA.lens === 'tarot'){
+    var c = dfvCard(i);
+    fig = '<figure class="dga-card">' + (c ? '<img src="' + dfvImg(c) + '" alt="' + esc(c.n) + ' 타로 카드" loading="lazy" decoding="async">' : '') + '</figure>';
+    name = c ? (c.arc + ' · ' + esc(c.n)) : '타로';
+    line = c ? esc(c.line) : '';
+    kw = c ? c.kw.map(function(k){ return '<span>' + esc(k) + '</span>'; }).join('') : '';
+  } else if(DGA.lens === 'tti'){
+    var g = window.GBF || {};
+    var TTIa = g.TTI || [], TA = g.TTI_DESC || [], IC = g.TTI_ICON || [], EL = g.EL_NAME || [], ZE = g.ZHI_EL || [];
+    var k2 = DGA.tti;
+    fig = '<figure class="dga-card"><span class="dga-icon">' + dfvIcon(IC[k2] || '') + '</span></figure>';
+    name = (TTIa[k2] || '') + '띠 · ' + (EL[ZE[k2] || 0] || '') + ' 기운';
+    line = esc(TA[k2] || '');
+    sel = '<div class="dga-selrow"><select id="dgaTti" aria-label="띠 선택">' +
+      TTIa.map(function(n, x){ return '<option value="' + x + '"' + (x === k2 ? ' selected' : '') + '>' + esc(n) + '띠</option>'; }).join('') + '</select></div>';
+  } else {
+    var g2 = window.GBF || {};
+    var Z = g2.ZODIAC || [], ZD = g2.ZOD_DESC || {}, ZI = g2.ZOD_ICON || [];
+    var k3 = DGA.zod, z = Z[k3] || { n:'', k:'', t:'', range:'' };
+    fig = '<figure class="dga-card"><span class="dga-icon">' + dfvIcon(ZI[k3] || '') + '</span></figure>';
+    name = esc(z.n) + ' · ' + esc(z.range);
+    line = '<b>' + esc(z.t) + '</b> — ' + esc(ZD[z.k] || '');
+    sel = '<div class="dga-selrow"><select id="dgaZod" aria-label="별자리 선택">' +
+      Z.map(function(zz, x){ return '<option value="' + x + '"' + (x === k3 ? ' selected' : '') + '>' + esc(zz.n) + '</option>'; }).join('') + '</select></div>';
+  }
+  return fig +
+    '<div><p class="dga-name">' + name + '</p>' +
+    '<p class="dga-line">' + line + '</p>' +
+    (kw ? '<div class="dga-kw">' + kw + '</div>' : '') +
+    sel + dfvLuckRow(lk) +
+    '<div class="dfv-acts"><button class="btn primary" type="button" data-fshare>운세와 함께 공유</button></div>' +
+    '<p class="dga-hint">오늘 날짜와 지금 고른 문장을 바탕으로 바로 풀었습니다. 생년월일 사주로 보려면 <a href="#gbf" data-fmore>상단 운세 메뉴</a>를 이용하세요.</p>' +
+    '</div>';
+}
+function dgaBind(i){
+  var root = el('s-fort-slot');
+  if(!root) return;
+  [].forEach.call(root.querySelectorAll('.dga-chip'), function(b){
+    b.onclick = function(){
+      DGA.lens = b.getAttribute('data-lens');
+      [].forEach.call(root.querySelectorAll('.dga-chip'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      el('dgaBody').innerHTML = dgaBody(i);
+      bindFortActs(root, i);
+      dgaBind(i);
+    };
+  });
+  var st = el('dgaTti');
+  if(st) st.onchange = function(){ DGA.tti = +st.value; el('dgaBody').innerHTML = dgaBody(i); bindFortActs(root, i); dgaBind(i); };
+  var sz = el('dgaZod');
+  if(sz) sz.onchange = function(){ DGA.zod = +sz.value; el('dgaBody').innerHTML = dgaBody(i); bindFortActs(root, i); dgaBind(i); };
+  var mo = root.querySelector('a[data-fmore]');
+  if(mo) mo.onclick = function(e){ e.preventDefault(); gotoFortune(); };
+}
+
+/* ── 2안 뮤대리: 문장이 곪 오늘의 운세인 카드 ── */
+function dmuHTML(i){
+  var it = ITEMS[i], lk = dfvLuck(it[NUM]), cat = it[CAT];
+  return '<div class="dmu">' +
+    '<div class="dmu-top"><h3>이 문장이 오늘의 운세입니다</h3><span>' + esc(dfvToday()) + '</span></div>' +
+    '<p class="dmu-verdict">' + esc(DMU_VERDICT[cat] || DMU_VERDICT[6]) + '</p>' +
+    '<p class="dmu-q">' + esc(it[TXT]) + '</p>' +
+    dfvLuckRow(lk) +
+    '<p class="dmu-todo"><b>오늘 할 일</b>' + esc(DMU_TODO[cat] || DMU_TODO[6]) + '</p>' +
+    '<div class="dfv-acts">' +
+      '<button class="btn primary" type="button" data-fshare>운세 공유하기</button>' +
+      '<button class="btn" type="button" data-fmore>타로·띠·별자리로 더 보기</button>' +
+    '</div>' +
+    '<p class="dfv-note">생년월일 없이, 지금 고른 문장으로 봅니다</p>' +
+  '</div>';
+}
+
+/* ── 3안 피클: 카드를 뽑는 화면 (시트가 운세 패널로 전환) ── */
+function openFortunePickle(i){
+  var it = ITEMS[i], c = dfvCard(i), lk = dfvLuck(it[NUM]);
+  el('sheetin').innerHTML =
+    '<div class="dpf">' +
+      '<div class="head"><span class="num">#' + it[NUM] + '</span><span>·</span><span>오늘의 운세</span>' +
+        '<button class="close" id="dpfClose" type="button" aria-label="닫기">✕</button></div>' +
+      '<div class="dpf-hero">' +
+        '<div class="dpf-eyebrow">TODAY · ' + esc(dfvToday()) + '</div>' +
+        '<p class="dpf-title">이 문장에 카드 한 장을 붙였습니다</p>' +
+        '<button class="dpf-card" id="dpfCard" type="button" aria-label="카드를 눌러 다시 보기">' +
+          '<span class="dpf-inner">' +
+            '<span class="dpf-face dpf-back">' + dfvBackSvg() + '</span>' +
+            '<span class="dpf-face dpf-front">' + (c ? '<img src="' + dfvImg(c) + '" alt="' + esc(c.n) + ' 카드 앞면" decoding="async">' : '') + '</span>' +
+          '</span>' +
+        '</button>' +
+        '<p class="dpf-name">' + (c ? c.arc + ' · ' + esc(c.n) : '') + '</p>' +
+        '<p class="dpf-line">' + (c ? esc(c.line) : '') + '</p>' +
+        '<p class="dpf-why">#' + it[NUM] + ' 문장과 같은 결의 카드로 뽑았습니다. 같은 날 같은 문장은 같은 카드가 나옵니다.</p>' +
+        '<span class="dpf-tap">카드를 눌러 다시 보기</span>' +
+      '</div>' +
+      '<div class="dpf-quote">' + esc(it[TXT]) + '<cite>— ' + esc(it[AUTH]) + '</cite></div>' +
+      dfvLuckRow(lk) +
+      '<div class="dfv-acts">' +
+        '<button class="btn primary" type="button" data-fshare>운세와 함께 공유</button>' +
+        '<button class="btn" type="button" data-fback>문장으로 돌아가기</button>' +
+      '</div>' +
+      '<div class="dfv-acts"><button class="btn" type="button" data-fmore>타로·띠·별자리 전체 보기</button></div>' +
+      '<p class="dfv-note">카드는 문장의 결을 기준으로 하루 동안 고정됩니다.</p>' +
+    '</div>';
+  el('sheet').scrollTop = 0;
+  var card = el('dpfCard');
+  if(card){
+    setTimeout(function(){ card.classList.add('on'); }, 180);
+    card.onclick = function(){ card.classList.toggle('on'); };
+  }
+  el('dpfClose').onclick = closeDetail;
+  bindFortActs(el('sheetin'), i);
+}
+
 function closeDetail(){
   el('sheet').classList.remove('on'); el('overlay').classList.remove('on');
   document.body.style.overflow = '';
@@ -4123,13 +4592,26 @@ function afterShare(ok, how){
   if(how === 'cancel'){ toast('공유를 취소했습니다. 공유하면 다른 띠·별자리가 열립니다'); return; }
   if(ok) unlockPicks();
 }
+/* 잠금 안내를 눌러도 바로 공유 → 재선택 열기 */
+function bindLockShare(){
+  [['ttiLock','r-tti'],['zodLock','r-zod']].forEach(function(p){
+    var b = document.getElementById(p[0]);
+    if(!b || b.__lockbound) return;
+    b.__lockbound = true;
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var box = document.getElementById(p[1]);
+      if(box && box.__cfg) shareOut(box.__cfg, afterShare);
+      else toast('문장을 공유하면 다른 띠·별자리가 열립니다');
+    });
+  });
+}
 
-function quoteBox(q, label, why){
+function quoteBox(q, label){
   if(!q) return '';
   return '<div class="qbox">' +
     '<p class="qtext">' + esc(q[1]) + '</p>' +
     '<p class="qmeta">— ' + esc(q[2]) + ' · No.' + q[0] + (label ? ' · ' + esc(label) : '') + '</p>' +
-    (why ? '<p class="qwhy">이 문장을 고른 이유 · ' + why + '</p>' : '') +
     '<div class="qacts">' +
       '<button class="btn" type="button" data-act="' + (label ? 'opp' : 'quote') + '">문장 복사</button>' +
       '<a class="btn" href="' + archiveLink(q) + '">글반장에서 더 보기</a>' +
@@ -4147,11 +4629,11 @@ function rowsHTML(list){
 function resultHTML(cfg){
   var h = '<div class="rescard">';
   h += '<div class="rtop"><span class="rtag">' + esc(cfg.tag) + '</span><span class="rdate">' + esc(dateLabel()) + '</span>' +
-       '<button class="icobtn" type="button" data-act="share" aria-label="문장 공유" title="공유">' + SHARE_ICON + '</button></div>';
+       '<button class="sharepill" type="button" data-act="share" aria-label="이 문장 공유하기">' + SHARE_ICON + '공유</button></div>';
   if(cfg.situRow) h += cfg.situRow;
   h += '<p class="headline">' + esc(cfg.headline) + '</p>';
-  h += '<p class="axisline">오늘의 축 · <b>' + esc(pairName(cfg.axis, cfg.pole)) + '</b>' + (cfg.note ? ' · ' + esc(cfg.note) : '') + '</p>';
-  h += quoteBox(cfg.quote, '', cfg.reason || '');
+  if(cfg.subline) h += '<p class="rsub">' + cfg.subline + '</p>';
+  h += quoteBox(cfg.quote, '');
   h += '<div class="actbox"><span class="alabel">오늘 할 일</span><p>' + esc(cfg.action) + '</p></div>';
   (cfg.details || []).forEach(function(d){
     h += '<details class="more"><summary>' + esc(d.title) + '<span class="arw" aria-hidden="true">' + CHEV_ICON + '</span></summary><div class="mbody">' + d.html + '</div></details>';
@@ -4264,16 +4746,15 @@ function renderSaju(profile, scroll){
     situRow: situChips(),
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
-    note: '오늘 십신 ' + set.god,
-    reason: esc(set.god) + ' → <b>' + esc(axisName) + '</b> 쪽에서 골랐습니다.',
+    subline: '<b>오늘 십신 ' + esc(set.god) + '</b> · ' + esc(EL_NAME[set.lack]) + ' 기운이 모자란 날' +
+      '<span class="why">이 문장을 고른 이유: 오늘 십신 ' + esc(set.god) + '의 결에 맞춰 골랐습니다.</span>',
     quote: set.empathy,
     action: set.action,
     opposite: opposite,
     details: [
       { title:'자세히 보기 · 오늘의 풀이', html: d1 },
       { title:'반대편 문장', html: opposite
-          ? '<p>' + esc(opposite[1]) + '</p><p>— ' + esc(opposite[2]) + ' · No.' + opposite[0] +
-            ' · ' + esc(pairName(opposite.axis, opposite.pole)) + '</p>' +
+          ? '<p>' + esc(opposite[1]) + '</p><p>— ' + esc(opposite[2]) + ' · No.' + opposite[0] + '</p>' +
             '<div class="qacts"><button class="btn" type="button" data-act="opp">문장 복사</button></div>'
           : '<p>오늘은 반대편 문장을 고르지 않았습니다.</p>' },
       { title:'사주 원국 · 계산 근거', html: d3 }
@@ -4317,9 +4798,13 @@ var TTI_DESC = [
   '한번 믿으면 끝까지 가는 쪽입니다. 그 믿음이 상처가 될 때가 있습니다.',
   '넉넉하게 받아들이는 쪽입니다. 미루는 습관만 조심하면 오래 갑니다.'
 ];
+var TTI_TRAIT = [
+  '빠르게 기회를 읽는 쪽','한 번 정하면 오래 가는 쪽','먼저 움직이는 쪽','살피고 나서 움직이는 쪽',
+  '판을 키우는 쪽','속을 읽는 쪽','앞으로 달리는 쪽','품고 가는 쪽',
+  '재주로 푸는 쪽','정확하게 매듭짓는 쪽','한번 믿으면 끝까지 가는 쪽','넉넉하게 받아들이는 쪽'
+];
 function buildTti(){
-  var box = el('ttiBtns');
-  box.innerHTML = TTI.map(function(nm, i){
+  var box = el('ttiBtns');  box.innerHTML = TTI.map(function(nm, i){
     return '<button class="pickbtn" type="button" data-tti="' + i + '" aria-pressed="false">' +
       '<span class="em" aria-hidden="true">' + faIcon(TTI_ICON[i], TTI[i] + '띠') + '</span><span>' + nm + '띠</span></button>';
   }).join('');
@@ -4356,20 +4841,20 @@ function renderTti(i, scroll){
     situRow: '',
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
-    note: TTI[i] + '띠 · ' + EL_NAME[ZHI_EL[i]] + ' 기운',
-    reason: esc(TTI[i]) + '띠의 기질 → <b>' + esc(pairName(axis, pole)) + '</b> 쪽에서 골랐습니다.',
+    subline: '<b>' + esc(TTI[i]) + '띠 (' + esc(TTI_HAN[i]) + ')</b> · ' + esc(EL_NAME[ZHI_EL[i]]) + ' 기운' +
+      '<span class="why">이 문장을 고른 이유: ' + esc(TTI[i]) + '띠의 기질(' + esc(TTI_TRAIT[i]) + ')에서 골랐습니다.</span>',
     quote: q,
     action: ACTIONS[axis][pole],
     opposite: oq,
     details: [
       { title:'자세히 보기 · 오늘의 풀이', html:
           rowsHTML([
-            ['띠', '<b>' + TTI[i] + '띠 (' + TTI_HAN[i] + ')</b> <span>· ' + EL_NAME[ZHI_EL[i]] + ' 기운</span>'],
+            ['띠', '<b>' + TTI[i] + '띠 (' + TTI_HAN[i] + ')</b> <span>· ' + esc(EL_NAME[ZHI_EL[i]]) + ' 기운</span>'],
             ['기질', esc(TTI_DESC[i])],
             ['오늘', esc(relLine)]
           ]) },
       { title:'반대편 문장', html: oq
-          ? '<p>' + esc(oq[1]) + '</p><p>— ' + esc(oq[2]) + ' · No.' + oq[0] + ' · ' + esc(pairName(oq.axis, oq.pole)) + '</p>' +
+          ? '<p>' + esc(oq[1]) + '</p><p>— ' + esc(oq[2]) + ' · No.' + oq[0] + '</p>' +
             '<div class="qacts"><button class="btn" type="button" data-act="opp">문장 복사</button></div>'
           : '<p>오늘은 반대편 문장을 고르지 않았습니다.</p>' }
     ]
@@ -4426,8 +4911,8 @@ function renderZod(i, scroll){
     situRow: '',
     headline: AXIS_LINE[axis][pole],
     axis: axis, pole: pole,
-    note: z.n + ' · ' + z.range,
-    reason: esc(z.n) + '의 기질 「' + esc(z.t) + '」 → <b>' + esc(pairName(axis, pole)) + '</b> 쪽에서 골랐습니다.',
+    subline: '<b>' + esc(z.n) + '</b> · ' + esc(z.range) +
+      '<span class="why">이 문장을 고른 이유: ' + esc(z.n) + '의 기질 「' + esc(z.t) + '」에서 골랐습니다.</span>',
     quote: q,
     action: ACTIONS[axis][pole],
     opposite: oq,
@@ -4439,7 +4924,7 @@ function renderZod(i, scroll){
             ['오늘', '<span>일진 ' + ganjiToday() + '. 별자리는 양력 생일로만 맞추고, 문장은 오늘 고른 축에서 뽑습니다.</span>']
           ]) },
       { title:'반대편 문장', html: oq
-          ? '<p>' + esc(oq[1]) + '</p><p>— ' + esc(oq[2]) + ' · No.' + oq[0] + ' · ' + esc(pairName(oq.axis, oq.pole)) + '</p>' +
+          ? '<p>' + esc(oq[1]) + '</p><p>— ' + esc(oq[2]) + ' · No.' + oq[0] + '</p>' +
             '<div class="qacts"><button class="btn" type="button" data-act="opp">문장 복사</button></div>'
           : '<p>오늘은 반대편 문장을 고르지 않았습니다.</p>' }
     ]
@@ -5153,6 +5638,7 @@ el('go').addEventListener('click', function(){
 /* ───────────────────────── 시작 ───────────────────────── */
 buildTti();
 buildZod();
+bindLockShare();
 buildTarot();
 bindBox(el('r-saju'));
 bindBox(el('r-tti'));
@@ -5172,6 +5658,14 @@ fetch('fortune-data.json?v=20261216')
     el('dataState').textContent = '데이터를 불러오지 못했습니다';
     showErr('문장 데이터(fortune-data.json)를 불러오지 못했습니다. (' + e.message + ')');
   });
+  /* 문장 상세(다른 스크립트)에서도 읽을 수 있게 운세 모듈의 읽기 전용 API를 노출한다 */
+  window.GBF = {
+    TAROT: TAROT, tarotImg: tarotImg, tarotBack: tarotBack, luckOf: luckOf,
+    TODAYSTR: function(){ return TODAYSTR; }, dateLabel: dateLabel,
+    TTI: TTI, TTI_DESC: TTI_DESC, TTI_ICON: TTI_ICON, TTI_HAN: TTI_HAN,
+    ZODIAC: ZODIAC, ZOD_DESC: ZOD_DESC, ZOD_ICON: ZOD_ICON,
+    ICON_DIR: ICON_DIR, EL_NAME: EL_NAME, ZHI_EL: ZHI_EL, AXIS_LINE: AXIS_LINE
+  };
 })();
 </script>
 <script>
@@ -5181,8 +5675,10 @@ fetch('fortune-data.json?v=20261216')
   var body = document.getElementById('gbfBody');
   if(!btn || !body) return;
   var inner = body.firstElementChild;
+  var more = document.getElementById('gbfMoreTxt');
   function set(open){
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(more) more.textContent = open ? '접기' : '펼치기';
     body.classList.toggle('open', open);
     if(inner){
       if(open) inner.removeAttribute('inert');
