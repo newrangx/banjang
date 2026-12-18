@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+(function(){
+  var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+  if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+  document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>오늘의 운세 × 문장 이용 안내 · 글반장 문장 수집</title>
+<meta name="description" content="글반장 문장 수집의 오늘의 운세 × 문장 이용 안내. 타로·사주·띠·별자리로 오늘의 결을 정하고 2,898개 문장 중 오늘 읽을 한 줄을 고르는 방법과 화면 미리보기를 정리했습니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="오늘의 운세 × 문장 이용 안내 · 글반장 문장 수집">
+<meta property="og:description" content="타로·사주·띠·별자리로 오늘의 문장을 고르는 방법과 화면 미리보기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://newrangx.github.io/banjang/fortune-guide.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘의 운세 × 문장 이용 안내 · 글반장 문장 수집">
+<meta name="twitter:description" content="타로·사주·띠·별자리로 오늘의 문장을 고르는 방법과 화면 미리보기.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/fortune-guide.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --line-strong:rgba(255,255,255,.24); --line-soft:rgba(255,255,255,.13);
+  /* 액센트 = 스팸 로고 딥 네이비 계열(2026-12-18) + 골드 포인트 */
+  --accent:#3F6BBF; --accent-ink:#A6C1F0; --accent-soft:rgba(63,107,191,.22); --accent-line:rgba(126,160,232,.42);
+  --accent-gold:#E2C283;
+  --header-bg:rgba(11,15,20,.82); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --line-strong:#D1D6DB; --line-soft:#EDF0F3;
+  --accent:#00205B; --accent-ink:#00205B; --accent-soft:rgba(0,32,91,.07); --accent-line:rgba(0,32,91,.25);
+  --accent-gold:#8A6A2A;
+  --header-bg:rgba(244,246,248,.88); --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--header-bg);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:760px){.top-r .nm{display:none}}
+
+/* page head */
+main.guide{padding:52px 0 24px}
+.wf-head{max-width:720px}
+.wf-ey{margin:0 0 10px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-gold)}
+.wf-head h1{margin:0 0 12px;font-size:clamp(26px,4.6vw,36px);line-height:1.28;letter-spacing:-.035em;font-weight:750;word-break:keep-all;text-wrap:balance}
+.wf-lead{margin:0;font-size:15.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.g-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.g-btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);
+  font-size:14.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.g-btn svg{width:15px;height:15px;display:block}
+.g-btn:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:underline;text-underline-offset:3px}
+.g-btn:active{transform:translateY(1px)}
+.g-cta-s{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.g-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.g-back:hover{color:var(--text)}
+
+/* wf content (2026-12-18 v3에서 분리) */
+.wf{margin:34px 0 0}
+.wf-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.wf-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  padding:14px;box-shadow:var(--shadow)}
+.wf-vis{position:relative;height:116px;margin:0 0 13px;border-radius:11px;overflow:hidden;
+  border:1px solid var(--line);background:var(--card2)}
+.wf-card h3{margin:0 0 6px;font-size:15.5px;font-weight:750;letter-spacing:-.02em;word-break:keep-all;color:var(--text)}
+.wf-card p{margin:0;font-size:13.5px;line-height:1.72;color:var(--muted);word-break:keep-all}
+/* 1) 카드 두 장이 겹친 미리보기 */
+.wf-vis .vc{position:absolute;left:50%;top:50%;width:52px;height:72px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--card);box-shadow:var(--shadow)}
+.wf-vis .vc.a{margin:-38px 0 0 -54px;transform:rotate(-7deg)}
+.wf-vis .vc.b{margin:-34px 0 0 2px;transform:rotate(6deg);background:var(--accent-soft);border-color:var(--accent-line)}
+.wf-vis .vc::before,.wf-vis .vc::after{content:"";position:absolute;left:10px;height:4px;border-radius:3px;background:var(--line-strong);opacity:.75}
+.wf-vis .vc::before{top:12px;width:26px}
+.wf-vis .vc::after{top:22px;width:16px}
+.wf-vis .vc.b::before{width:22px;background:var(--accent-gold);opacity:.55}
+/* 2) 칸 선택 미리보기 */
+.wf-vis.grid{display:grid;grid-template-columns:repeat(4,26px);grid-auto-rows:26px;gap:8px;place-content:center}
+.wf-vis.grid i{display:block;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.wf-vis.grid i.on{background:var(--accent-soft);border-color:var(--accent-line)}
+/* 3) 문장 비교 미리보기 */
+.wf-vis.compare{display:flex;align-items:center;justify-content:center;gap:14px}
+.wf-vis.compare i{position:relative;display:block;width:96px;height:62px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.wf-vis.compare i.q2{background:var(--card2)}
+.wf-vis.compare i::before,.wf-vis.compare i::after{content:"";position:absolute;left:12px;height:4px;border-radius:3px;background:var(--line-strong);opacity:.75}
+.wf-vis.compare i::before{top:18px;width:60px}
+.wf-vis.compare i::after{top:30px;width:42px}
+.wf-vis.compare .vd{position:absolute;left:50%;top:22px;bottom:22px;width:0;border-left:1px dashed var(--line-strong)}
+/* 단계별 화면 */
+.wf-flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wf-flow li{min-width:0}
+.wf-shot{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:13px;box-shadow:var(--shadow)}
+.wf-shot .ms{border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:12px;min-height:150px}
+.wf-ms-t{margin:0 0 8px;font-size:11px;font-weight:750;letter-spacing:.04em;color:var(--muted)}
+.wf-ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 12px}
+.wf-ms-grid i{display:flex;align-items:center;justify-content:center;height:26px;border-radius:6px;
+  border:1px solid var(--line);background:var(--card);font-style:normal;font-size:10.5px;font-weight:650;color:var(--muted)}
+.wf-ms-grid i.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink);font-weight:750}
+.wf-ms-chips{display:flex;gap:4px}
+.wf-ms-chips i{display:flex;align-items:center;justify-content:center;height:26px;flex:1 1 0;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.wf-ms-chips i.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.wf-ms-tag{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:var(--accent-ink)}
+.wf-ms-q{margin:0;font-size:12.5px;line-height:1.55;font-weight:650;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+.wf-ms-src{margin:8px 0 0;font-size:10px;color:var(--muted)}
+.wf-ms-act{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.wf-cap{margin:10px 2px 0;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.wf-cap b{color:var(--text);font-weight:750;margin-right:4px}
+.wf-mini{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 0;padding:0}
+.wf-mini li{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 13px}
+.wf-mini b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--text)}
+.wf-mini b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--accent-gold);margin-right:7px;vertical-align:1px}
+.wf-mini span{display:block;margin-top:4px;font-size:12px;line-height:1.58;color:var(--muted);word-break:keep-all}
+.wf-note{margin:18px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.g-end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:28px;padding:16px 0 0;border-top:1px solid var(--line)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:660px;margin:0}
+
+@media(max-width:860px){
+  .wf-cards{grid-template-columns:1fr}
+  .wf-flow{grid-template-columns:1fr}
+  .wf-shot .ms{min-height:0}
+  .wf-mini{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  main.guide{padding:30px 0 16px}
+  .wf-lead{font-size:14.5px;line-height:1.76}
+  .wf{margin-top:26px}
+  .wf-card{padding:12px}
+  .wf-mini{grid-template-columns:1fr}
+  .g-cta{margin-top:18px}
+  .g-btn{min-height:46px;font-size:14px;padding:0 15px}
+  .wf-head h1{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="sample-main-v3.html" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="sample-main-v3.html">문장 수집</a>
+      <a class="nm" href="sample-main-v3.html#gbf">오늘의 운세</a>
+      <a class="nm" href="faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap guide">
+  <div class="wf-head">
+    <p class="wf-ey">오늘의 운세 × 문장</p>
+    <h1 id="wf-title">운세로 들어와, 문장 하나를 남깁니다</h1>
+    <p class="wf-lead">글반장에 운세를 붙인 이유는 점을 보기 위해서가 아닙니다. 2,898개 문장 중 오늘 읽을 한 줄을 고르는 입구를 하나 더 두려는 것입니다. 사주·띠·별자리·타로로 오늘의 결을 먼저 정하고, 그 결에 맞는 문장과 반대편 문장을 함께 보여 줍니다.</p>
+    <div class="g-cta">
+      <a class="g-btn" href="sample-main-v3.html#gbf">오늘의 운세 보러 가기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+      <span class="g-cta-s">타로 · 사주 · 띠 · 별자리 · 가입 없이</span>
+    </div>
+  </div>
+
+  <div class="wf">
+  <ul class="wf-cards">
+    <li class="wf-card">
+      <div class="wf-vis" aria-hidden="true">
+        <span class="vc a"></span><span class="vc b"></span>
+      </div>
+      <h3>입구는 운세, 남는 것은 문장</h3>
+      <p>운세는 한 번 보고 끝나기 쉽습니다. 결과 화면에 문장과 출처, 번호를 같이 두어 읽을거리로 이어지게 했습니다.</p>
+    </li>
+    <li class="wf-card">
+      <div class="wf-vis grid" aria-hidden="true">
+        <i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <h3>2,898문장에서 오늘 것만</h3>
+      <p>아무 문장이나 보여 주지 않습니다. 오늘의 축과 고른 상황(일·돈·관계·마음)에 맞는 문장을 골라, 같은 날 같은 사람에게는 같은 답이 나오게 했습니다.</p>
+    </li>
+    <li class="wf-card">
+      <div class="wf-vis compare" aria-hidden="true">
+        <i class="q1"></i><span class="vd"></span><i class="q2"></i>
+      </div>
+      <h3>한쪽으로 치우치지 않게</h3>
+      <p>추천 문장 옆에 반대편 문장을 함께 둡니다. 오늘 마음에 걸리는 쪽만 읽고 끝내지 않도록 다른 관점 한 줄을 같이 놓았습니다.</p>
+    </li>
+  </ul>
+
+  <ol class="wf-flow">
+    <li>
+      <div class="wf-shot">
+        <div class="ms">
+          <p class="wf-ms-t">1. 띠 선택</p>
+          <div class="wf-ms-grid">
+            <i>쥐</i><i>소</i><i>범</i><i>토끼</i><i class="on">용</i><i>뱀</i><i>말</i><i>양</i>
+          </div>
+          <p class="wf-ms-t">2. 출생연도</p>
+          <div class="wf-ms-chips"><i>56</i><i>68</i><i class="on">80</i><i>92</i><i>04</i></div>
+        </div>
+      </div>
+      <p class="wf-cap"><b>1단계</b>띠를 고르면 그 띠의 출생연도만 나옵니다. 같은 띠라도 해마다 60갑자가 달랐습니다.</p>
+    </li>
+    <li>
+      <div class="wf-shot">
+        <div class="ms">
+          <p class="wf-ms-tag">띠 · 용띠 · 80년 경신년생</p>
+          <p class="wf-ms-q">오늘은 버티는 쪽에 무게가 실립니다. 다만 언제까지 버틸지는 미리 정해 두십시오.</p>
+          <p class="wf-ms-src">오늘의 문장 · 글반장 아카이브</p>
+        </div>
+      </div>
+      <p class="wf-cap"><b>2단계</b>띠와 출생연도를 합친 오늘의 결로 문장을 고릅니다. 출처와 번호가 함께 붙습니다.</p>
+    </li>
+    <li>
+      <div class="wf-shot">
+        <div class="ms">
+          <p class="wf-ms-tag">반대편 문장</p>
+          <p class="wf-ms-q">붙잡고 있는 게 있는데, 오늘은 손을 펴는 연습을 하면 좋은 날입니다.</p>
+          <p class="wf-ms-act">오늘 할 일 · 미뤄 둔 결정 하나를 오늘 안에 정리하기</p>
+        </div>
+      </div>
+      <p class="wf-cap"><b>3단계</b>반대편 문장과 오늘 할 일 한 줄을 같이 봅니다. 마음에 들면 복사하거나 공유합니다.</p>
+    </li>
+  </ol>
+
+  <ul class="wf-mini">
+    <li><b>사주</b><span>만세력 계산으로 오늘 일진·십신을 보고 문장을 고릅니다.</span></li>
+    <li><b>띠 · 60갑자</b><span>12지지에 출생연도를 더해 연도별로 다르게 풀어 드립니다.</span></li>
+    <li><b>별자리</b><span>태어난 달의 자리와 4원소(불·흙·공기·물)로 봅니다.</span></li>
+    <li><b>타로 78장</b><span>라이더-웨이트 78장을 접속할 때마다 새로 섞어 펼칩니다.</span></li>
+    <li><b>반대편 문장</b><span>추천 문장과 반대 관점 한 줄을 같이 읽을 수 있습니다.</span></li>
+    <li><b>복사 · 공유</b><span>문장·출처·번호를 그대로 가져가 카톡이나 메모에 붙입니다.</span></li>
+  </ul>
+  <p class="wf-note">사주·띠·별자리·타로는 만세력과 라이더-웨이트 78장 체계를 기준으로 계산합니다. 적중률이나 점수를 내세우지 않습니다. 입력한 생년월일은 서버로 보내지 않습니다.</p>
+  </div>
+
+  <div class="g-end">
+    <a class="g-btn" href="sample-main-v3.html#gbf">오늘의 운세 보러 가기</a>
+    <a class="g-back" href="sample-main-v3.html">← 문장 수집으로 돌아가기</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="sample-main-v3.html">문장 수집</a>
+      <a href="sample-main-v3.html#gbf">오늘의 운세</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장 문장 수집은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 이 페이지는 오늘의 운세 × 문장 이용 안내입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function el(id){ return document.getElementById(id); }
+  function currentTheme(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark':'light'; }
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t==='dark' ? 'dark':'light');
+    try{ localStorage.setItem('gb_theme', t==='dark'?'dark':'light'); }catch(e){}
+  }
+  var b = el('theme-btn');
+  if (b) b.onclick = function(){ setTheme(currentTheme()==='light' ? 'dark' : 'light'); };
+})();
+</script>
+</body>
+</html>
