@@ -3438,187 +3438,330 @@ function fortuneDownload(blob, name, i){
   gbEvent('fortune_image', { quote_num: ITEMS[i][NUM], via:'download' });
 }
 
-/* ── 결과 이미지: 상단 추천 명언 + 하단 타로/사주/띠/별자리 핵심 결과 요약 (2026-12-19) ── */
-function rimgDrawCover(ctx, im, x, y, w, h, r){
+/* ── 결과 이미지 (2026-12-19): 9:16 1080×1920 · 사이트와 같은 모노톤(흰 카드 #FFFFFF · 쿨그레이 #F4F6F8 · 남색 #00205B) · 큰 글씨 ── */
+var RIMG_C = { bg0:'#F6F8FA', bg1:'#EDF0F3', card:'#FFFFFF', soft:'#F2F4F6', line:'#E5E8EB', text:'#191F28', muted:'#6B7684', navy:'#00205B', navySoft:'rgba(0,32,91,.08)' };
+function rimgRound(ctx, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function rimgCover(ctx, im, x, y, w, h, r){
   ctx.save();
-  fortRound(ctx, x, y, w, h, r); ctx.clip();
-  ctx.fillStyle = '#EDE6D6'; ctx.fillRect(x, y, w, h);
+  rimgRound(ctx, x, y, w, h, r); ctx.clip();
+  ctx.fillStyle = RIMG_C.soft; ctx.fillRect(x, y, w, h);
   if(im) fortCover(ctx, im, x, y, w, h);
   ctx.restore();
-  ctx.strokeStyle = 'rgba(176,143,78,.62)'; ctx.lineWidth = 2;
-  fortRound(ctx, x, y, w, h, r); ctx.stroke();
-}
-function rimgDrawIcon(ctx, im, x, y, size){
-  ctx.save();
-  fortRound(ctx, x, y, size, size, 20); ctx.clip();
-  ctx.fillStyle = '#F7F1E4'; ctx.fillRect(x, y, size, size);
-  if(im){ var p = size * 0.12; ctx.drawImage(im, x + p, y + p, size - p * 2, size - p * 2); }
-  ctx.restore();
-  ctx.strokeStyle = 'rgba(176,143,78,.62)'; ctx.lineWidth = 2;
-  fortRound(ctx, x, y, size, size, 20); ctx.stroke();
-}
-function rimgDrawLuck(ctx, lk, x, y, w){
-  if(!lk) return y;
-  var items = [['행운의 키워드', lk.word], ['오늘의 태도', lk.atti], ['행운의 숫자', String(lk.num)]];
-  var gap = 16, bw = (w - gap * 2) / 3, bh = 84;
-  items.forEach(function(it, k){
-    var bx = x + (bw + gap) * k;
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,.62)'; fortRound(ctx, bx, y, bw, bh, 14); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,32,91,.22)'; ctx.lineWidth = 1.5; fortRound(ctx, bx, y, bw, bh, 14); ctx.stroke();
-    ctx.fillStyle = '#5E6B64'; ctx.font = fortFont(600, 18); ctx.textAlign = 'left';
-    ctx.fillText(it[0], bx + 16, y + 30);
-    ctx.fillStyle = '#1B221E'; ctx.font = fortFont(700, 24);
-    var parts = fortWrap(ctx, it[1], bw - 32);
-    var line = parts[0] || '';
-    if(parts.length > 1) line = line.replace(/\s+\S*$/, '') + ' …';
-    ctx.fillText(line, bx + 16, y + 64);
-    ctx.restore();
-  });
-  return y + bh;
-}
-function rimgDrawRows(ctx, rows, x, y, labelW, maxW){
-  (rows || []).forEach(function(r){
-    ctx.fillStyle = '#5E6B64'; ctx.font = fortFont(600, 21); ctx.textAlign = 'left';
-    ctx.fillText(r[0], x, y + 24);
-    ctx.fillStyle = '#1B221E'; ctx.font = fortFont(500, 24);
-    var rl = fortWrap(ctx, String(r[1] || ''), maxW).slice(0, 2);
-    rl.forEach(function(t, k){ ctx.fillText(t, x + labelW, y + 24 + k * 34); });
-    y += 34 + (rl.length - 1) * 34 + 12;
-  });
-  return y;
+  ctx.strokeStyle = 'rgba(25,31,40,.14)'; ctx.lineWidth = 2;
+  rimgRound(ctx, x, y, w, h, r); ctx.stroke();
 }
 function resultCanvas(cfg, cb){
   if(!cfg) return;
-  var W = 1080, H = 1350;
+  var W = 1080, H = 1920;
   var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   var ctx = cv.getContext('2d');
-  var NAVY = '#00205B', INK = '#1B221E', MUTE = '#5E6B64';
-  var cx = W / 2;
+  var C = RIMG_C;
+  var OUT = 26, PADX = 58, PADT = 44, RAD = 48;
+  var X = OUT + PADX, CW = W - X * 2;            /* 84 · 912 */
+  var TOP = OUT + PADT;                           /* 70 */
+  var BOT = H - OUT - PADT;                       /* 1850 */
+  var HEADER_BOTTOM = TOP + 32 + 26 + 52 + 14;    /* 194 */
+  var FOOT_BRAND_Y = BOT - 10;                    /* 1840 */
+  var FOOT_SRC_Y = FOOT_BRAND_Y - 50;             /* 1790 */
+  var FOOT_LINE_Y = FOOT_SRC_Y - 36;              /* 1754 */
+  var CONTENT_BOTTOM = FOOT_LINE_Y - 24;          /* 1730 */
+
+  var ims = [];
   var srcs = [];
-  if(cfg.kind === 'tarot-one') srcs = [dfvImg(cfg.card)];
-  else if(cfg.kind === 'tarot-three') srcs = cfg.cards.map(function(c){ return c.img ? dfvImg(c) : ''; });
+  if(cfg.kind === 'tarot-one') srcs = [cfg.card && cfg.card.img ? dfvImg(cfg.card) : ''];
+  else if(cfg.kind === 'tarot-three') srcs = (cfg.cards || []).map(function(c){ return c && c.img ? dfvImg(c) : ''; });
   else if(cfg.kind === 'tti' || cfg.kind === 'zod') srcs = [cfg.icon || ''];
   Promise.all(srcs.map(function(u){ return fortLoadImg(u); })).then(function(ims){ draw(ims); });
 
-  function draw(ims){
+  function T(t, x, y, w, s, col, align){
+    ctx.font = fortFont(w, s); ctx.fillStyle = col;
+    ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(t, x, y);
+  }
+  function WR(t, w, s, maxW){
+    ctx.font = fortFont(w, s); return fortWrap(ctx, t == null ? '' : String(t), maxW);
+  }
+  function pillH(sz){ return Math.round((sz || 30) * 1.7); }
+  function pill(t, x, y, bgCol, txCol, sz, center){
+    sz = sz || 30;
+    ctx.font = fortFont(700, sz);
+    var tw = ctx.measureText(t).width, ph = pillH(sz), pad = 26;
+    var px = center ? (W - (tw + pad * 2)) / 2 : x;
+    ctx.fillStyle = bgCol; rimgRound(ctx, px, y, tw + pad * 2, ph, ph / 2); ctx.fill();
+    ctx.fillStyle = txCol; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, px + pad, y + ph / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+    return ph;
+  }
+  function rows(list, y, drawIt){
+    var LW = 138;
+    (list || []).forEach(function(r, idx){
+      var vl = WR(r[1], 600, 38, CW - LW);
+      var rh = 12 + Math.max(52, vl.length * 52) + 12;
+      if(drawIt){
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.font = fortFont(600, 28); ctx.fillStyle = C.muted;
+        ctx.fillText(String(r[0]), X, y + 12 + 37);
+        ctx.font = fortFont(600, 38); ctx.fillStyle = C.text;
+        vl.forEach(function(t, k){ ctx.fillText(t, X + LW, y + 12 + 38 + k * 52); });
+        if(idx < list.length - 1){
+          ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(X, y + rh); ctx.lineTo(X + CW, y + rh); ctx.stroke();
+        }
+      }
+      y += rh;
+    });
+    return y;
+  }
+  function luck(lk, y, drawIt){
+    if(!lk) return y;
+    var g = 16, bw = (CW - g * 2) / 3, bh = 152;
+    var items = [['행운의 키워드', lk.word], ['오늘의 태도', lk.atti], ['행운의 숫자', String(lk.num)]];
+    if(drawIt){
+      items.forEach(function(it, k){
+        var bx = X + (bw + g) * k;
+        ctx.fillStyle = C.soft; rimgRound(ctx, bx, y, bw, bh, 24); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.lineWidth = 2; rimgRound(ctx, bx, y, bw, bh, 24); ctx.stroke();
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.font = fortFont(600, 28); ctx.fillStyle = C.muted;
+        ctx.fillText(it[0], bx + 24, y + 44);
+        var vf = 38, vl = null, sz, one = false;
+        for(sz = 38; sz >= 32; sz -= 2){ ctx.font = fortFont(700, sz); vl = fortWrap(ctx, String(it[1]), bw - 48); if(vl.length <= 1){ vf = sz; one = true; break; } }
+        if(!one){ vf = 38; for(sz = 38; sz >= 32; sz -= 2){ ctx.font = fortFont(700, sz); vl = fortWrap(ctx, String(it[1]), bw - 48); if(vl.length <= 2){ vf = sz; break; } } }
+        var lh = Math.round(vf * 1.2), n = Math.min(2, vl.length);
+        var areaTop = y + 56, areaH = bh - 56;
+        var top = areaTop + Math.max(0, (areaH - n * lh) / 2);
+        ctx.font = fortFont(700, vf); ctx.fillStyle = C.text;
+        vl.slice(0, 2).forEach(function(t, j){ ctx.fillText(t, bx + 24, top + Math.round((lh - vf) / 2 + vf * 0.8) + j * lh); });
+      });
+    }
+    return y + bh;
+  }
+  function iconBox(im, x, y, size, drawIt){
+    if(!drawIt) return;
+    ctx.fillStyle = C.soft; rimgRound(ctx, x, y, size, size, 32); ctx.fill();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2; rimgRound(ctx, x, y, size, size, 32); ctx.stroke();
+    if(im){ var p = size * 0.11; ctx.drawImage(im, x + p, y + p, size - p * 2, size - p * 2); }
+  }
+
+  /* 결과 본문 흐름. drawIt=false 면 높이만 잰다. spec: {cardW, cardH} (타로) */
+  function flow(y, drawIt, GS, spec){
+    var gap = function(v){ return Math.floor(v * GS + 1e-9); };
+    var kind = cfg.kind;
+    if(kind === 'tarot-one'){
+      var c = cfg.card || {};
+      var cw = spec.cardW, ch = spec.cardH;
+      var tx = X + cw + 40, tw = W - X - tx;
+      var tl = WR(c.n || '', 800, 60, tw).slice(0, 2);
+      var en = ((c.arc ? c.arc + ' · ' : '') + (c.en || '')).toUpperCase();
+      var el = WR(en, 500, 30, tw);
+      var kwl = WR('· ' + (c.kw || []).join('  ·  ') + ' ·', 600, 34, tw);
+      var lnl = WR(c.line || '', 700, 42, tw);
+      var colH = tl.length * 70 + 10 + el.length * 42 + 18 + kwl.length * 46 + 22 + lnl.length * 58;
+      var ty = y + Math.max(0, Math.round((ch - colH) / 2));
+      if(drawIt){
+        rimgCover(ctx, ims[0], X, y, cw, ch, 24);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = C.text; ctx.font = fortFont(800, 60); tl.forEach(function(t, k){ ctx.fillText(t, tx, ty + 60 + k * 70); });
+        ty += tl.length * 70 + 10;
+        ctx.fillStyle = C.muted; ctx.font = fortFont(500, 30); el.forEach(function(t, k){ ctx.fillText(t, tx, ty + 30 + k * 42); });
+        ty += el.length * 42 + 18;
+        ctx.fillStyle = C.navy; ctx.font = fortFont(600, 34); kwl.forEach(function(t, k){ ctx.fillText(t, tx, ty + 34 + k * 46); });
+        ty += kwl.length * 46 + 22;
+        ctx.fillStyle = C.text; ctx.font = fortFont(700, 42); lnl.forEach(function(t, k){ ctx.fillText(t, tx, ty + 42 + k * 58); });
+      }
+      return y + Math.max(ch, colH);
+    }
+    if(kind === 'tarot-three'){
+      var cards = cfg.cards || [];
+      var cw3 = spec.cardW, ch3 = spec.cardH, gx = 24;
+      var sx = (W - (cw3 * 3 + gx * 2)) / 2;
+      if(drawIt) cards.forEach(function(c, k){ rimgCover(ctx, ims[k], sx + k * (cw3 + gx), y, cw3, ch3, 16); });
+      var ny = y + ch3 + 16;
+      if(drawIt){
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.text;
+        cards.forEach(function(c, k){
+          var nm = (k + 1) + '. ' + c.n, nf = 30;
+          ctx.font = fortFont(700, nf);
+          if(ctx.measureText(nm).width > cw3 - 4){ nf = 26; ctx.font = fortFont(700, nf); if(ctx.measureText(nm).width > cw3 - 4) nf = 22; ctx.font = fortFont(700, nf); }
+          ctx.fillText(nm, sx + k * (cw3 + gx) + cw3 / 2, ny + 30);
+        });
+        ctx.textAlign = 'left';
+      }
+      var y2 = ny + 30;
+      y2 += gap(28);
+      var ph = pill('세 장을 한 문장으로', 0, y2, C.navySoft, C.navy, 28, true);
+      y2 += ph + gap(20);
+      var c3 = cards[2] || {};
+      var l3 = WR(c3.line || '', 700, 46, CW);
+      if(drawIt){ ctx.textAlign = 'center'; ctx.fillStyle = C.text; ctx.font = fortFont(700, 46); l3.forEach(function(t, k){ ctx.fillText(t, W / 2, y2 + 46 + k * 64); }); ctx.textAlign = 'left'; }
+      y2 += l3.length * 64;
+      return y2;
+    }
+    if(kind === 'saju'){
+      var yy = y;
+      var ttl = WR(cfg.title || '', 800, 48, CW);
+      if(drawIt){ ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = fortFont(800, 48); ttl.forEach(function(t, k){ ctx.fillText(t, X, yy + 48 + k * 60); }); }
+      yy += ttl.length * 60 + gap(12);
+      var hl = WR(cfg.hero || '', 700, 42, CW);
+      if(drawIt){ ctx.fillStyle = C.text; ctx.font = fortFont(700, 42); hl.forEach(function(t, k){ ctx.fillText(t, X, yy + 42 + k * 58); }); }
+      yy += hl.length * 58 + gap(24);
+      var pg = 16, pw = (CW - pg * 3) / 4, ph2 = 138;
+      if(drawIt){
+        (cfg.pillars || []).forEach(function(p, k){
+          var bx = X + (pw + pg) * k;
+          ctx.fillStyle = C.soft; rimgRound(ctx, bx, yy, pw, ph2, 24); ctx.fill();
+          ctx.strokeStyle = C.line; ctx.lineWidth = 2; rimgRound(ctx, bx, yy, pw, ph2, 24); ctx.stroke();
+          ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          ctx.font = fortFont(600, 28); ctx.fillStyle = C.muted; ctx.fillText(p[0], bx + pw / 2, yy + 46);
+          ctx.font = fortFont(800, 46); ctx.fillStyle = C.navy; ctx.fillText(p[1], bx + pw / 2, yy + 104);
+        });
+        ctx.textAlign = 'left';
+      }
+      yy += ph2 + gap(24);
+      yy = rows(cfg.rows, yy, drawIt);
+      yy += gap(24);
+      yy = luck(cfg.luck, yy, drawIt);
+      return yy;
+    }
+    /* tti · zod */
+    var is = 168;
+    iconBox(ims[0], X, y, is, drawIt);
+    var tx2 = X + is + 32, tw2 = W - X - tx2;
+    var tl2 = WR(cfg.title || '', 800, 48, tw2).slice(0, 2);
+    if(drawIt){ ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = fortFont(800, 48); tl2.forEach(function(t, k){ ctx.fillText(t, tx2, y + 54 + k * 60); }); }
+    var ty2 = y + 54 + (tl2.length - 1) * 60 + 18 + 30;
+    var sl = WR(cfg.sub || '', 500, 30, tw2).slice(0, 2);
+    if(drawIt){ ctx.fillStyle = C.muted; ctx.font = fortFont(500, 30); sl.forEach(function(t, k){ ctx.fillText(t, tx2, ty2 + k * 42); }); }
+    var headH = Math.max(is, (ty2 + (sl.length - 1) * 42 + 10) - y);
+    var y3 = y + headH + gap(26);
+    var hl2 = WR(cfg.hero || '', 700, 42, CW);
+    if(drawIt){ ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = fortFont(700, 42); hl2.forEach(function(t, k){ ctx.fillText(t, X, y3 + 42 + k * 58); }); }
+    y3 += hl2.length * 58 + gap(24);
+    y3 = rows(cfg.rows, y3, drawIt);
+    y3 += gap(24);
+    y3 = luck(cfg.luck, y3, drawIt);
+    return y3;
+  }
+
+  function draw(loaded){
+    ims = loaded || [];
+    /* 1. 바탕: 쿨그레이 + 흰 카드 */
     var bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#FBF6EC'); bg.addColorStop(1, '#EFE6D4');
+    bg.addColorStop(0, C.bg0); bg.addColorStop(1, C.bg1);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(0,32,91,.16)'; ctx.lineWidth = 2;
-    fortRound(ctx, 34, 34, W - 68, H - 68, 26); ctx.stroke();
-    ctx.strokeStyle = 'rgba(176,143,78,.5)'; ctx.lineWidth = 1;
-    fortRound(ctx, 46, 46, W - 92, H - 92, 20); ctx.stroke();
+    ctx.save();
+    ctx.shadowColor = 'rgba(25,31,40,.10)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = C.card; rimgRound(ctx, OUT, OUT, W - OUT * 2, H - OUT * 2, RAD); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+    rimgRound(ctx, OUT + 1, OUT + 1, W - OUT * 2 - 2, H - OUT * 2 - 2, RAD - 1); ctx.stroke();
 
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = NAVY; ctx.font = fortFont(700, 30); ctx.fillText('글반장', 96, 118);
-    ctx.fillStyle = MUTE; ctx.font = fortFont(500, 23); ctx.textAlign = 'right'; ctx.fillText(dfvToday(), W - 96, 118);
-    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = fortFont(800, 46); ctx.fillText('오늘의 운세 × 문장', 96, 178);
+    /* 2. 헤더 */
+    T('글반장', X, TOP + 32, 700, 34, C.navy);
+    T(dfvToday(), W - X, TOP + 32, 500, 28, C.muted, 'right');
+    T('오늘의 운세 × 문장', X, TOP + 32 + 26 + 52, 800, 56, C.text);
 
-    /* 상단: 추천 명언 */
-    var qx = 108, qw = W - 216;
-    ctx.fillStyle = NAVY; ctx.font = fortFont(700, 23); ctx.fillText('오늘의 문장', qx, 236);
-    var qf = 36, qlh = 50;
-    ctx.font = fortFont(600, qf);
-    var ql = fortWrap(ctx, String(cfg.quoteText || ''), qw - 34);
-    if(ql.length > 4){ qf = 30; qlh = 43; ctx.font = fortFont(600, qf); ql = fortWrap(ctx, String(cfg.quoteText || ''), qw - 34); }
-    var clipped = ql.length > 4;
-    ql = ql.slice(0, 4);
-    if(clipped) ql[3] = ql[3].replace(/\s+\S*$/, '') + ' …';
-    var qy = 294, qEnd = qy + (ql.length - 1) * qlh, authY = qEnd + 44;
-    ctx.fillStyle = 'rgba(0,32,91,.28)'; ctx.fillRect(96, qy - 34, 4, authY - (qy - 34) + 6);
-    ctx.fillStyle = INK; ctx.font = fortFont(600, qf);
-    ql.forEach(function(t, k){ ctx.fillText(t, qx + 22, qy + k * qlh); });
-    ctx.fillStyle = MUTE; ctx.font = fortFont(500, 24);
-    ctx.fillText('— ' + (cfg.quoteAuth || ''), qx + 22, authY);
+    /* 3. 치수 */
+    var G = { hq: 28, qd: 28, dr: 22, lr: 20 };
+    var baseGaps = G.hq + G.qd + G.dr + G.lr;
+    var QPX = 36, QPT = 22, QPB = 24, QLAB = pillH(30), QLG = 16, QAG = 16, QAH = 34;
+    var qChrome = QPT + QLAB + QLG + QAG + QAH + QPB;
+    var qInnerX = X + QPX, qInnerW = CW - QPX * 2;
+    var RES_LABEL_H = pillH(30);
+    var fixed = baseGaps + 2 + RES_LABEL_H + qChrome;
+    var avail = CONTENT_BOTTOM - HEADER_BOTTOM;
+    var Q_FS = [76, 72, 68, 64, 60, 58, 56, 54, 52, 50, 48, 46, 44];
 
-    var dy = authY + 42;
-    ctx.strokeStyle = 'rgba(0,32,91,.16)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(96, dy); ctx.lineTo(W - 96, dy); ctx.stroke();
-
-    /* 하단: 결과 요약 */
-    var top = dy + 52;
-    ctx.textAlign = 'left'; ctx.fillStyle = NAVY; ctx.font = fortFont(700, 24);
-    ctx.fillText(cfg.label || '', 96, top);
-    var y0 = top + 26;
-    var cw = W - 192;
-
-    if(cfg.kind === 'tarot-one'){
-      var c = cfg.card;
-      var cardW = 196, cardH = 327, cardX = 96, cardY = y0 + 6;
-      rimgDrawCover(ctx, ims[0], cardX, cardY, cardW, cardH, 14);
-      var tx = cardX + cardW + 44, tw = W - tx - 96, ty = cardY + 44;
-      ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = fortFont(800, 38);
-      fortWrap(ctx, c.n, tw).slice(0, 2).forEach(function(t){ ctx.fillText(t, tx, ty); ty += 46; });
-      ctx.fillStyle = MUTE; ctx.font = fortFont(500, 21);
-      ctx.fillText(((c.arc ? c.arc + ' · ' : '') + c.en).toUpperCase(), tx, ty); ty += 40;
-      ctx.fillStyle = NAVY; ctx.font = fortFont(600, 23);
-      ctx.fillText('· ' + c.kw.join('  ·  ') + ' ·', tx, ty); ty += 44;
-      ctx.fillStyle = INK; ctx.font = fortFont(600, 29);
-      fortWrap(ctx, c.line, tw).slice(0, 3).forEach(function(t, k){ ctx.fillText(t, tx, ty + k * 40); });
-    } else if(cfg.kind === 'tarot-three'){
-      var cwid = 150, chgt = 250, gap = 30;
-      var total = cwid * 3 + gap * 2, sx = (W - total) / 2, sy = y0 + 8;
-      cfg.cards.forEach(function(c, k){
-        var x = sx + k * (cwid + gap);
-        rimgDrawCover(ctx, ims[k], x, sy, cwid, chgt, 12);
-        ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.font = fortFont(700, 22);
-        ctx.fillText((k + 1) + '. ' + c.n, x + cwid / 2, sy + chgt + 34);
-      });
-      var ly = sy + chgt + 92;
-      ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.font = fortFont(700, 30);
-      fortWrap(ctx, cfg.cards[2].line, W - 220).slice(0, 2).forEach(function(t, k){ ctx.fillText(t, cx, ly + k * 42); });
-      ctx.textAlign = 'left';
-    } else if(cfg.kind === 'saju'){
-      var sy2 = y0 + 42;
-      ctx.fillStyle = INK; ctx.font = fortFont(800, 36); ctx.textAlign = 'left';
-      ctx.fillText(cfg.title, 96, sy2);
-      sy2 += 22;
-      ctx.fillStyle = INK; ctx.font = fortFont(700, 30);
-      var shl = fortWrap(ctx, cfg.hero, cw).slice(0, 2);
-      shl.forEach(function(t, k){ ctx.fillText(t, 96, sy2 + 34 + k * 40); });
-      sy2 += 34 + (shl.length - 1) * 40 + 36;
-      var pw = (cw - 14 * 3) / 4, ph = 92;
-      (cfg.pillars || []).forEach(function(p, k){
-        var bx = 96 + (pw + 14) * k;
-        ctx.fillStyle = 'rgba(255,255,255,.5)'; fortRound(ctx, bx, sy2, pw, ph, 14); ctx.fill();
-        ctx.strokeStyle = 'rgba(176,143,78,.5)'; ctx.lineWidth = 1.5;
-        fortRound(ctx, bx, sy2, pw, ph, 14); ctx.stroke();
-        ctx.textAlign = 'center'; ctx.fillStyle = MUTE; ctx.font = fortFont(600, 19);
-        ctx.fillText(p[0], bx + pw / 2, sy2 + 30);
-        ctx.fillStyle = INK; ctx.font = fortFont(800, 30);
-        ctx.fillText(p[1], bx + pw / 2, sy2 + 68);
-      });
-      ctx.textAlign = 'left';
-      sy2 += ph + 26;
-      sy2 = rimgDrawRows(ctx, cfg.rows, 96, sy2, 100, cw - 100);
-      sy2 += 12;
-      rimgDrawLuck(ctx, cfg.luck, 96, sy2, cw);
-    } else {
-      var is = 116, iy = y0 + 6;
-      rimgDrawIcon(ctx, ims[0], 96, iy, is);
-      var tx2 = 96 + is + 26, tw2 = W - tx2 - 96;
-      var itl = fortWrap(ctx, cfg.title, tw2).slice(0, 2);
-      ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = fortFont(800, 36);
-      itl.forEach(function(t, k){ ctx.fillText(t, tx2, iy + 46 + k * 42); });
-      ctx.fillStyle = MUTE; ctx.font = fortFont(500, 24);
-      ctx.fillText(cfg.sub || '', tx2, iy + 46 + (itl.length - 1) * 42 + 36);
-      var y2 = iy + is + 40;
-      ctx.fillStyle = INK; ctx.font = fortFont(700, 30);
-      var hl = fortWrap(ctx, cfg.hero, cw).slice(0, 2);
-      hl.forEach(function(t, k){ ctx.fillText(t, 96, y2 + k * 42); });
-      y2 += (hl.length - 1) * 42 + 26;
-      y2 = rimgDrawRows(ctx, cfg.rows, 96, y2, 110, cw - 110);
-      y2 += 10;
-      rimgDrawLuck(ctx, cfg.luck, 96, y2, cw);
+    function qFit(maxH){
+      for(var i = 0; i < Q_FS.length; i++){
+        var fs = Q_FS[i], lh = Math.round(fs * 1.22);
+        ctx.font = fortFont(650, fs);
+        var ls = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
+        var h = ls.length * lh;
+        if(h <= maxH) return { fs: fs, lh: lh, lines: ls, h: h, clip: false };
+      }
+      var fs2 = Q_FS[Q_FS.length - 1], lh2 = Math.round(fs2 * 1.22);
+      ctx.font = fortFont(650, fs2);
+      var ls2 = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
+      var maxL = Math.max(1, Math.floor(maxH / lh2));
+      var clip = ls2.length > maxL;
+      if(clip){ ls2 = ls2.slice(0, maxL); ls2[maxL - 1] = ls2[maxL - 1].replace(/\s+\S*$/, '') + ' …'; }
+      return { fs: fs2, lh: lh2, lines: ls2, h: ls2.length * lh2, clip: clip };
     }
 
-    /* 근거 · 푸터 */
-    ctx.textAlign = 'left'; ctx.fillStyle = MUTE; ctx.font = fortFont(400, 19);
-    ctx.fillText(cfg.src || '', 96, H - 116);
-    ctx.textAlign = 'right'; ctx.fillStyle = NAVY; ctx.font = fortFont(700, 23);
-    ctx.fillText('글반장 · newrangx.github.io/banjang', W - 96, H - 74);
-    ctx.textAlign = 'left';
+    /* 4. 결과 본문 높이 측정 + 타로 카드 크기 결정 */
+    var spec = null, qi, s0;
+    if(cfg.kind === 'tarot-one' || cfg.kind === 'tarot-three'){
+      var cands = cfg.kind === 'tarot-one' ? [764, 724, 684, 644, 604, 580, 540, 500, 460] : [480, 456, 432, 408, 384, 360, 336];
+      ctx.font = fortFont(650, 58); var dl = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
+      var desired = dl.length * Math.round(58 * 1.22);
+      for(var ci = 0; ci < cands.length; ci++){
+        s0 = { cardH: cands[ci], cardW: Math.round(cands[ci] * 0.6) };
+        if(avail - fixed - flow(0, false, 1, s0) >= desired){ spec = s0; break; }
+      }
+      if(!spec){ s0 = { cardH: cands[cands.length - 1], cardW: Math.round(cands[cands.length - 1] * 0.6) }; spec = s0; }
+    }
+    var R1 = flow(0, false, 1, spec);
+    var R2 = flow(0, false, 2, spec);
+    var gInt = R2 - R1;
+    var quoteMax = avail - fixed - R1;
+    var qf = qFit(quoteMax);
+    var extra = quoteMax - qf.h;
+    var gapWeight = baseGaps + gInt;
+    var f = gapWeight > 0 ? 1 + Math.max(0, extra) / gapWeight : 1;
+    if(f > 2) f = 2;
+    var usedGaps = gapWeight * Math.max(0, f - 1);
+    var rem = Math.max(0, extra - usedGaps);
+    var topShift = Math.floor(rem * 0.35);
+
+    /* 5. 좌표 */
+    var qpY = HEADER_BOTTOM + Math.floor(G.hq * f + 1e-9) + topShift;
+    var qpH = qChrome + qf.h;
+    var dy = qpY + qpH + Math.floor(G.qd * f + 1e-9);
+    var ly = dy + 2 + Math.floor(G.dr * f + 1e-9);
+    var ry = ly + RES_LABEL_H + Math.floor(G.lr * f + 1e-9);
+
+    /* 6. 명언 패널 */
+    ctx.fillStyle = C.soft; rimgRound(ctx, X, qpY, CW, qpH, 32); ctx.fill();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2; rimgRound(ctx, X, qpY, CW, qpH, 32); ctx.stroke();
+    pill('오늘의 문장', qInnerX, qpY + QPT, C.navySoft, C.navy, 30, false);
+    var qtTop = qpY + QPT + QLAB + QLG;
+    var qBase = qtTop + Math.round((qf.lh - qf.fs) / 2 + qf.fs * 0.8);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.text;
+    ctx.font = fortFont(650, qf.fs);
+    qf.lines.forEach(function(t, k){ ctx.fillText(t, qInnerX, qBase + k * qf.lh); });
+    var authBase = qtTop + qf.h + QAG + 30;
+    T('— ' + (cfg.quoteAuth || ''), qInnerX, authBase, 500, 30, C.muted);
+    if(cfg.num != null) T('No.' + cfg.num, qInnerX + qInnerW, authBase, 600, 28, C.muted, 'right');
+
+    /* 7. 구분선 · 결과 라벨 */
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, dy); ctx.lineTo(W - X, dy); ctx.stroke();
+    pill(cfg.label || '', X, ly, C.navySoft, C.navy, 30, false);
+
+    /* 8. 결과 본문 */
+    var rend = flow(ry, true, f, spec);
+
+    /* 9. 푸터 */
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, FOOT_LINE_Y); ctx.lineTo(W - X, FOOT_LINE_Y); ctx.stroke();
+    T(cfg.src || '', X, FOOT_SRC_Y, 500, 26, C.muted);
+    T('글반장 · newrangx.github.io/banjang', W - X, FOOT_BRAND_Y, 700, 30, C.navy, 'right');
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    window.__rimgLast = { kind: cfg.kind, quoteFs: qf.fs, quoteLines: qf.lines.length, quoteClip: !!qf.clip, quoteH: qf.h, quoteMax: quoteMax,
+      resultH: R1, resultBottom: rend, contentBottom: CONTENT_BOTTOM, resultLabelY: ry, quoteY: qpY, quotePanelH: qpH,
+      gapF: Math.round(f * 100) / 100, extra: extra, rem: rem, cardH: spec ? spec.cardH : 0, cardW: spec ? spec.cardW : 0 };
     if(cb) cb(cv);
   }
 }
@@ -3654,6 +3797,7 @@ function resultImageDownload(blob, name, cfg){
   gbEvent('fortune_image', { quote_num: cfg.num, via:'download' });
 }
 window.__gbResultImageSave = resultImageSave;
+window.__gbResultLayout = function(cfg){ return new Promise(function(res){ if(!cfg) return res(null); resultCanvas(cfg, function(){ res(window.__rimgLast); }); }); };
 
 function dfvShare(i){
   var it = ITEMS[i], c = dfvCard(i), lk = dfvLuck(it[NUM]);
