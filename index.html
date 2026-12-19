@@ -1698,6 +1698,27 @@ main.wrap .meta{padding:14px 0 0}
   border:1px solid rgba(217,181,108,.5)}
 #gbf .t3img img{width:100%;height:100%;object-fit:cover;display:block}
 #gbf .t3name{margin:9px 0 0;font-size:13.5px;font-weight:750;letter-spacing:-.02em;text-align:center;word-break:keep-all}
+/* 타로 결과 항목 라벨: 카드명 · 키워드 · 카드 해석 (2026-12-19) */
+#gbf .tlab{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);
+  font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.55;vertical-align:2px;white-space:nowrap}
+#gbf .tname .tlab{margin-right:7px;vertical-align:3px}
+#gbf .tline .tlab-blk{display:block;width:max-content;margin:0 auto 9px;vertical-align:0}
+#gbf .tkeys{align-items:center}
+#gbf .t3card .t3lab{margin:9px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-align:center;line-height:1.5}
+#gbf .t3card .t3lab-kw{margin-top:9px}
+#gbf .t3card .t3lab+.t3name{margin-top:1px}
+#gbf .t3kw{align-items:flex-start}
+#gbf .t3detail .t3kw .tlab,#gbf .t3detail .t3dline .tlab{font-size:10.5px;padding:1px 7px}
+#gbf .t3drow{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+#gbf .t3drow:first-child{margin-top:0;padding-top:0;border-top:0}
+#gbf .t3drow .t3dline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:0;font-size:14px;line-height:1.72}
+#gbf .t3drow .t3dline+.t3dline{margin-top:5px}
+#gbf .t3drow .t3dline .tlab{flex:0 0 auto;align-self:center;margin-right:0}
+#gbf .t3drow .t3dline b{font-size:14.5px;font-weight:750;color:var(--text)}
+#gbf .t3drow .t3den{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#gbf .t3drow .t3dkw{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+#gbf .t3drow .t3dtxt{flex:1 1 100%;color:var(--text)}
 #gbf .t3en{margin:2px 0 0;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
 #gbf .t3kw{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:6px}
 #gbf .t3kw span{font-size:10.5px;padding:3px 7px;border-radius:999px;background:var(--card2);
@@ -1980,6 +2001,7 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
       <a href="#view=all">문장 수집</a>
       <a href="#view=pop">인기 문장</a>
       <a href="#" id="nav-bm">내가 좋아하는 문장</a>
+      <a href="about.html">글반장 소개</a>
       <a href="fortune-guide.html">운세 이용 안내</a>
       <a href="#" id="nav-submit">문장 제보하기</a>
       <a href="faq.html">자주 묻는 질문</a>
@@ -2051,7 +2073,7 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
         <span class="tcount" id="tCount" aria-live="polite"><b>0</b>/1 선택</span>
       </div>
 
-      <p class="pick" id="tPick">총 78장의 타로 카드 중 원하는 카드를 선택하세요<span>접속할 때마다 78장을 새로 섞어 펼칩니다. 마음이 가는 카드 한 장을 고르면 오늘의 문장을 읽어 드립니다.</span></p>
+      <p class="pick" id="tPick">총 78장의 타로 카드 중 원하는 카드를 고르세요<span>원하는 카드를 고르면 타로카드 해석과 관련된 오늘의 문장을 추천해 드립니다.</span></p>
 
       <div class="dockwrap" id="tDockWrap">
         <div class="dock" id="tDock" role="group" aria-label="오늘의 타로 카드 78장. 번호를 보고 한 장을 고릅니다."></div>
@@ -2193,6 +2215,7 @@ gtag('config', 'G-EQPB5MSEZV', { anonymize_ip: true });
     <div class="foot-links">
       <a href="faq.html">자주 묻는 질문</a>
       <a href="notices.html">공지사항</a>
+      <a href="about.html">글반장 소개</a>
       <a href="fortune-guide.html">운세 이용 안내</a>
       <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
       <a href="https://smartstore.naver.com/badgeters" target="_blank" rel="noopener">뉴랑마켓 굿즈</a>
@@ -3469,11 +3492,10 @@ function resultCanvas(cfg, cb){
   var X = OUT + PADX, CW = W - X * 2;            /* 84 · 912 */
   var TOP = OUT + PADT;                           /* 70 */
   var BOT = H - OUT - PADT;                       /* 1850 */
-  var HEADER_BOTTOM = TOP + 32 + 26 + 52 + 14;    /* 194 */
+  var HEADER_BOTTOM = TOP + 32 + 26 + 44 + 14;    /* 186 */
   var FOOT_BRAND_Y = BOT - 10;                    /* 1840 */
-  var FOOT_SRC_Y = FOOT_BRAND_Y - 50;             /* 1790 */
-  var FOOT_LINE_Y = FOOT_SRC_Y - 36;              /* 1754 */
-  var CONTENT_BOTTOM = FOOT_LINE_Y - 24;          /* 1730 */
+  var FOOT_LINE_Y = FOOT_BRAND_Y - 36;            /* 1804 */
+  var CONTENT_BOTTOM = FOOT_LINE_Y - 26;          /* 1778 */
 
   var ims = [];
   var srcs = [];
@@ -3599,7 +3621,7 @@ function resultCanvas(cfg, cb){
       }
       var y2 = ny + 30;
       y2 += gap(28);
-      var ph = pill('세 장을 한 문장으로', 0, y2, C.navySoft, C.navy, 28, true);
+      var ph = pill('타로 카드 해석', 0, y2, C.navySoft, C.navy, 28, true);
       y2 += ph + gap(20);
       var c3 = cards[2] || {};
       var l3 = WR(c3.line || '', 700, 46, CW);
@@ -3666,32 +3688,32 @@ function resultCanvas(cfg, cb){
     ctx.strokeStyle = C.line; ctx.lineWidth = 2;
     rimgRound(ctx, OUT + 1, OUT + 1, W - OUT * 2 - 2, H - OUT * 2 - 2, RAD - 1); ctx.stroke();
 
-    /* 2. 헤더 */
-    T('글반장', X, TOP + 32, 700, 34, C.navy);
-    T(dfvToday(), W - X, TOP + 32, 500, 28, C.muted, 'right');
-    T('오늘의 운세 × 문장', X, TOP + 32 + 26 + 52, 800, 56, C.text);
+    /* 2. 헤더 — 2026-12-19: 브랜드 '글반장 문장 수집'·제목 얇게, '오늘의 운세 × 문장' 더 작게 */
+    T('글반장 문장 수집', X, TOP + 32, 500, 30, C.navy);
+    T(dfvToday(), W - X, TOP + 32, 400, 26, C.muted, 'right');
+    T('오늘의 운세 × 문장', X, TOP + 32 + 26 + 44, 400, 44, C.text);
 
     /* 3. 치수 */
     var G = { hq: 28, qd: 28, dr: 22, lr: 20 };
     var baseGaps = G.hq + G.qd + G.dr + G.lr;
-    var QPX = 36, QPT = 22, QPB = 24, QLAB = pillH(30), QLG = 16, QAG = 16, QAH = 34;
+    var QPX = 36, QPT = 22, QPB = 24, QLAB = pillH(30), QLG = 34, QAG = 16, QAH = 34;  /* QLG: '오늘의 문장' 배지와 본문 사이 여백 */
     var qChrome = QPT + QLAB + QLG + QAG + QAH + QPB;
     var qInnerX = X + QPX, qInnerW = CW - QPX * 2;
     var RES_LABEL_H = pillH(30);
     var fixed = baseGaps + 2 + RES_LABEL_H + qChrome;
     var avail = CONTENT_BOTTOM - HEADER_BOTTOM;
-    var Q_FS = [76, 72, 68, 64, 60, 58, 56, 54, 52, 50, 48, 46, 44];
+    var Q_FS = [64, 60, 56, 52, 48, 46, 44, 42, 40, 38];
 
     function qFit(maxH){
       for(var i = 0; i < Q_FS.length; i++){
-        var fs = Q_FS[i], lh = Math.round(fs * 1.22);
-        ctx.font = fortFont(650, fs);
+        var fs = Q_FS[i], lh = Math.round(fs * 1.26);
+        ctx.font = fortFont(400, fs);
         var ls = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
         var h = ls.length * lh;
         if(h <= maxH) return { fs: fs, lh: lh, lines: ls, h: h, clip: false };
       }
-      var fs2 = Q_FS[Q_FS.length - 1], lh2 = Math.round(fs2 * 1.22);
-      ctx.font = fortFont(650, fs2);
+      var fs2 = Q_FS[Q_FS.length - 1], lh2 = Math.round(fs2 * 1.26);
+      ctx.font = fortFont(400, fs2);
       var ls2 = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
       var maxL = Math.max(1, Math.floor(maxH / lh2));
       var clip = ls2.length > maxL;
@@ -3703,8 +3725,8 @@ function resultCanvas(cfg, cb){
     var spec = null, qi, s0;
     if(cfg.kind === 'tarot-one' || cfg.kind === 'tarot-three'){
       var cands = cfg.kind === 'tarot-one' ? [764, 724, 684, 644, 604, 580, 540, 500, 460] : [480, 456, 432, 408, 384, 360, 336];
-      ctx.font = fortFont(650, 58); var dl = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
-      var desired = dl.length * Math.round(58 * 1.22);
+      ctx.font = fortFont(400, 52); var dl = fortWrap(ctx, String(cfg.quoteText || ''), qInnerW);
+      var desired = dl.length * Math.round(52 * 1.26);
       for(var ci = 0; ci < cands.length; ci++){
         s0 = { cardH: cands[ci], cardW: Math.round(cands[ci] * 0.6) };
         if(avail - fixed - flow(0, false, 1, s0) >= desired){ spec = s0; break; }
@@ -3738,7 +3760,7 @@ function resultCanvas(cfg, cb){
     var qtTop = qpY + QPT + QLAB + QLG;
     var qBase = qtTop + Math.round((qf.lh - qf.fs) / 2 + qf.fs * 0.8);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.text;
-    ctx.font = fortFont(650, qf.fs);
+    ctx.font = fortFont(400, qf.fs);
     qf.lines.forEach(function(t, k){ ctx.fillText(t, qInnerX, qBase + k * qf.lh); });
     var authBase = qtTop + qf.h + QAG + 30;
     T('— ' + (cfg.quoteAuth || ''), qInnerX, authBase, 500, 30, C.muted);
@@ -3755,8 +3777,7 @@ function resultCanvas(cfg, cb){
     /* 9. 푸터 */
     ctx.strokeStyle = C.line; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(X, FOOT_LINE_Y); ctx.lineTo(W - X, FOOT_LINE_Y); ctx.stroke();
-    T(cfg.src || '', X, FOOT_SRC_Y, 500, 26, C.muted);
-    T('글반장 · newrangx.github.io/banjang', W - X, FOOT_BRAND_Y, 700, 30, C.navy, 'right');
+    T('글반장 문장 수집 · newrangx.github.io/banjang', W - X, FOOT_BRAND_Y, 500, 28, C.navy, 'right');
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 
     window.__rimgLast = { kind: cfg.kind, quoteFs: qf.fs, quoteLines: qf.lines.length, quoteClip: !!qf.clip, quoteH: qf.h, quoteMax: quoteMax,
@@ -6515,8 +6536,8 @@ function setTarotMode(mode){
   el('tMode1').setAttribute('aria-pressed', mode === 'one' ? 'true' : 'false');
   el('tMode3').setAttribute('aria-pressed', mode === 'three' ? 'true' : 'false');
   el('tPick').innerHTML = mode === 'one'
-    ? '총 78장의 타로 카드 중 원하는 카드를 선택하세요<span>접속할 때마다 78장을 새로 섞어 펼칩니다. 마음이 가는 카드 한 장을 고르면 오늘의 문장을 읽어 드립니다.</span>'
-    : '총 78장의 타로 카드 중 원하는 카드 세 장을 선택하세요<span>카드를 고를 때마다 바로 앞면으로 뒤집혀 보이고, 세 장을 겹쳐 오늘의 한 문장으로 읽어 드립니다.</span>';
+    ? '총 78장의 타로 카드 중 원하는 카드를 고르세요<span>원하는 카드를 고르면 타로카드 해석과 관련된 오늘의 문장을 추천해 드립니다.</span>'
+    : '총 78장의 타로 카드 중 원하는 카드 세 장을 고르세요<span>원하는 카드를 고르면 타로카드 해석과 관련된 오늘의 문장을 추천해 드립니다.</span>';
   tarotReset();
 }
 
@@ -6552,12 +6573,12 @@ function renderTarotOne(){
   var h = '<article class="tone">';
   h += '<div class="thero">';
   h += '<div class="timg">' + cardImgHTML(c) + '</div>';
-  h += '<p class="tname">' + esc(c.n) + '</p>';
+  h += '<p class="tname"><span class="tlab">카드명</span>' + esc(c.n) + '</p>';
   h += '<p class="ten">' + (c.arc ? esc(c.arc) + ' · ' : '') + esc(c.en) + '</p>';
-  h += '<div class="tkeys">' + c.kw.map(function(k){ return '<span class="tkey">' + esc(k) + '</span>'; }).join('') + '</div>';
+  h += '<div class="tkeys"><span class="tlab">키워드</span>' + c.kw.map(function(k){ return '<span class="tkey">' + esc(k) + '</span>'; }).join('') + '</div>';
   h += '</div>';
   h += '<div class="tbody">';
-  h += '<p class="tline">' + esc(c.line) + '</p>';
+  h += '<p class="tline"><span class="tlab tlab-blk">카드 해석</span>' + esc(c.line) + '</p>';
   h += '<button class="t3more" type="button" data-tmore aria-expanded="false" aria-controls="t1DetailBody">' +
     '<span class="t3more-t">상세 보기</span><span class="t3more-s">카드 풀이</span>' +
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5 8 10.5 12 6.5"/></svg>' +
@@ -6574,7 +6595,7 @@ function renderTarotOne(){
   h += '<p class="srcnote">해석 근거 · 라이더-웨이트 78장 체계의 상징과 수트·숫자 의미, 오늘 일진에 맞춘 문장 선택</p>';
   h += '</div>';
   h += '</article>';
-  RIMG = { kind:'tarot-one', label:'타로 · 1장 선택', card:c, quote:q, quoteText:q[1], quoteAuth:q[2], num:q[0], src:'해석 근거 · 라이더-웨이트 78장 체계' };
+  RIMG = { kind:'tarot-one', label:'타로 · 오늘의 결', card:c, quote:q, quoteText:q[1], quoteAuth:q[2], num:q[0], src:'해석 근거 · 라이더-웨이트 78장 체계' };
   return h;
 }
 /* ── 결과: 3장을 하나의 문장으로 ── */
@@ -6589,8 +6610,10 @@ function renderTarotThree(){
   cards.forEach(function(c){
     h += '<li class="t3card">' +
       '<div class="t3img">' + cardImgHTML(c) + '</div>' +
+      '<p class="t3lab">카드명</p>' +
       '<p class="t3name">' + esc(c.n) + '</p>' +
       '<p class="t3en">' + esc(c.en) + '</p>' +
+      '<p class="t3lab t3lab-kw">키워드</p>' +
       '<div class="t3kw">' + c.kw.map(function(k){ return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
     '</li>';
   });
@@ -6602,13 +6625,19 @@ function renderTarotThree(){
   h += '<div class="t3detail" id="t3DetailBody" hidden>';
   h += '<div class="t3flow">';
   var seen = {};
-  cards.forEach(function(c){
+  cards.forEach(function(c, ci){
     var txt = c.line;
     if(c.sd) txt += ' ' + c.sd;
     var rd = c.rd || '';
     if(rd && !seen[rd]){ txt += ' ' + rd; seen[rd] = 1; }
     else if(!rd) txt += ' ' + c.d;
-    h += '<p><b>' + esc(c.n) + '</b> — ' + esc(txt) + '</p>';
+    h += '<div class="t3drow">';
+    h += '<p class="t3dline"><span class="tlab">카드명</span><b>' + (ci + 1) + '. ' + esc(c.n) + '</b>' +
+      (c.en ? '<span class="t3den">' + esc(c.en) + '</span>' : '') + '</p>';
+    h += '<p class="t3dline"><span class="tlab">키워드</span>' +
+      c.kw.map(function(k){ return '<span class="t3dkw">' + esc(k) + '</span>'; }).join('') + '</p>';
+    h += '<p class="t3dline"><span class="tlab">카드 해석</span><span class="t3dtxt">' + esc(txt) + '</span></p>';
+    h += '</div>';
   });
   var kwPick = [];
   cards.forEach(function(c, k){
@@ -6619,7 +6648,7 @@ function renderTarotThree(){
     kwPick.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
   h += '</div>';
   h += '</div>';
-  h += '<p class="t3close"><span class="t3lab">세 장을 한 문장으로</span>' + esc(c3.line) + '</p>';
+  h += '<p class="t3close"><span class="t3lab">타로 카드 해석</span>' + esc(c3.line) + '</p>';
   h += quoteBlock(q);
   h += '<div class="resimgacts">' +
     '<button class="btn primary" type="button" data-timg="save">결과 이미지 저장</button>' +
@@ -6627,7 +6656,7 @@ function renderTarotThree(){
     '</div>';
   h += '<p class="srcnote">해석 근거 · 라이더-웨이트 78장 체계. 고른 순서대로 앞 카드의 흐름 위에 뒤 카드를 얹어 읽고, 마지막 카드에서 오늘의 문장을 골랐습니다.</p>';
   h += '</article>';
-  RIMG = { kind:'tarot-three', label:'타로 · 3장 선택', cards:cards, quote:q, quoteText:q[1], quoteAuth:q[2], num:q[0], src:'해석 근거 · 라이더-웨이트 78장 체계' };
+  RIMG = { kind:'tarot-three', label:'타로 · 오늘의 결', cards:cards, quote:q, quoteText:q[1], quoteAuth:q[2], num:q[0], src:'해석 근거 · 라이더-웨이트 78장 체계' };
   return h;
 }
 function renderTarotRead(){

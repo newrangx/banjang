@@ -28,6 +28,7 @@
 ## 주요 URL
 
 - 첫 화면·검색: https://newrangx.github.io/banjang/
+- 사이트 소개: https://newrangx.github.io/banjang/about.html
 - 검색 결과 예시: https://newrangx.github.io/banjang/?q=번아웃
 - 인기 문장: https://newrangx.github.io/banjang/#view=pop
 - 오늘의 운세×명언: https://newrangx.github.io/banjang/sample-fortune.html
