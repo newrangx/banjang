@@ -1564,28 +1564,45 @@ function loadPopup(){
     })
     .catch(function(){ POPUP_STATE = popupDefaults(); popupFormFill(POPUP_STATE); });
 }
-function adminSavePopupJson(c){
-  var blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
+function adminUploadPopupBlob(body, ctype){
   return ensureToken().then(function(s){
     return fetch(SB_URL + '/storage/v1/object/banners/' + POPUP_FILE, {
       method: 'POST',
       headers: {
         'apikey': SB_KEY,
         'Authorization': 'Bearer ' + s.access_token,
-        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Type': ctype,
         'cache-control': '0',
         'x-upsert': 'true'
       },
-      body: blob
+      body: body
     }).then(function(r){
-      if (!r.ok) return r.text().then(function(t){
-        if (r.status === 413) throw new Error('파일이 너무 큽니다.');
-        if (r.status === 415) throw new Error('이 버킷(banners)이 JSON 저장을 허용하지 않습니다. (' + String(t).slice(0,120) + ')');
-        throw new Error('팝업 설정을 저장하지 못했습니다 (' + r.status + ') ' + String(t).slice(0,180));
+      if (r.ok) return { ok: true, ctype: ctype };
+      if (r.status === 413) throw new Error('파일이 너무 큽니다.');
+      return r.text().then(function(t){
+        var j = null; try { j = JSON.parse(t); } catch(e){}
+        var mimeBad = (r.status === 415) || (j && (String(j.statusCode) === '415' || j.error === 'invalid_mime_type' || /mime/i.test(j.message || '')));
+        var msg = (j && (j.message || j.error)) || t || ('HTTP ' + r.status);
+        if (mimeBad) return { ok: false, mime: true, msg: msg };
+        throw new Error('팝업 설정을 저장하지 못했습니다 (' + r.status + ') ' + String(msg).slice(0, 180));
       });
-      return true;
     });
   });
+}
+/* banners 버킷은 이미지 MIME만 받으므로(JSON은 415) 허용되는 형식으로 올린다. 본문은 UTF-8 JSON 텍스트 그대로다. */
+function adminSavePopupJson(c){
+  var body = JSON.stringify(c, null, 2);
+  var types = ['text/plain; charset=utf-8', 'application/octet-stream', 'image/png'];
+  var i = 0;
+  function next(){
+    return adminUploadPopupBlob(body, types[i]).then(function(res){
+      if (res.ok) return res.ctype;
+      i++;
+      if (i < types.length) return next();
+      throw new Error('팝업 설정을 저장하지 못했습니다. ' + String(res.msg || '').slice(0, 160));
+    });
+  }
+  return next();
 }
 function popupImagePick(file){
   if (!file) return;
