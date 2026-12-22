@@ -205,6 +205,28 @@ h3.sec:first-child{margin-top:0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:#151618;
   border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.18s;z-index:80}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 팝업 관리 (2026-12-22) */
+.fcol select,.fcol input[type=date]{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--text);
+  padding:0 11px;font-size:13.5px;outline:none;font-family:inherit;color-scheme:dark}
+.fcol select:focus,.fcol input[type=date]:focus{border-color:rgba(255,255,255,.32)}
+.fcol textarea.pbody{min-height:104px;font-family:inherit;font-size:14px;line-height:1.65;padding:11px}
+.pprev-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 16px;background:#0a0a0a;border:1px solid var(--line);border-radius:12px}
+.ppcard{width:100%;max-width:360px;background:#FFFFFF;color:#191F28;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.ppimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#E9EDF1}
+.ppimg.r45 img{aspect-ratio:4/5}
+.ppb{padding:20px 20px 4px}
+.ppk{display:flex;align-items:center;gap:6px;margin:0 0 9px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8A6A2A}
+.ppk:before{content:"";width:14px;height:2px;border-radius:2px;background:currentColor}
+.ppt{margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.38;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+.ppx{margin:0;font-size:14.5px;line-height:1.7;color:#333D4B;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.ppx.mut{color:#8B95A1}
+.ppcta{display:flex;align-items:center;justify-content:center;margin-top:16px;min-height:44px;padding:8px 14px;border-radius:10px;background:#00205B;color:#fff;font-size:14px;font-weight:700;text-align:center}
+.ppf{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:11px 20px 13px;border-top:1px solid #E5E8EB;font-size:12.5px;color:#6B7684}
+.ppchk{display:inline-flex;align-items:center;gap:7px}
+.ppchk i{display:inline-block;width:16px;height:16px;border:1.5px solid #D1D6DB;border-radius:5px}
+.ppcls{padding:5px 12px;border:1px solid #E5E8EB;border-radius:8px;font-weight:600;color:#333D4B}
+.ppstate{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
@@ -268,6 +290,7 @@ h3.sec:first-child{margin-top:0}
       <button class="tab" data-tab="rel" role="tab">🚩 관계 신고 <span class="n" id="cnt-rel"></span></button>
       <button class="tab" data-tab="banner" role="tab">🖼️ 배너 관리 <span class="n" id="cnt-banner"></span></button>
       <button class="tab" data-tab="notice" role="tab">📢 공지사항 <span class="n" id="cnt-notice"></span></button>
+      <button class="tab" data-tab="popup" role="tab">🪧 팝업 관리 <span class="n" id="cnt-popup"></span></button>
     </div>
 
     <div class="pane" id="pane-cmt">
@@ -420,6 +443,72 @@ h3.sec:first-child{margin-top:0}
       <div class="list" id="list-notice"><div class="empty">불러오는 중…</div></div>
     </div>
 
+    <div class="pane" id="pane-popup" hidden>
+      <div class="form">
+        <h3 id="popup-form-t">첫 진입 팝업 설정 <span class="tag off" id="p-status">숨김</span></h3>
+        <label class="check" style="margin-bottom:12px"><input id="p-active" type="checkbox"> 첫 진입 시 팝업 노출 (방문자가 글반장에 들어올 때 한 번)</label>
+        <div class="frow">
+          <div class="fcol">
+            <label for="p-title">제목</label>
+            <input id="p-title" type="text" maxlength="60" placeholder="예: 연말 문장 모음 이벤트">
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fcol">
+            <label for="p-body">본문 — 줄바꿈은 그대로 보입니다</label>
+            <textarea id="p-body" class="pbody" rows="4" maxlength="600" placeholder="방문자에게 알릴 내용을 적으세요."></textarea>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fcol" style="flex:2 1 320px">
+            <label for="p-image">이미지 (선택) — 주소를 직접 적거나 아래에서 업로드</label>
+            <input id="p-image" type="url" placeholder="https://… (비우면 이미지 없이 텍스트만)">
+            <input id="p-file" type="file" accept="image/jpeg,image/png,image/webp" style="margin-top:8px">
+            <p class="hint" id="p-file-note">JPG·PNG·WebP · 2MB 이하 · 고르면 바로 업로드됩니다</p>
+          </div>
+          <div class="fcol" style="flex:0 1 170px">
+            <label for="p-ratio">이미지 비율</label>
+            <select id="p-ratio">
+              <option value="16:9">16:9 가로형</option>
+              <option value="4:5">4:5 세로형</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fcol">
+            <label for="p-btn-label">버튼 문구 (선택)</label>
+            <input id="p-btn-label" type="text" maxlength="24" placeholder="예: 자세히 보기">
+          </div>
+          <div class="fcol" style="flex:2 1 260px">
+            <label for="p-btn-url">버튼 링크 (선택)</label>
+            <input id="p-btn-url" type="text" placeholder="https://… · notices.html?id=2 · #s=2919">
+          </div>
+        </div>
+        <label class="check"><input id="p-btn-newtab" type="checkbox" checked> 외부 링크는 새 탭에서 열기</label>
+        <div class="frow" style="margin-top:10px">
+          <div class="fcol">
+            <label for="p-start">노출 시작일 (비우면 바로)</label>
+            <input id="p-start" type="date">
+          </div>
+          <div class="fcol">
+            <label for="p-end">노출 종료일 (비우면 상시)</label>
+            <input id="p-end" type="date">
+          </div>
+        </div>
+        <p class="hint">기간은 한국 시간 날짜 기준이고 시작일·종료일 당일을 포함합니다. <b>저장</b>하면 Supabase Storage의 <code>banners/popup-config.json</code>에 기록되어 모든 방문자 기기에 즉시 같은 팝업이 뜹니다. 방문자가 <b>오늘 하루 보지 않기</b>를 누르면 그 기기에서는 자정까지 다시 뜨지 않습니다.</p>
+        <p class="hint warn" id="p-warn" hidden></p>
+        <div class="row-f" style="margin-top:14px">
+          <button class="btn solid" id="p-save">팝업 설정 저장</button>
+          <button class="btn" id="p-reset">저장된 값 되돌리기</button>
+          <span class="mini" id="p-meta" style="border:0;background:none;margin-left:auto"></span>
+        </div>
+      </div>
+      <div class="form">
+        <h3>방문자 화면 미리보기 <span class="hint" style="font-weight:400;margin:0 0 0 auto">라이트 테마 기준</span></h3>
+        <div class="pprev-wrap"><div id="p-prev" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></div>
+      </div>
+    </div>
+
     <p class="foot" id="foot-note">댓글·제보·배너·공지 삭제는 되돌릴 수 없습니다. 삭제 전 내용을 확인하고, 필요하면 위의 <b>JSON 백업</b>을 먼저 받아 두세요.</p>
   </section>
 </main>
@@ -432,7 +521,7 @@ h3.sec:first-child{margin-top:0}
 var SB_URL = 'https://ecwrolumnuajrkqmzeds.supabase.co';
 var SB_KEY = 'sb_publishable_GWhczqZ14Jir3UytthydNg_9BBUNhCD';
 var SKEY = 'gb_admin_session_v1';
-var TABNAMES = ['cmt','sub','heart','metrics','rel','banner','notice'];
+var TABNAMES = ['cmt','sub','heart','metrics','rel','banner','notice','popup'];
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -1386,6 +1475,156 @@ function deleteNotice(id){
     .catch(function(e){ toast('삭제하지 못했습니다: ' + e.message); });
 }
 
+/* ---------- 첫 진입 팝업 (Supabase Storage banners/popup-config.json) ---------- */
+var POPUP_FILE = 'popup-config.json';
+var POPUP_URL = SB_URL + '/storage/v1/object/public/banners/' + POPUP_FILE;
+var POPUP_STATE = null;
+function popupDefaults(){
+  return { id:'main', active:false, title:'', body:'', image_url:'', image_ratio:'16:9',
+    button_label:'', button_url:'', button_new_tab:true, start_at:'', end_at:'', updated_at:'' };
+}
+function popupFormRead(){
+  return {
+    id: 'main',
+    active: el('p-active').checked,
+    title: (el('p-title').value || '').trim(),
+    body: (el('p-body').value || '').replace(/\r\n/g, '\n').trim(),
+    image_url: (el('p-image').value || '').trim(),
+    image_ratio: el('p-ratio').value === '4:5' ? '4:5' : '16:9',
+    button_label: (el('p-btn-label').value || '').trim(),
+    button_url: (el('p-btn-url').value || '').trim(),
+    button_new_tab: el('p-btn-newtab').checked,
+    start_at: el('p-start').value || '',
+    end_at: el('p-end').value || '',
+    updated_at: new Date().toISOString()
+  };
+}
+function popupInRange(c){
+  var today = seoulKey();
+  if (c.start_at && today < c.start_at) return false;
+  if (c.end_at && today > c.end_at) return false;
+  return true;
+}
+function popupPreviewState(c){
+  if (!c.title && !c.body && !c.image_url) return '제목과 본문을 적으면 여기에 방문자 팝업 모양이 그대로 보입니다.';
+  if (!c.active) return '숨김 상태 — 저장해도 방문자에게는 뜨지 않습니다.';
+  if (!popupInRange(c)){
+    if (c.start_at && seoulKey() < c.start_at) return '노출 시작일(' + c.start_at + ') 전이라 아직 방문자에게 뜨지 않습니다.';
+    return '노출 종료일(' + c.end_at + ')이 지나 지금은 방문자에게 뜨지 않습니다.';
+  }
+  return '지금 방문자에게 노출되는 설정입니다.';
+}
+function renderPopupPreview(){
+  var c = popupFormRead();
+  var st = el('p-status');
+  if (st){ st.textContent = c.active ? '노출 ON' : '숨김'; st.className = 'tag ' + (c.active ? 'on' : 'off'); }
+  var cps = el('cnt-popup'); if (cps) cps.textContent = (POPUP_STATE && POPUP_STATE.active) ? 'ON' : '';
+  var pm = el('p-meta');
+  if (pm) pm.textContent = (POPUP_STATE && POPUP_STATE.updated_at) ? ('마지막 저장 ' + fmtDatetime(POPUP_STATE.updated_at)) : '아직 저장된 팝업이 없습니다';
+  var box = el('p-prev'); if (!box) return;
+  var h = '<div class="ppcard">';
+  if (c.image_url) h += '<div class="ppimg' + (c.image_ratio === '4:5' ? ' r45' : '') + '"><img src="' + esc(c.image_url) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>';
+  h += '<div class="ppb"><div class="ppk">글반장 소식</div>';
+  h += '<div class="ppt">' + (c.title ? esc(c.title) : '<span style="color:#B0B8C1">제목</span>') + '</div>';
+  if (c.body) h += '<div class="ppx">' + esc(c.body) + '</div>';
+  if (!c.title && !c.body && !c.image_url) h += '<div class="ppx mut">제목과 본문을 적으면 여기에 방문자 팝업 모양이 그대로 보입니다.</div>';
+  if (c.button_label && c.button_url) h += '<div class="ppcta">' + esc(c.button_label) + '</div>';
+  h += '</div><div class="ppf"><span class="ppchk"><i></i>오늘 하루 보지 않기</span><span class="ppcls">닫기</span></div></div>';
+  h += '<p class="ppstate">' + esc(popupPreviewState(c)) + '</p>';
+  box.innerHTML = h;
+}
+function popupFileNote(msg, kind){
+  var n = el('p-file-note'); if (!n) return;
+  n.className = 'hint' + (kind ? ' ' + kind : '');
+  n.textContent = msg || 'JPG·PNG·WebP · 2MB 이하 · 고르면 바로 업로드됩니다';
+}
+function popupFormFill(c){
+  c = c || popupDefaults();
+  el('p-active').checked = !!c.active;
+  el('p-title').value = c.title || '';
+  el('p-body').value = c.body || '';
+  el('p-image').value = c.image_url || '';
+  el('p-ratio').value = c.image_ratio === '4:5' ? '4:5' : '16:9';
+  el('p-btn-label').value = c.button_label || '';
+  el('p-btn-url').value = c.button_url || '';
+  el('p-btn-newtab').checked = c.button_new_tab !== false;
+  el('p-start').value = String(c.start_at || '').slice(0, 10);
+  el('p-end').value = String(c.end_at || '').slice(0, 10);
+  el('p-warn').hidden = true;
+  popupFileNote('', '');
+  renderPopupPreview();
+}
+function loadPopup(){
+  return fetch(POPUP_URL + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) return ''; return r.text(); })
+    .then(function(t){
+      var c = null; if (t){ try { c = JSON.parse(t); } catch(e){ c = null; } }
+      POPUP_STATE = (c && typeof c === 'object') ? c : popupDefaults();
+      popupFormFill(POPUP_STATE);
+    })
+    .catch(function(){ POPUP_STATE = popupDefaults(); popupFormFill(POPUP_STATE); });
+}
+function adminSavePopupJson(c){
+  var blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
+  return ensureToken().then(function(s){
+    return fetch(SB_URL + '/storage/v1/object/banners/' + POPUP_FILE, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + s.access_token,
+        'Content-Type': 'application/json; charset=utf-8',
+        'cache-control': '0',
+        'x-upsert': 'true'
+      },
+      body: blob
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){
+        if (r.status === 413) throw new Error('파일이 너무 큽니다.');
+        if (r.status === 415) throw new Error('이 버킷(banners)이 JSON 저장을 허용하지 않습니다. (' + String(t).slice(0,120) + ')');
+        throw new Error('팝업 설정을 저장하지 못했습니다 (' + r.status + ') ' + String(t).slice(0,180));
+      });
+      return true;
+    });
+  });
+}
+function popupImagePick(file){
+  if (!file) return;
+  var type = (file.type || '').toLowerCase();
+  if (!IMG_MIME[type] && !/\.(jpe?g|png|webp)$/i.test(file.name || '')){
+    popupFileNote('JPG·PNG·WebP 파일만 올릴 수 있습니다.', 'err'); el('p-file').value = ''; return;
+  }
+  if (file.size > 2097152){
+    popupFileNote('이미지가 너무 큽니다(' + Math.round(file.size/1024) + 'KB). 2MB 이하로 줄여 주세요.', 'err'); el('p-file').value = ''; return;
+  }
+  popupFileNote('업로드 중… (' + Math.round(file.size/1024) + 'KB)', 'busy');
+  uploadImage(file, 'pp').then(function(url){
+    el('p-image').value = url;
+    popupFileNote('이미지를 올렸습니다. 저장을 누르면 방문자 팝업에 반영됩니다.', 'busy');
+    renderPopupPreview();
+    toast('팝업 이미지를 올렸습니다');
+  }).catch(function(e){
+    popupFileNote((e && e.message) || '이미지를 올리지 못했습니다.', 'err');
+  }).then(function(){ el('p-file').value = ''; });
+}
+function savePopup(){
+  var btn = el('p-save'), warn = el('p-warn');
+  warn.hidden = true;
+  var c = popupFormRead();
+  function fail(msg){ warn.textContent = msg; warn.hidden = false; }
+  if (!c.title && !c.body && !c.image_url){ fail('제목·본문·이미지 중 하나 이상을 넣어 주세요.'); return; }
+  if (c.image_url && !/^https?:\/\//i.test(c.image_url)){ fail('이미지 주소는 http:// 또는 https://로 시작해야 합니다.'); return; }
+  if (c.button_url && !c.button_label){ fail('버튼 링크를 넣으려면 버튼 문구도 적어 주세요.'); return; }
+  if (c.button_url && !/^(https?:\/\/|#|\.?\/?[A-Za-z0-9_\-]+\.html)/.test(c.button_url)){ fail('버튼 링크는 https://…, notices.html?id=2, #s=2919 형식으로 적어 주세요.'); return; }
+  if (c.start_at && c.end_at && c.start_at > c.end_at){ fail('종료일이 시작일보다 빠릅니다.'); return; }
+  btn.disabled = true;
+  adminSavePopupJson(c).then(function(){
+    POPUP_STATE = c;
+    renderPopupPreview();
+    toast(c.active ? '팝업 설정을 저장했습니다 — 방문자에게 노출됩니다' : '팝업 설정을 저장했습니다 — 숨김 상태입니다');
+  }).catch(function(e){ fail((e && e.message) || '팝업 설정을 저장하지 못했습니다.'); })
+    .then(function(){ btn.disabled = false; });
+}
+
 /* ---------- backup ---------- */
 function backup(){
   var data = {
@@ -1410,6 +1649,7 @@ function loadAll(){
   loadRel();
   loadBanners();
   loadNotices();
+  loadPopup();
 }
 
 /* ---------- events ---------- */
@@ -1441,7 +1681,7 @@ el('logout').onclick = function(){
   if (s && s.access_token){
     fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + s.access_token } }).catch(function(){});
   }
-  saveSess(null); CMTS = []; SUBS = []; HEARTS = []; MROWS = []; BANNERS = []; NOTICES = []; showLogin();
+  saveSess(null); CMTS = []; SUBS = []; HEARTS = []; MROWS = []; BANNERS = []; NOTICES = []; POPUP_STATE = null; showLogin();
 };
 Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
   t.onclick = function(){ setTab(t.getAttribute('data-tab')); };
@@ -1574,6 +1814,16 @@ el('list-sub').onclick = function(e){
     })
     .catch(function(err){ dbtn.disabled = false; toast('삭제하지 못했습니다: ' + err.message); });
 };
+
+/* popup */
+el('p-save').onclick = savePopup;
+el('p-reset').onclick = function(){ popupFormFill(POPUP_STATE || popupDefaults()); toast('저장된 값으로 되돌렸습니다'); };
+['p-active','p-title','p-body','p-image','p-ratio','p-btn-label','p-btn-url','p-btn-newtab','p-start','p-end'].forEach(function(id){
+  var n = el(id); if (!n) return;
+  if (n.tagName === 'SELECT' || n.type === 'checkbox') n.addEventListener('change', renderPopupPreview);
+  n.addEventListener('input', renderPopupPreview);
+});
+el('p-file').onchange = function(){ popupImagePick(this.files && this.files[0]); };
 
 /* ---------- boot ---------- */
 (function boot(){
