@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>위로와 회복 명언 모음 30선 · 글반장 문장 수집</title>
+<meta name="description" content="위로와 회복에 관한 명언 188문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 지치고 아플 때 읽는 글반장 위로 문장.">
+<meta name="keywords" content="글반장, 위로와 회복 명언 모음, 명언 모음, 좋은 글귀, 위로와 회복, 위로">
+<meta property="og:title" content="위로와 회복 명언 모음 · 글반장 문장 수집">
+<meta property="og:description" content="위로와 회복에 관한 명언 188문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 지치고 아플 때 읽는 글반장 위로 문장.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/c/comfort.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="위로와 회복 명언 모음 · 글반장 문장 수집">
+<meta name="twitter:description" content="위로와 회복에 관한 명언 188문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 지치고 아플 때 읽는 글반장 위로 문장.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/c/comfort.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/c/comfort.html#webpage",
+      "url": "https://newrangx.github.io/banjang/c/comfort.html",
+      "name": "위로와 회복 명언 모음 30선 · 글반장 문장 수집",
+      "description": "위로와 회복에 관한 명언 188문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 지치고 아플 때 읽는 글반장 위로 문장.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "위로와 회복"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/c/comfort.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/c/comfort.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/c/comfort.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/c/comfort.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "위로와 회복 명언 모음",
+          "item": "https://newrangx.github.io/banjang/c/comfort.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/c/comfort.html#itemlist",
+      "name": "위로와 회복 명언 모음 30선",
+      "description": "2016년부터 모은 2,898문장 중 위로와 회복 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2628",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2628",
+            "text": "두려우면 하지 말고\n하게 되면 두려워하지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "몽골 속담"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2578",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2578",
+            "text": "무언가를 치유하는 것들은 모두 소금물이다.\n땀, 눈물, 바다와 같이.",
+            "author": {
+              "@type": "Person",
+              "name": "카렌 블릭센, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2748",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2748",
+            "text": "불안하면 도전할 수 없고\n우울하면 지속할 수 없다",
+            "author": {
+              "@type": "Person",
+              "name": "서밤, 심리학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2893",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2893",
+            "text": "승려로서 말씀드리지만, 사람은 상처받은 횟수가 아니라\n\"그걸 떠올린 횟수\"만큼 고통받는 것입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @atahuta123"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2595",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2595",
+            "text": "실패에 대한 두려움보다 비판에 대한 두려움이 더 나쁩니다.\n무엇을 하든 사람들은 험담을 할 거예요. 아무것도 하지 않으면 패배자가 됩니다.\n뭔가를 하면 너무 많이 신경 쓰죠. 그냥 하고 싶은 대로 하고 인생을 즐기세요.",
+            "author": {
+              "@type": "Person",
+              "name": "에드 라티모어, 프로 복싱선수 출신 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-843",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-843",
+            "text": "하나의 상처에 대해 말할 수 있게 되면\n두 개의 극복에 대해 말할 수 있게 된다\n하나는 아파본 경험, 다른 하나는 견뎌낸 경험",
+            "author": {
+              "@type": "Person",
+              "name": "이용현, <울지 마, 당신>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2289",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2289",
+            "text": "계속해서 상처를 주는 사람들은 ‘사포’라고 생각하세요.\n나를 긁어대며 상처 입히겠지만 결국 당신은 윤이 나고 그들은 쓸모 없어질 것입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "크리스 콜퍼, 배우"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2611",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2611",
+            "text": "마음대로 안 되는 조급함이 그대 안의 좋은 것들을 시들게 하지 않기를,\n자책과 절망으로 그대를 몰아가지 않으면 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "이소영, <별것 아닌 선의>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2618",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2618",
+            "text": "어차피 바람에 흔들릴 나무에게\n흔들리지 말 것을 바라지 마라.\n\n그 나무는 내가 아무리 빌고 원해도\n바람에 흔들릴 나무이다.\n\n기대하지 마라. 상처받지 마라.\n그대만 단단하면 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "흔글, <무너지지만 말아>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2502",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2502",
+            "text": "행동은 두려움을 이기는 가장 강력한 방법이다.",
+            "author": {
+              "@type": "Person",
+              "name": "브라이언 트레이시, 비즈니스 컨설턴트"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2446",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2446",
+            "text": "불안을 지워내는 방법은 그냥 하는 것.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @nothingbutfig"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-852",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-852",
+            "text": "생활양식을 바꾸려고 할 때, 우리는 큰 '용기'가 있어야 하네\n변함으로써 생기는 ‘불안’을 선택할 것이냐\n변하지 않아서 따르는 ‘불만’을 선택할 것이냐",
+            "author": {
+              "@type": "Person",
+              "name": "기시미 이치로, <미움받을 용기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2891",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2891",
+            "text": "모든 우울증의 원인은 반추입니다.\n잊어도 될 일을 자꾸 곱씹으면 제대로 살 수가 없죠.\n어쩌면 무신경에 눈치 없는 사람이 더 행복할지도 몰라요.\n그냥 사세요, 그냥…",
+            "author": {
+              "@type": "Person",
+              "name": "어느 정신과 전문의의 조언"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2516",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2516",
+            "text": "마음이 고요하면 만물이 변해도 여전히 고요할 것이다.\n반대로 마음이 불안하면 제아무리 한가로운 시간을 보내도 불편하고 불안할 것인즉,\n고요함은 상황이 아니라 마음에 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "중국번, 청나라 말기 학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1836",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1836",
+            "text": "어떤 날은 아침에 눈이 번쩍 떠지는 게 힘이 펄펄 나는 것 같은가 하면 또 어떤 날은 몸이 진흙으로 만들어진 것 같은 때가 있습니다.\n몸이 힘들면 마음이 가라앉기 마련입니다. 그러나 그것 때문에 불행하다고 생각할 필요는 없습니다. 그게 그냥 날씨 같은 거라고 여기면 되는 거예요.\n바람 불다 비가 오다 그러다 햇살이 비추기도 하는 거거든요. 또 그러다 흐리기도 하고~",
+            "author": {
+              "@type": "Person",
+              "name": "아름다운 이 아침 김창완입니다, 라디오 오프닝 멘트"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2769",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2769",
+            "text": "사실이고,\n필요하고,\n따뜻한 말일 때만\n입을 열자",
+            "author": {
+              "@type": "Person",
+              "name": "이동진, 영화 평론가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2860",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2860",
+            "text": "달려라,\n절망이 따라오지 못할 속도로",
+            "author": {
+              "@type": "Person",
+              "name": "영화〈Tokyo Sunrise〉의 일본어 원제 (2015)"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1936",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1936",
+            "text": "어찌 휘지 않고 꺾이지 않고\n천년의 세월을 버티었겠는가\n아름드리 고목나무가\n그대 지금 다소 힘들고 어려워도\n뿌리 깊은 나무가 되기 위함이니\n절대 두려워 말고 절망하지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "허허당, <머물지 마라 그 아픈 상처에>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2767",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2767",
+            "text": "무얼 쓰든 종이에 글을 쓴다는 것은 한 푼도 들지 않는 치유의 시간이다.",
+            "author": {
+              "@type": "Person",
+              "name": "다이애나 라브, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2120",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2120",
+            "text": "세 가지 헛된 확신이 우리를 가로막는다\n\n내가 잘해야만 한다는 확신\n타인이 나를 대우해야만 한다는 확신\n세상이 힘들지 않아야만 한다는 확신",
+            "author": {
+              "@type": "Person",
+              "name": "엘버트 엘리스, 미국 심리학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-526",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-526",
+            "text": "혼자 잘해주고\n상처받지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "유은정, <혼자 잘해주고 상처받지 마라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2559",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2559",
+            "text": "가장 두려운 순간은 언제나 시작하기 직전입니다.\n막상 시작하고 나면 모든 것이 나아질 것입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "스티븐 킹, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2135",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2135",
+            "text": "분노가 자신을 향할 때 우울이 된다. 우울한 사람은 사실 분노하고 있는 것이다.\n왜, 누구에게 분노하고 있는지 분명하게 납득하지 못한다면 우울은 해결되지 않는다.",
+            "author": {
+              "@type": "Person",
+              "name": "이승욱, <상처 떠나보내기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2596",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2596",
+            "text": "절망은 어리석은 자의 결론이다.",
+            "author": {
+              "@type": "Person",
+              "name": "벤자민 디즈레일리, 영국 정치인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1984",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1984",
+            "text": "버티는 것이 버거운 순간에도 시간은 흘렀다. 사실 그 시간을 버텨야 한다는 것보다 더 힘들었던 것은 기약을 할 수 없다는 의문이었다.\n그럼에도 놓지만 않는다면, 지나갈 것은 결국에는 지나갔고 고개를 드니 내 앞에는 다른 세상이 있었다.",
+            "author": {
+              "@type": "Person",
+              "name": "이솜, <얼어 죽어도 아이스 아메리카노>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-2109",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-2109",
+            "text": "언제나 절망이 더 쉽다. 절망은 아무것도 하지 않고 얻을 수 있고, 무엇을 맡겨도 기꺼이 받아준다.\n희망은 그 반대다. 갖기로 마음먹는 순간부터 요구하는 것이 많다.\n바라는 게 있으면 가만히 있으면 안 된다고, 외면하면 안 된다고, 심지어 절망할 각오도 해야 한다고 우리를 혼낸다.\n희망은 늘 절망보다 가차 없다. 그래서 우리를 걷게 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "김소영, <어린이라는 세계>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-627",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-627",
+            "text": "고통을 더 크게 만드는 건 고통 없이 살고자 하는 환상이다.\n고통을 수용하지 못하는 생각이 오히려 자신에게 상처를 입힌다.",
+            "author": {
+              "@type": "Person",
+              "name": "안젤름 그륀, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1952",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1952",
+            "text": "비난이 두려워 이상한 사람이 되지 않기 위해 노력할 게 아니라 기꺼이 이상한 사람으로 살 수 있어야 합니다.\n내가 얼마나 괜찮고 멀쩡한 사람인지 타인에게 해명할 게 아니라 자기만의 세계를 잘 구축해서 확신을 가질 수 있어야 합니다.",
+            "author": {
+              "@type": "Person",
+              "name": "김혜령, <내 마음을 돌보는 시간>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1933",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1933",
+            "text": "우리는 비난이 두려워 이상한 사람이 되지 않기 위해 노력할 게 아니라 기꺼이 이상한 사람으로 살 수 있어야 합니다.\n내가 얼마나 괜찮고 멀쩡한 사람인지 타인에게 해명할 게 아니라 자기만의 세계를 잘 구축해서 확신을 가질 수 있어야 합니다.",
+            "author": {
+              "@type": "Person",
+              "name": "김혜령, <내 마음을 돌보는 시간>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/comfort.html#q-1921",
+            "url": "https://newrangx.github.io/banjang/c/comfort.html#q-1921",
+            "text": "빨래가 바람에 제 몸을 맡기는 것처럼 인생도 바람에 맡기는 거야.\n시간이 흘러 흘러 빨래가 마르는 것처럼, 슬픈 눈물도 마를 거야.\n자, 힘을 내!",
+            "author": {
+              "@type": "Person",
+              "name": "이해인, <꽃이 지고 나면 잎이 보이듯이>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/c/comfort.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "위로와 회복 문장은 모두 몇 개인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장에는 ‘위로와 회복’로 분류된 문장이 188개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "위로와 회복 명언은 어떤 기준으로 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장 가운데 ‘위로와 회복’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "위로와 회복 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘위로’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>카테고리</span><span class="sep">/</span><span>위로와 회복</span>
+  </nav>
+  <p class="eyebrow">주제별 문장 모음</p>
+  <h1>위로와 회복 명언 모음</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 위로와 회복 대표 30선</strong>‘위로와 회복’로 분류한 188문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>분류 <b>위로와 회복</b></span><span>전체 <b>188문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="위로와 회복 명언 모음 30선">
+    <li class="q" id="q-2628">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>두려우면 하지 말고
+하게 되면 두려워하지 마라</p></blockquote>
+        <figcaption>— 몽골 속담</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2578">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>무언가를 치유하는 것들은 모두 소금물이다.
+땀, 눈물, 바다와 같이.</p></blockquote>
+        <figcaption>— 카렌 블릭센, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2748">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>불안하면 도전할 수 없고
+우울하면 지속할 수 없다</p></blockquote>
+        <figcaption>— 서밤, 심리학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2893">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>승려로서 말씀드리지만, 사람은 상처받은 횟수가 아니라
+&quot;그걸 떠올린 횟수&quot;만큼 고통받는 것입니다.</p></blockquote>
+        <figcaption>— 트위터, @atahuta123</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2595">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>실패에 대한 두려움보다 비판에 대한 두려움이 더 나쁩니다.
+무엇을 하든 사람들은 험담을 할 거예요. 아무것도 하지 않으면 패배자가 됩니다.
+뭔가를 하면 너무 많이 신경 쓰죠. 그냥 하고 싶은 대로 하고 인생을 즐기세요.</p></blockquote>
+        <figcaption>— 에드 라티모어, 프로 복싱선수 출신 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-843">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>하나의 상처에 대해 말할 수 있게 되면
+두 개의 극복에 대해 말할 수 있게 된다
+하나는 아파본 경험, 다른 하나는 견뎌낸 경험</p></blockquote>
+        <figcaption>— 이용현, &lt;울지 마, 당신&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2289">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>계속해서 상처를 주는 사람들은 ‘사포’라고 생각하세요.
+나를 긁어대며 상처 입히겠지만 결국 당신은 윤이 나고 그들은 쓸모 없어질 것입니다.</p></blockquote>
+        <figcaption>— 크리스 콜퍼, 배우</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2611">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>마음대로 안 되는 조급함이 그대 안의 좋은 것들을 시들게 하지 않기를,
+자책과 절망으로 그대를 몰아가지 않으면 한다.</p></blockquote>
+        <figcaption>— 이소영, &lt;별것 아닌 선의&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2618">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>어차피 바람에 흔들릴 나무에게
+흔들리지 말 것을 바라지 마라.
+
+그 나무는 내가 아무리 빌고 원해도
+바람에 흔들릴 나무이다.
+
+기대하지 마라. 상처받지 마라.
+그대만 단단하면 된다.</p></blockquote>
+        <figcaption>— 흔글, &lt;무너지지만 말아&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2502">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>행동은 두려움을 이기는 가장 강력한 방법이다.</p></blockquote>
+        <figcaption>— 브라이언 트레이시, 비즈니스 컨설턴트</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2446">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>불안을 지워내는 방법은 그냥 하는 것.</p></blockquote>
+        <figcaption>— 트위터, @nothingbutfig</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-852">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>생활양식을 바꾸려고 할 때, 우리는 큰 &#x27;용기&#x27;가 있어야 하네
+변함으로써 생기는 ‘불안’을 선택할 것이냐
+변하지 않아서 따르는 ‘불만’을 선택할 것이냐</p></blockquote>
+        <figcaption>— 기시미 이치로, &lt;미움받을 용기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2891">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>모든 우울증의 원인은 반추입니다.
+잊어도 될 일을 자꾸 곱씹으면 제대로 살 수가 없죠.
+어쩌면 무신경에 눈치 없는 사람이 더 행복할지도 몰라요.
+그냥 사세요, 그냥…</p></blockquote>
+        <figcaption>— 어느 정신과 전문의의 조언</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2516">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>마음이 고요하면 만물이 변해도 여전히 고요할 것이다.
+반대로 마음이 불안하면 제아무리 한가로운 시간을 보내도 불편하고 불안할 것인즉,
+고요함은 상황이 아니라 마음에 있다.</p></blockquote>
+        <figcaption>— 중국번, 청나라 말기 학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1836">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>어떤 날은 아침에 눈이 번쩍 떠지는 게 힘이 펄펄 나는 것 같은가 하면 또 어떤 날은 몸이 진흙으로 만들어진 것 같은 때가 있습니다.
+몸이 힘들면 마음이 가라앉기 마련입니다. 그러나 그것 때문에 불행하다고 생각할 필요는 없습니다. 그게 그냥 날씨 같은 거라고 여기면 되는 거예요.
+바람 불다 비가 오다 그러다 햇살이 비추기도 하는 거거든요. 또 그러다 흐리기도 하고~</p></blockquote>
+        <figcaption>— 아름다운 이 아침 김창완입니다, 라디오 오프닝 멘트</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2769">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>사실이고,
+필요하고,
+따뜻한 말일 때만
+입을 열자</p></blockquote>
+        <figcaption>— 이동진, 영화 평론가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2860">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>달려라,
+절망이 따라오지 못할 속도로</p></blockquote>
+        <figcaption>— 영화〈Tokyo Sunrise〉의 일본어 원제 (2015)</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1936">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>어찌 휘지 않고 꺾이지 않고
+천년의 세월을 버티었겠는가
+아름드리 고목나무가
+그대 지금 다소 힘들고 어려워도
+뿌리 깊은 나무가 되기 위함이니
+절대 두려워 말고 절망하지 마라</p></blockquote>
+        <figcaption>— 허허당, &lt;머물지 마라 그 아픈 상처에&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2767">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>무얼 쓰든 종이에 글을 쓴다는 것은 한 푼도 들지 않는 치유의 시간이다.</p></blockquote>
+        <figcaption>— 다이애나 라브, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2120">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>세 가지 헛된 확신이 우리를 가로막는다
+
+내가 잘해야만 한다는 확신
+타인이 나를 대우해야만 한다는 확신
+세상이 힘들지 않아야만 한다는 확신</p></blockquote>
+        <figcaption>— 엘버트 엘리스, 미국 심리학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-526">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>혼자 잘해주고
+상처받지 마라</p></blockquote>
+        <figcaption>— 유은정, &lt;혼자 잘해주고 상처받지 마라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2559">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>가장 두려운 순간은 언제나 시작하기 직전입니다.
+막상 시작하고 나면 모든 것이 나아질 것입니다.</p></blockquote>
+        <figcaption>— 스티븐 킹, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2135">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>분노가 자신을 향할 때 우울이 된다. 우울한 사람은 사실 분노하고 있는 것이다.
+왜, 누구에게 분노하고 있는지 분명하게 납득하지 못한다면 우울은 해결되지 않는다.</p></blockquote>
+        <figcaption>— 이승욱, &lt;상처 떠나보내기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2596">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>절망은 어리석은 자의 결론이다.</p></blockquote>
+        <figcaption>— 벤자민 디즈레일리, 영국 정치인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1984">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>버티는 것이 버거운 순간에도 시간은 흘렀다. 사실 그 시간을 버텨야 한다는 것보다 더 힘들었던 것은 기약을 할 수 없다는 의문이었다.
+그럼에도 놓지만 않는다면, 지나갈 것은 결국에는 지나갔고 고개를 드니 내 앞에는 다른 세상이 있었다.</p></blockquote>
+        <figcaption>— 이솜, &lt;얼어 죽어도 아이스 아메리카노&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2109">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>언제나 절망이 더 쉽다. 절망은 아무것도 하지 않고 얻을 수 있고, 무엇을 맡겨도 기꺼이 받아준다.
+희망은 그 반대다. 갖기로 마음먹는 순간부터 요구하는 것이 많다.
+바라는 게 있으면 가만히 있으면 안 된다고, 외면하면 안 된다고, 심지어 절망할 각오도 해야 한다고 우리를 혼낸다.
+희망은 늘 절망보다 가차 없다. 그래서 우리를 걷게 한다.</p></blockquote>
+        <figcaption>— 김소영, &lt;어린이라는 세계&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-627">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>고통을 더 크게 만드는 건 고통 없이 살고자 하는 환상이다.
+고통을 수용하지 못하는 생각이 오히려 자신에게 상처를 입힌다.</p></blockquote>
+        <figcaption>— 안젤름 그륀, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1952">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>비난이 두려워 이상한 사람이 되지 않기 위해 노력할 게 아니라 기꺼이 이상한 사람으로 살 수 있어야 합니다.
+내가 얼마나 괜찮고 멀쩡한 사람인지 타인에게 해명할 게 아니라 자기만의 세계를 잘 구축해서 확신을 가질 수 있어야 합니다.</p></blockquote>
+        <figcaption>— 김혜령, &lt;내 마음을 돌보는 시간&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1933">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>우리는 비난이 두려워 이상한 사람이 되지 않기 위해 노력할 게 아니라 기꺼이 이상한 사람으로 살 수 있어야 합니다.
+내가 얼마나 괜찮고 멀쩡한 사람인지 타인에게 해명할 게 아니라 자기만의 세계를 잘 구축해서 확신을 가질 수 있어야 합니다.</p></blockquote>
+        <figcaption>— 김혜령, &lt;내 마음을 돌보는 시간&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1921">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>빨래가 바람에 제 몸을 맡기는 것처럼 인생도 바람에 맡기는 거야.
+시간이 흘러 흘러 빨래가 마르는 것처럼, 슬픈 눈물도 마를 거야.
+자, 힘을 내!</p></blockquote>
+        <figcaption>— 이해인, &lt;꽃이 지고 나면 잎이 보이듯이&gt;</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>위로와 회복 문장은 모두 몇 개인가요?</h3>
+        <p>글반장에는 ‘위로와 회복’로 분류된 문장이 188개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>위로와 회복 명언은 어떤 기준으로 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장 가운데 ‘위로와 회복’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>위로와 회복 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘위로’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../t/slump.html">
+        <span class="rel-k">상황별</span>
+        <strong>슬럼프·정체기 위로 문장</strong>
+        <span class="rel-d">슬럼프정체 키워드 179문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/resilience.html">
+        <span class="rel-k">상황별</span>
+        <strong>다시 일어서는 회복탄력성 명언</strong>
+        <span class="rel-d">회복탄력성 키워드 262문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/life.html">
+        <span class="rel-k">카테고리</span>
+        <strong>삶과 태도 명언 모음</strong>
+        <span class="rel-d">삶과 태도 991문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%9C%84%EB%A1%9C">글반장에서 ‘위로’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

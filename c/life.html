@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>삶과 태도 명언 모음 30선 · 글반장 문장 수집</title>
+<meta name="description" content="2016년부터 모은 2,898문장 중 삶과 태도 991문장에서 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 삶을 대하는 태도에 관한 명언·좋은 글 모음.">
+<meta name="keywords" content="글반장, 삶과 태도 명언 모음, 명언 모음, 좋은 글귀, 삶과 태도, 삶">
+<meta property="og:title" content="삶과 태도 명언 모음 · 글반장 문장 수집">
+<meta property="og:description" content="2016년부터 모은 2,898문장 중 삶과 태도 991문장에서 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 삶을 대하는 태도에 관한 명언·좋은 글 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/c/life.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="삶과 태도 명언 모음 · 글반장 문장 수집">
+<meta name="twitter:description" content="2016년부터 모은 2,898문장 중 삶과 태도 991문장에서 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 삶을 대하는 태도에 관한 명언·좋은 글 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/c/life.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/c/life.html#webpage",
+      "url": "https://newrangx.github.io/banjang/c/life.html",
+      "name": "삶과 태도 명언 모음 30선 · 글반장 문장 수집",
+      "description": "2016년부터 모은 2,898문장 중 삶과 태도 991문장에서 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 삶을 대하는 태도에 관한 명언·좋은 글 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "삶과 태도"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/c/life.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/c/life.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/c/life.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/c/life.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "삶과 태도 명언 모음",
+          "item": "https://newrangx.github.io/banjang/c/life.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/c/life.html#itemlist",
+      "name": "삶과 태도 명언 모음 30선",
+      "description": "2016년부터 모은 2,898문장 중 삶과 태도 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2819",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2819",
+            "text": "어차피 90%는 열심히 안 한다.\n그러니 꾸준히 하기만 하면 된다.\n경쟁자가 많은 거 같지만 사실은 경쟁자가 별로 없다.",
+            "author": {
+              "@type": "Person",
+              "name": "정승제, 수학 강사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2904",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2904",
+            "text": "지표나 사건이 문제가 아니다. 해석이 문제다.\n그리고 해석은 심리 변화에 따라 변한다.",
+            "author": {
+              "@type": "Person",
+              "name": "하워드 막스, <투자와 마켓 사이클의 법칙>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-1820",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-1820",
+            "text": "하냐 안 하냐의 차이지, 얼마나 열심히 하냐, 열심히 안 하냐 차이도 아니야\n여러분들이 1년 동안 열심히 할 생각을 하지 말라니까\n열심히 하시면 안 돼, 열심히 하지 말고 그냥 하면 돼요\n왜? 이 세상에 90%는 열심히 안 하거든",
+            "author": {
+              "@type": "Person",
+              "name": "정승제, 수학 강사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2782",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2782",
+            "text": "굶어보면 안다, 밥이 하늘인 걸\n목마름에 지쳐보면 안다, 물이 생명인 걸\n코 막히면 안다, 숨 쉬는 것만도 행복인 걸\n일이 없어 놀아보면 안다, 일터가 낙원인 걸\n아파보면 안다, 건강이 가장 큰 재산인 걸\n잃은 뒤에 안다, 그것이 참 소중한 걸\n이별하면 안다, 그이가 천사인 걸\n지나보면 안다, 고통이 추억인 걸\n불행해지면 안다, 아주 작은 게 행복인 걸\n죽음이 닥치면 안다, 내가 세상의 주인인 걸",
+            "author": {
+              "@type": "Person",
+              "name": "김홍신, <겪어보면 안다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2730",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2730",
+            "text": "전쟁은 원할 때 시작할 수는 있어도\n원할 때 멈추지는 못한다.",
+            "author": {
+              "@type": "Person",
+              "name": "니콜로 마키아벨리, <피렌체사>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2191",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2191",
+            "text": "삶이 지루하다 해서 매일 여행을 떠나고 익사이팅한 경험을 만들 순 없다.\n살아가려면 늘 고만고만한 일상과 맞물려 돌아가는 소소한 성취에서 기쁨을 찾을 줄 알아야 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "류은숙, <아무튼, 피트니스>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-1848",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-1848",
+            "text": "50년간 15만 명을 돌본 정신과의사는 말한다.\n\"살아보니 인생은 필연보다 우연에 좌우되었고 세상은 생각보다 불합리하고 우스꽝스러운 곳이었다\"고.\n그래서 \"산다는 것은 슬픈 일이지만, 사소한 즐거움을 잃지 않는 한 인생은 무너지지 않는다\"고",
+            "author": {
+              "@type": "Person",
+              "name": "이근후, 정신과의사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2326",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2326",
+            "text": "나의 가치를 알아주는 사람의 보석으로 살아요.\n나의 가치를 몰라주는 사람의 돌멩이로 살지 말고.",
+            "author": {
+              "@type": "Person",
+              "name": "정영욱, <편지할게요>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2797",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2797",
+            "text": "경쟁자보다 더 잘할 수 없다면, 그냥 옷을 더 잘 입어라.",
+            "author": {
+              "@type": "Person",
+              "name": "안나 윈투어, 패션 언론인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2207",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2207",
+            "text": "뒤에서 널 욕하는 애들 신경 쓰지 마라.\n그들이 너보다 뒤에 있는 이유다",
+            "author": {
+              "@type": "Person",
+              "name": "바실 로마첸코, 권투 선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2630",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2630",
+            "text": "단점을 보는 건 본능이고,\n장점을 보는 건 재능이다.",
+            "author": {
+              "@type": "Person",
+              "name": "소노 아야코, <약간의 거리를 둔다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2674",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2674",
+            "text": "꽃처럼 짧고 꽃처럼 순식간에 사라지는 청의 어느 날, 어쩌면 못 견딜 것처럼 힘든 그 순간이 인생의 가장 아름다운 한때일지도 모릅니다.\n행복하지 않아도 아름답게 치열할 수 있다면 지금이 바로 그때입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "송정림, <감동의 습관>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2452",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2452",
+            "text": "적당히 원하면 핑계가 생기고,\n간절히 원하면 방법이 생긴다.",
+            "author": {
+              "@type": "Person",
+              "name": "드라마, <스토브리그>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2090",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2090",
+            "text": "고수는 버려서 더 큰 것을 얻고\n하수는 버릴 줄 몰라 더 큰 것을 잃는다",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2340",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2340",
+            "text": "인생은 이기는 때보다 지는 때가 더 많다.\n그리고 인생의 진정한 지혜는 ‘어떻게 상대를 이기는가’가 아니라 오히려 ‘어떻게 잘 지는가’하는 데서 나온다",
+            "author": {
+              "@type": "Person",
+              "name": "무라카미 하루키, <일인칭 단수>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2746",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2746",
+            "text": "열심히 하면 기회는 찾아오고\n꾸준히 하면 변화가 찾아오고\n간절하면 인생은 변한다",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2512",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2512",
+            "text": "내 인생은 내가 한 선택들의 결과다.\n자신의 인생이 마음에 들지 않는다면 선택의 질을 높이자.",
+            "author": {
+              "@type": "Person",
+              "name": "앨런 피즈, <결국 해내는 사람들의 원칙>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2716",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2716",
+            "text": "성공의 가장 중요한 비결\n‘그렇게 하고 싶다’라고 말하지 말고,\n‘그렇게 할 것이다’라고 말하는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "찰스 디킨스, 소설가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2349",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2349",
+            "text": "실력이 비슷하면 인사 잘하고, 교양 있고, 겸손한 선수가 그렇지 않은 선수보다 더 많은 기회를 얻게 됩니다. 그런 선수에게 더 마음이 가게 마련이죠.\n마음가짐, 즉 태도가 곧 경쟁력입니다. 실력뿐만 아니라, 마음가짐까지 바르고 올곧다면 이루지 못할 게 없습니다",
+            "author": {
+              "@type": "Person",
+              "name": "오타니 쇼헤이, 야구 선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2790",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2790",
+            "text": "세상은 네가 흔들릴 때 무겁고, 네가 단단할 때 가벼워진다.\n바깥을 바로잡으려 애쓰기보다, 내 안을 바로 세우는 것이 먼저다.",
+            "author": {
+              "@type": "Person",
+              "name": "불교 명언"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2818",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2818",
+            "text": "인생을 망치는 건 대단한 시련이 아니라 사소한 변명이다.\n목표를 세우기란 쉽다. 어쨌든 말뿐이기 때문이다.\n목표를 이루기 위한 행동은 어렵다. 지금 당장 변화를 요구하기 때문이다.\n하지만 인생은 정직하다. 목표와 일치하는 행동이 쌓이고 쌓여 목적지에 도달한다.",
+            "author": {
+              "@type": "Person",
+              "name": "마르틴 베를레, 멘탈 코치"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-347",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-347",
+            "text": "흔들릴 만큼 흔들렸다면 한 번은 독해져라.\n자신과의 약속을 지키기 위해 자신을 얽어매는 모든 것과의 사슬을 한 번 끊어보자.",
+            "author": {
+              "@type": "Person",
+              "name": "김진애, <한 번은 독해져라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-947",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-947",
+            "text": "멍게는 태어나면 영원히 붙어서 살 장소를 물색한 뒤 그 장소에 자리 잡으면 자신의 뇌를 먹어 치운다고 한다.\n편안함을 찾았으니 더 이상 뇌가 필요 없는 것처럼 사람들 중에도 멍게 같은 사람들이 많다.",
+            "author": {
+              "@type": "Person",
+              "name": "스티브 제임스 조이스, <변화를 이기는 슈퍼 조직의 비밀 CQ>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2468",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2468",
+            "text": "무거운 걸 들려면 힘이 좀 드는 거고\n힘 안 들이려면 좀 작은 걸 집으면 되고,\n큰 건 들고 싶고, 힘은 안 들이는 방법은 없습니다.",
+            "author": {
+              "@type": "Person",
+              "name": "법륜 스님"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-849",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-849",
+            "text": "하고 싶은 일에는 방법이 보이고\n하기 싫은 일에는 핑계가 보인다",
+            "author": {
+              "@type": "Person",
+              "name": "필리핀 격언"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-1138",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-1138",
+            "text": "단순함이란 ‘더 중요한 것’을 위해\n‘덜 중요한 것’을 줄이는 것",
+            "author": {
+              "@type": "Person",
+              "name": "재레드 다이아몬드, <총,균,쇠> 저자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2106",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2106",
+            "text": "가끔씩 삶이 당신 뜻대로 흘러가지 않더라도 노력은 항상 유지하고 있어야 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "마이클 조던, 미국 농구 선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2470",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2470",
+            "text": "아무것도 해내지 못한 바쁨은, ‘적극적 형태의 게으름’과 같아요.\n바쁘다고 해서 꼭 뭔가를 이루고 있는 게 아닙니다.",
+            "author": {
+              "@type": "Person",
+              "name": "크리스 베일리, 생산성 전문가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-677",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-677",
+            "text": "성공의 비결은 시작에 있다\n시작의 비결은 아무리 복잡한 문제라도\n작은 조각으로 나누어 첫 조각부터 시작하는데 있다",
+            "author": {
+              "@type": "Person",
+              "name": "마크 트웨인, 소설가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/life.html#q-2336",
+            "url": "https://newrangx.github.io/banjang/c/life.html#q-2336",
+            "text": "비는 영원히 내리지 않는다. 아무리 흠뻑 젖어도 당신과 비는 엄연히 다른 존재다.\n머릿속의 나쁜 감정은 당신이 아니다. 당신은 폭풍우를 경험하는 사람이다.\n비바람에 쓰러질 수도 있지만 다시 일어설 것이다. 이 비가 그칠 때까지 버티며 기다려라.",
+            "author": {
+              "@type": "Person",
+              "name": "매트 헤이그 <위로의 책>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/c/life.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "삶과 태도 문장은 모두 몇 개인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장에는 ‘삶과 태도’로 분류된 문장이 991개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "삶과 태도 명언은 어떤 기준으로 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장 가운데 ‘삶과 태도’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "삶과 태도 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘삶’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>카테고리</span><span class="sep">/</span><span>삶과 태도</span>
+  </nav>
+  <p class="eyebrow">주제별 문장 모음</p>
+  <h1>삶과 태도 명언 모음</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 삶과 태도 대표 30선</strong>‘삶과 태도’로 분류한 991문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>분류 <b>삶과 태도</b></span><span>전체 <b>991문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="삶과 태도 명언 모음 30선">
+    <li class="q" id="q-2819">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>어차피 90%는 열심히 안 한다.
+그러니 꾸준히 하기만 하면 된다.
+경쟁자가 많은 거 같지만 사실은 경쟁자가 별로 없다.</p></blockquote>
+        <figcaption>— 정승제, 수학 강사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2904">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>지표나 사건이 문제가 아니다. 해석이 문제다.
+그리고 해석은 심리 변화에 따라 변한다.</p></blockquote>
+        <figcaption>— 하워드 막스, &lt;투자와 마켓 사이클의 법칙&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1820">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>하냐 안 하냐의 차이지, 얼마나 열심히 하냐, 열심히 안 하냐 차이도 아니야
+여러분들이 1년 동안 열심히 할 생각을 하지 말라니까
+열심히 하시면 안 돼, 열심히 하지 말고 그냥 하면 돼요
+왜? 이 세상에 90%는 열심히 안 하거든</p></blockquote>
+        <figcaption>— 정승제, 수학 강사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2782">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>굶어보면 안다, 밥이 하늘인 걸
+목마름에 지쳐보면 안다, 물이 생명인 걸
+코 막히면 안다, 숨 쉬는 것만도 행복인 걸
+일이 없어 놀아보면 안다, 일터가 낙원인 걸
+아파보면 안다, 건강이 가장 큰 재산인 걸
+잃은 뒤에 안다, 그것이 참 소중한 걸
+이별하면 안다, 그이가 천사인 걸
+지나보면 안다, 고통이 추억인 걸
+불행해지면 안다, 아주 작은 게 행복인 걸
+죽음이 닥치면 안다, 내가 세상의 주인인 걸</p></blockquote>
+        <figcaption>— 김홍신, &lt;겪어보면 안다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2730">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>전쟁은 원할 때 시작할 수는 있어도
+원할 때 멈추지는 못한다.</p></blockquote>
+        <figcaption>— 니콜로 마키아벨리, &lt;피렌체사&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2191">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>삶이 지루하다 해서 매일 여행을 떠나고 익사이팅한 경험을 만들 순 없다.
+살아가려면 늘 고만고만한 일상과 맞물려 돌아가는 소소한 성취에서 기쁨을 찾을 줄 알아야 한다.</p></blockquote>
+        <figcaption>— 류은숙, &lt;아무튼, 피트니스&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1848">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>50년간 15만 명을 돌본 정신과의사는 말한다.
+&quot;살아보니 인생은 필연보다 우연에 좌우되었고 세상은 생각보다 불합리하고 우스꽝스러운 곳이었다&quot;고.
+그래서 &quot;산다는 것은 슬픈 일이지만, 사소한 즐거움을 잃지 않는 한 인생은 무너지지 않는다&quot;고</p></blockquote>
+        <figcaption>— 이근후, 정신과의사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2326">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>나의 가치를 알아주는 사람의 보석으로 살아요.
+나의 가치를 몰라주는 사람의 돌멩이로 살지 말고.</p></blockquote>
+        <figcaption>— 정영욱, &lt;편지할게요&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2797">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>경쟁자보다 더 잘할 수 없다면, 그냥 옷을 더 잘 입어라.</p></blockquote>
+        <figcaption>— 안나 윈투어, 패션 언론인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2207">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>뒤에서 널 욕하는 애들 신경 쓰지 마라.
+그들이 너보다 뒤에 있는 이유다</p></blockquote>
+        <figcaption>— 바실 로마첸코, 권투 선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2630">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>단점을 보는 건 본능이고,
+장점을 보는 건 재능이다.</p></blockquote>
+        <figcaption>— 소노 아야코, &lt;약간의 거리를 둔다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2674">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>꽃처럼 짧고 꽃처럼 순식간에 사라지는 청의 어느 날, 어쩌면 못 견딜 것처럼 힘든 그 순간이 인생의 가장 아름다운 한때일지도 모릅니다.
+행복하지 않아도 아름답게 치열할 수 있다면 지금이 바로 그때입니다.</p></blockquote>
+        <figcaption>— 송정림, &lt;감동의 습관&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2452">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>적당히 원하면 핑계가 생기고,
+간절히 원하면 방법이 생긴다.</p></blockquote>
+        <figcaption>— 드라마, &lt;스토브리그&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2090">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>고수는 버려서 더 큰 것을 얻고
+하수는 버릴 줄 몰라 더 큰 것을 잃는다</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2340">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>인생은 이기는 때보다 지는 때가 더 많다.
+그리고 인생의 진정한 지혜는 ‘어떻게 상대를 이기는가’가 아니라 오히려 ‘어떻게 잘 지는가’하는 데서 나온다</p></blockquote>
+        <figcaption>— 무라카미 하루키, &lt;일인칭 단수&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2746">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>열심히 하면 기회는 찾아오고
+꾸준히 하면 변화가 찾아오고
+간절하면 인생은 변한다</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2512">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>내 인생은 내가 한 선택들의 결과다.
+자신의 인생이 마음에 들지 않는다면 선택의 질을 높이자.</p></blockquote>
+        <figcaption>— 앨런 피즈, &lt;결국 해내는 사람들의 원칙&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2716">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>성공의 가장 중요한 비결
+‘그렇게 하고 싶다’라고 말하지 말고,
+‘그렇게 할 것이다’라고 말하는 것이다.</p></blockquote>
+        <figcaption>— 찰스 디킨스, 소설가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2349">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>실력이 비슷하면 인사 잘하고, 교양 있고, 겸손한 선수가 그렇지 않은 선수보다 더 많은 기회를 얻게 됩니다. 그런 선수에게 더 마음이 가게 마련이죠.
+마음가짐, 즉 태도가 곧 경쟁력입니다. 실력뿐만 아니라, 마음가짐까지 바르고 올곧다면 이루지 못할 게 없습니다</p></blockquote>
+        <figcaption>— 오타니 쇼헤이, 야구 선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2790">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>세상은 네가 흔들릴 때 무겁고, 네가 단단할 때 가벼워진다.
+바깥을 바로잡으려 애쓰기보다, 내 안을 바로 세우는 것이 먼저다.</p></blockquote>
+        <figcaption>— 불교 명언</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2818">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>인생을 망치는 건 대단한 시련이 아니라 사소한 변명이다.
+목표를 세우기란 쉽다. 어쨌든 말뿐이기 때문이다.
+목표를 이루기 위한 행동은 어렵다. 지금 당장 변화를 요구하기 때문이다.
+하지만 인생은 정직하다. 목표와 일치하는 행동이 쌓이고 쌓여 목적지에 도달한다.</p></blockquote>
+        <figcaption>— 마르틴 베를레, 멘탈 코치</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-347">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>흔들릴 만큼 흔들렸다면 한 번은 독해져라.
+자신과의 약속을 지키기 위해 자신을 얽어매는 모든 것과의 사슬을 한 번 끊어보자.</p></blockquote>
+        <figcaption>— 김진애, &lt;한 번은 독해져라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-947">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>멍게는 태어나면 영원히 붙어서 살 장소를 물색한 뒤 그 장소에 자리 잡으면 자신의 뇌를 먹어 치운다고 한다.
+편안함을 찾았으니 더 이상 뇌가 필요 없는 것처럼 사람들 중에도 멍게 같은 사람들이 많다.</p></blockquote>
+        <figcaption>— 스티브 제임스 조이스, &lt;변화를 이기는 슈퍼 조직의 비밀 CQ&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2468">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>무거운 걸 들려면 힘이 좀 드는 거고
+힘 안 들이려면 좀 작은 걸 집으면 되고,
+큰 건 들고 싶고, 힘은 안 들이는 방법은 없습니다.</p></blockquote>
+        <figcaption>— 법륜 스님</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-849">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>하고 싶은 일에는 방법이 보이고
+하기 싫은 일에는 핑계가 보인다</p></blockquote>
+        <figcaption>— 필리핀 격언</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1138">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>단순함이란 ‘더 중요한 것’을 위해
+‘덜 중요한 것’을 줄이는 것</p></blockquote>
+        <figcaption>— 재레드 다이아몬드, &lt;총,균,쇠&gt; 저자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2106">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>가끔씩 삶이 당신 뜻대로 흘러가지 않더라도 노력은 항상 유지하고 있어야 한다.</p></blockquote>
+        <figcaption>— 마이클 조던, 미국 농구 선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2470">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>아무것도 해내지 못한 바쁨은, ‘적극적 형태의 게으름’과 같아요.
+바쁘다고 해서 꼭 뭔가를 이루고 있는 게 아닙니다.</p></blockquote>
+        <figcaption>— 크리스 베일리, 생산성 전문가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-677">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>성공의 비결은 시작에 있다
+시작의 비결은 아무리 복잡한 문제라도
+작은 조각으로 나누어 첫 조각부터 시작하는데 있다</p></blockquote>
+        <figcaption>— 마크 트웨인, 소설가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2336">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>비는 영원히 내리지 않는다. 아무리 흠뻑 젖어도 당신과 비는 엄연히 다른 존재다.
+머릿속의 나쁜 감정은 당신이 아니다. 당신은 폭풍우를 경험하는 사람이다.
+비바람에 쓰러질 수도 있지만 다시 일어설 것이다. 이 비가 그칠 때까지 버티며 기다려라.</p></blockquote>
+        <figcaption>— 매트 헤이그 &lt;위로의 책&gt;</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>삶과 태도 문장은 모두 몇 개인가요?</h3>
+        <p>글반장에는 ‘삶과 태도’로 분류된 문장이 991개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>삶과 태도 명언은 어떤 기준으로 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장 가운데 ‘삶과 태도’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>삶과 태도 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘삶’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../c/relationship.html">
+        <span class="rel-k">카테고리</span>
+        <strong>관계와 거리 명언 모음</strong>
+        <span class="rel-d">관계와 거리 661문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/time-choice.html">
+        <span class="rel-k">카테고리</span>
+        <strong>시간과 선택 명언 모음</strong>
+        <span class="rel-d">시간과 선택 359문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/growth-habit.html">
+        <span class="rel-k">카테고리</span>
+        <strong>성장과 습관 명언 모음</strong>
+        <span class="rel-d">성장과 습관 323문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%82%B6">글반장에서 ‘삶’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

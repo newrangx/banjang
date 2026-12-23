@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>실패 후 다시 보는 명언 30선 · 글반장 문장 수집</title>
+<meta name="description" content="실패를 겪은 뒤 다시 보는 명언 198문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 실패직면 문장 모음.">
+<meta name="keywords" content="글반장, 실패 후 다시 보는 명언, 명언 모음, 좋은 글귀, 실패 후 다시 보는 명언, 실패">
+<meta property="og:title" content="실패 후 다시 보는 명언 · 글반장 문장 수집">
+<meta property="og:description" content="실패를 겪은 뒤 다시 보는 명언 198문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 실패직면 문장 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/t/failure.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실패 후 다시 보는 명언 · 글반장 문장 수집">
+<meta name="twitter:description" content="실패를 겪은 뒤 다시 보는 명언 198문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 실패직면 문장 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/t/failure.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/t/failure.html#webpage",
+      "url": "https://newrangx.github.io/banjang/t/failure.html",
+      "name": "실패 후 다시 보는 명언 30선 · 글반장 문장 수집",
+      "description": "실패를 겪은 뒤 다시 보는 명언 198문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 실패직면 문장 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "실패 후 다시 보는 명언"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/t/failure.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/t/failure.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/t/failure.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/t/failure.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실패 후 다시 보는 명언",
+          "item": "https://newrangx.github.io/banjang/t/failure.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/t/failure.html#itemlist",
+      "name": "실패 후 다시 보는 명언 30선",
+      "description": "2016년부터 모은 2,898문장 중 실패 후 다시 보는 명언 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2798",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2798",
+            "text": "결과는 통제할 수 없으니,\n과정에 집중한다.",
+            "author": {
+              "@type": "Person",
+              "name": "페이커, 프로게이머"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2298",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2298",
+            "text": "한 번에 잘하는 사람은 없어\n한 번 더 하는 사람이 잘하게 되는 거지",
+            "author": {
+              "@type": "Person",
+              "name": "글배우, <신호등처럼>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2766",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2766",
+            "text": "지혜로운 사람도 천 번을 생각하면 한 번은 실수하기 마련이고,\n어리석은 사람도 천 번을 생각하면 한 번쯤은 지혜로운 생각을 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "사마천, <사기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2340",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2340",
+            "text": "인생은 이기는 때보다 지는 때가 더 많다.\n그리고 인생의 진정한 지혜는 ‘어떻게 상대를 이기는가’가 아니라 오히려 ‘어떻게 잘 지는가’하는 데서 나온다",
+            "author": {
+              "@type": "Person",
+              "name": "무라카미 하루키, <일인칭 단수>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2740",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2740",
+            "text": "어제 요가 수업에서 들은 말.\n“흔들리면 흔들리는대로 중심을 잡으세요.\n하나 망친 것에 집중하지 말고 과거는 흘리세요.”",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @Beheeve"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-1922",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-1922",
+            "text": "포기하고 무대에서 사라지면 다시는 무대에 설 기회를 얻을 수 없다.\n이기려고 애쓰지 마라. 버티는데 집중해라. 버티면 힘이 붙는다. 힘이 붙으면 이긴다.\n‘여기서 포기할 것인가?’를 대신해 ‘여기서 어떻게 더 버틸 것인가?’를 생각하라.\n그것이 현명한 사람의 선택이다.",
+            "author": {
+              "@type": "Person",
+              "name": "보도 섀퍼, <멘탈의 연금술>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2876",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2876",
+            "text": "무언가를 이루는 사람은, 삶이 고단하다고 도망치지 않는다. 오히려 고된 현실을 받아들이고, 그 안에서 길을 찾는다.\n고민이 많다고 해서 당신이 약한 것은 아니다. 인생이 혼란스럽다고 해서 틀린 것도 아니다.\n정말 약한 사람은 끊임없이 고민하면서도 결국 아무것도 하지 않는 사람이다.",
+            "author": {
+              "@type": "Person",
+              "name": "프리드리히 니체, <위버멘쉬>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2622",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2622",
+            "text": "역사가 반복되는 것이 아니다.\n사람이 반복하는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "볼테르, 철학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2360",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2360",
+            "text": "돌이켜보면, 몹시 괴로울 때 성장했고 모든 게 편안할 때 퇴보했다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @Soybeans99"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2518",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2518",
+            "text": "음식을 먹으며 혀를 씹는 것은 수십 년의 경험이 있음에도 불구하고\n여전히 실수할 수 있다는 것을 보여주는 완벽한 예입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "레딧, @kioshi43"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2662",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2662",
+            "text": "절대로 실수하지 않는 사람은 아무 일도 하지 않은 사람이다.",
+            "author": {
+              "@type": "Person",
+              "name": "로맹 롤랑, 문학가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-843",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-843",
+            "text": "하나의 상처에 대해 말할 수 있게 되면\n두 개의 극복에 대해 말할 수 있게 된다\n하나는 아파본 경험, 다른 하나는 견뎌낸 경험",
+            "author": {
+              "@type": "Person",
+              "name": "이용현, <울지 마, 당신>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2593",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2593",
+            "text": "돈이 없어서 졌다. 과외를 못 해서 대학을 못 갔다. 몸이 아파서 졌다.\n\n모두가 같은 환경일 수가 없고 각자 가진 무기 가지고 싸우는 건데\n핑계대기 시작하면 똑같은 상황에서 또 집니다.",
+            "author": {
+              "@type": "Person",
+              "name": "드라마, <스토브리그>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2616",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2616",
+            "text": "포기하지 않는 사람만이 갈 수 있는 미래가 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "카와이학원 브로슈어 광고(2020)"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2016",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2016",
+            "text": "내가 세상모르고 잠에 취해 있을 때, 누군가는 공부를 했고 또 다른 누군가는 일을 하기 바빴다.\n지금 돌이켜보니 세상은 언제나 꿈이 절실한 자들과 깨어있었고, 다시 생각해 보니 나는 절실하지 않았다.",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2335",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2335",
+            "text": "아무리 많이 자책하더라도 과거는 바꿀 수 없고,\n아무리 많이 걱정하더라도 미래는 바꿀 수 없습니다.",
+            "author": {
+              "@type": "Person",
+              "name": "우마르 이븐 알카타브, 칼리파"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2466",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2466",
+            "text": "보석이 마찰 없이 다듬어질 수 없듯이\n사람도 시련 없이는 위대해질 수 없다.",
+            "author": {
+              "@type": "Person",
+              "name": "중국 속담"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2283",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2283",
+            "text": "승리하면 조금 배울 수 있고, 패배하면 모든 것을 배울 수 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "크리스티 메튜슨, 야구 선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-411",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-411",
+            "text": "어둡다고 불평하는 것보다 촛불을 켜는 것이 더 낫다\n고민하는 대신 거기 언제나 무엇인가 할 수 있는 일이 있다",
+            "author": {
+              "@type": "Person",
+              "name": "아잔 브라흐마, <술 취한 코끼리 길들이기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2751",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2751",
+            "text": "오늘 라디오 듣는데 오프닝 멘트가 너무 재밌네.\n내게 필요한 것들은 반드시 온다.\n만약 오지 않는다면 내게 오지 않아도 상관없는 것들이다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @summwhere"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2472",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2472",
+            "text": "기회의 미끼는 실패다.\n실패할 각오만 되어있다면,\n기회들은 몰려들기 시작한다.",
+            "author": {
+              "@type": "Person",
+              "name": "신영준· 고영성, <폴라리스>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-1986",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-1986",
+            "text": "그때 이랬다면, 그때 저랬다면, 하는 생각은 아무리 해봤자 소용없다.\n행동의 결과는 아무도 모른다. 선택 자체가 틀린 것은 아니다.\n그렇다면 지금을 새로이 만드는 수밖에 없다. 새로운 지금을 만들면 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "미치오 슈스케, <투명 카멜레온>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-485",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-485",
+            "text": "아무리 중대한 실수를 저질렀더라도 항상 또 다른 기회는 있기 마련이다\n우리가 실패라 부르는 것은 추락하는 것이 아니라 추락한 채로 있는 것이다",
+            "author": {
+              "@type": "Person",
+              "name": "메리 픽 포드, 영화배우"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2504",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2504",
+            "text": "괴로워하지 마라.\n네가 지금 발을 헛디뎠다고 해서\n네가 가던 길이 틀린 것은 아니다.",
+            "author": {
+              "@type": "Person",
+              "name": "알랭 드 보통, <불안>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-1145",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-1145",
+            "text": "재능을 가진 상대를 넘어서는 방법은 노력뿐이다.\n더 많이 집중하고 더 많이 생각하는 수밖에 없다.\n바둑에는 '복기'라는 훌륭한 교사가 있다.\n승리한 대국의 복기는 '이기는 습관'을 만들어주고\n패배한 대국의 복기는 '이기는 준비'를 만들어준다.",
+            "author": {
+              "@type": "Person",
+              "name": "이창호, <이창호의 부득탐승>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2738",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2738",
+            "text": "인생 탓하기 전에 태도부터 탓하라.",
+            "author": {
+              "@type": "Person",
+              "name": "프리드리히 니체, 철학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2902",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2902",
+            "text": "타인의 성공보다 실패에서 더 많은 것을 배워라.\n실패에는 대개 공통된 이유가 있지만,\n성공에는 여러 가지 요인이 작용하기 때문이다.",
+            "author": {
+              "@type": "Person",
+              "name": "마윈, 알리바바 창업자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-1934",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-1934",
+            "text": "성공한 사람은 과거가 비참할수록 화려하고\n실패한 사람은 과거가 화려할수록 비참하다",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-1932",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-1932",
+            "text": "열 번 전화해서 한 통화가 성공되었을 때, 염세주의자는 이것을 10%의 성공률로 본다.\n그러나 성공적인 세일즈맨은 하나를 판매하기 위해 아홉 번 거절당해야 한다는 것을 잘 알고 있다.\n거절을 승낙의 주춧돌로 바라봄으로써 세일즈맨은 목표를 달성할 때까지 인내할 수 있는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "세스 고딘, <세스 고딘 보고서>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/failure.html#q-2180",
+            "url": "https://newrangx.github.io/banjang/t/failure.html#q-2180",
+            "text": "인생은 테트리스임. 블록 하나 잘못 쌓았다고 그거만 바라보고 후회할 수 없음.\n왜냐면 블록이 계속 내려오니까. 내려오는 블록을 제대로 쌓는 게 더 중요함.\n이미 잘못 쌓은 블록은 어쩔 수 없어.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @beanpicker"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/t/failure.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "실패 후 다시 보는 명언에는 어떤 문장이 담겨 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘실패직면’ 키워드가 붙은 198문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실패 후 다시 보는 명언 문장은 어떻게 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장에서 ‘실패직면’ 키워드로 분류된 198문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실패직면 관련 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘실패’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>실패 후 다시 보는 명언</span>
+  </nav>
+  <p class="eyebrow">상황별 문장 모음</p>
+  <h1>실패 후 다시 보는 명언</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 실패 후 다시 보는 명언 대표 30선</strong>‘실패직면’ 키워드가 붙은 198문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>키워드 <b>실패직면</b></span><span>전체 <b>198문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="실패 후 다시 보는 명언 30선">
+    <li class="q" id="q-2798">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>결과는 통제할 수 없으니,
+과정에 집중한다.</p></blockquote>
+        <figcaption>— 페이커, 프로게이머</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2298">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>한 번에 잘하는 사람은 없어
+한 번 더 하는 사람이 잘하게 되는 거지</p></blockquote>
+        <figcaption>— 글배우, &lt;신호등처럼&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2766">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>지혜로운 사람도 천 번을 생각하면 한 번은 실수하기 마련이고,
+어리석은 사람도 천 번을 생각하면 한 번쯤은 지혜로운 생각을 한다.</p></blockquote>
+        <figcaption>— 사마천, &lt;사기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2340">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>인생은 이기는 때보다 지는 때가 더 많다.
+그리고 인생의 진정한 지혜는 ‘어떻게 상대를 이기는가’가 아니라 오히려 ‘어떻게 잘 지는가’하는 데서 나온다</p></blockquote>
+        <figcaption>— 무라카미 하루키, &lt;일인칭 단수&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2740">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>어제 요가 수업에서 들은 말.
+“흔들리면 흔들리는대로 중심을 잡으세요.
+하나 망친 것에 집중하지 말고 과거는 흘리세요.”</p></blockquote>
+        <figcaption>— 트위터, @Beheeve</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1922">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>포기하고 무대에서 사라지면 다시는 무대에 설 기회를 얻을 수 없다.
+이기려고 애쓰지 마라. 버티는데 집중해라. 버티면 힘이 붙는다. 힘이 붙으면 이긴다.
+‘여기서 포기할 것인가?’를 대신해 ‘여기서 어떻게 더 버틸 것인가?’를 생각하라.
+그것이 현명한 사람의 선택이다.</p></blockquote>
+        <figcaption>— 보도 섀퍼, &lt;멘탈의 연금술&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2876">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>무언가를 이루는 사람은, 삶이 고단하다고 도망치지 않는다. 오히려 고된 현실을 받아들이고, 그 안에서 길을 찾는다.
+고민이 많다고 해서 당신이 약한 것은 아니다. 인생이 혼란스럽다고 해서 틀린 것도 아니다.
+정말 약한 사람은 끊임없이 고민하면서도 결국 아무것도 하지 않는 사람이다.</p></blockquote>
+        <figcaption>— 프리드리히 니체, &lt;위버멘쉬&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2622">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>역사가 반복되는 것이 아니다.
+사람이 반복하는 것이다.</p></blockquote>
+        <figcaption>— 볼테르, 철학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2360">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>돌이켜보면, 몹시 괴로울 때 성장했고 모든 게 편안할 때 퇴보했다.</p></blockquote>
+        <figcaption>— 트위터, @Soybeans99</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2518">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>음식을 먹으며 혀를 씹는 것은 수십 년의 경험이 있음에도 불구하고
+여전히 실수할 수 있다는 것을 보여주는 완벽한 예입니다.</p></blockquote>
+        <figcaption>— 레딧, @kioshi43</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2662">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>절대로 실수하지 않는 사람은 아무 일도 하지 않은 사람이다.</p></blockquote>
+        <figcaption>— 로맹 롤랑, 문학가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-843">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>하나의 상처에 대해 말할 수 있게 되면
+두 개의 극복에 대해 말할 수 있게 된다
+하나는 아파본 경험, 다른 하나는 견뎌낸 경험</p></blockquote>
+        <figcaption>— 이용현, &lt;울지 마, 당신&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2593">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>돈이 없어서 졌다. 과외를 못 해서 대학을 못 갔다. 몸이 아파서 졌다.
+
+모두가 같은 환경일 수가 없고 각자 가진 무기 가지고 싸우는 건데
+핑계대기 시작하면 똑같은 상황에서 또 집니다.</p></blockquote>
+        <figcaption>— 드라마, &lt;스토브리그&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2616">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>포기하지 않는 사람만이 갈 수 있는 미래가 있다.</p></blockquote>
+        <figcaption>— 카와이학원 브로슈어 광고(2020)</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2016">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>내가 세상모르고 잠에 취해 있을 때, 누군가는 공부를 했고 또 다른 누군가는 일을 하기 바빴다.
+지금 돌이켜보니 세상은 언제나 꿈이 절실한 자들과 깨어있었고, 다시 생각해 보니 나는 절실하지 않았다.</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2335">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>아무리 많이 자책하더라도 과거는 바꿀 수 없고,
+아무리 많이 걱정하더라도 미래는 바꿀 수 없습니다.</p></blockquote>
+        <figcaption>— 우마르 이븐 알카타브, 칼리파</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2466">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>보석이 마찰 없이 다듬어질 수 없듯이
+사람도 시련 없이는 위대해질 수 없다.</p></blockquote>
+        <figcaption>— 중국 속담</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2283">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>승리하면 조금 배울 수 있고, 패배하면 모든 것을 배울 수 있다.</p></blockquote>
+        <figcaption>— 크리스티 메튜슨, 야구 선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-411">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>어둡다고 불평하는 것보다 촛불을 켜는 것이 더 낫다
+고민하는 대신 거기 언제나 무엇인가 할 수 있는 일이 있다</p></blockquote>
+        <figcaption>— 아잔 브라흐마, &lt;술 취한 코끼리 길들이기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2751">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>오늘 라디오 듣는데 오프닝 멘트가 너무 재밌네.
+내게 필요한 것들은 반드시 온다.
+만약 오지 않는다면 내게 오지 않아도 상관없는 것들이다.</p></blockquote>
+        <figcaption>— 트위터, @summwhere</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2472">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>기회의 미끼는 실패다.
+실패할 각오만 되어있다면,
+기회들은 몰려들기 시작한다.</p></blockquote>
+        <figcaption>— 신영준· 고영성, &lt;폴라리스&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1986">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>그때 이랬다면, 그때 저랬다면, 하는 생각은 아무리 해봤자 소용없다.
+행동의 결과는 아무도 모른다. 선택 자체가 틀린 것은 아니다.
+그렇다면 지금을 새로이 만드는 수밖에 없다. 새로운 지금을 만들면 된다.</p></blockquote>
+        <figcaption>— 미치오 슈스케, &lt;투명 카멜레온&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-485">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>아무리 중대한 실수를 저질렀더라도 항상 또 다른 기회는 있기 마련이다
+우리가 실패라 부르는 것은 추락하는 것이 아니라 추락한 채로 있는 것이다</p></blockquote>
+        <figcaption>— 메리 픽 포드, 영화배우</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2504">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>괴로워하지 마라.
+네가 지금 발을 헛디뎠다고 해서
+네가 가던 길이 틀린 것은 아니다.</p></blockquote>
+        <figcaption>— 알랭 드 보통, &lt;불안&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1145">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>재능을 가진 상대를 넘어서는 방법은 노력뿐이다.
+더 많이 집중하고 더 많이 생각하는 수밖에 없다.
+바둑에는 &#x27;복기&#x27;라는 훌륭한 교사가 있다.
+승리한 대국의 복기는 &#x27;이기는 습관&#x27;을 만들어주고
+패배한 대국의 복기는 &#x27;이기는 준비&#x27;를 만들어준다.</p></blockquote>
+        <figcaption>— 이창호, &lt;이창호의 부득탐승&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2738">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>인생 탓하기 전에 태도부터 탓하라.</p></blockquote>
+        <figcaption>— 프리드리히 니체, 철학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2902">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>타인의 성공보다 실패에서 더 많은 것을 배워라.
+실패에는 대개 공통된 이유가 있지만,
+성공에는 여러 가지 요인이 작용하기 때문이다.</p></blockquote>
+        <figcaption>— 마윈, 알리바바 창업자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1934">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>성공한 사람은 과거가 비참할수록 화려하고
+실패한 사람은 과거가 화려할수록 비참하다</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1932">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>열 번 전화해서 한 통화가 성공되었을 때, 염세주의자는 이것을 10%의 성공률로 본다.
+그러나 성공적인 세일즈맨은 하나를 판매하기 위해 아홉 번 거절당해야 한다는 것을 잘 알고 있다.
+거절을 승낙의 주춧돌로 바라봄으로써 세일즈맨은 목표를 달성할 때까지 인내할 수 있는 것이다.</p></blockquote>
+        <figcaption>— 세스 고딘, &lt;세스 고딘 보고서&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2180">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>인생은 테트리스임. 블록 하나 잘못 쌓았다고 그거만 바라보고 후회할 수 없음.
+왜냐면 블록이 계속 내려오니까. 내려오는 블록을 제대로 쌓는 게 더 중요함.
+이미 잘못 쌓은 블록은 어쩔 수 없어.</p></blockquote>
+        <figcaption>— 트위터, @beanpicker</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>실패 후 다시 보는 명언에는 어떤 문장이 담겨 있나요?</h3>
+        <p>‘실패직면’ 키워드가 붙은 198문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>실패 후 다시 보는 명언 문장은 어떻게 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장에서 ‘실패직면’ 키워드로 분류된 198문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>실패직면 관련 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘실패’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../t/resilience.html">
+        <span class="rel-k">상황별</span>
+        <strong>다시 일어서는 회복탄력성 명언</strong>
+        <span class="rel-d">회복탄력성 키워드 262문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/fear.html">
+        <span class="rel-k">상황별</span>
+        <strong>두려움을 넘기는 문장</strong>
+        <span class="rel-d">두려움 키워드 234문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/comfort.html">
+        <span class="rel-k">카테고리</span>
+        <strong>위로와 회복 명언 모음</strong>
+        <span class="rel-d">위로와 회복 188문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%8B%A4%ED%8C%A8">글반장에서 ‘실패’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

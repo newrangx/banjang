@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>관계의 경계를 세우는 문장 30선 · 글반장 문장 수집</title>
+<meta name="description" content="관계의 경계를 세우는 문장 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 건강한 거리 두기에 관한 글반장 문장 모음.">
+<meta name="keywords" content="글반장, 관계의 경계를 세우는 문장, 명언 모음, 좋은 글귀, 관계의 경계를 세우는 문장, 거리">
+<meta property="og:title" content="관계의 경계를 세우는 문장 · 글반장 문장 수집">
+<meta property="og:description" content="관계의 경계를 세우는 문장 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 건강한 거리 두기에 관한 글반장 문장 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/t/boundary.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="관계의 경계를 세우는 문장 · 글반장 문장 수집">
+<meta name="twitter:description" content="관계의 경계를 세우는 문장 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 건강한 거리 두기에 관한 글반장 문장 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/t/boundary.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/t/boundary.html#webpage",
+      "url": "https://newrangx.github.io/banjang/t/boundary.html",
+      "name": "관계의 경계를 세우는 문장 30선 · 글반장 문장 수집",
+      "description": "관계의 경계를 세우는 문장 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 건강한 거리 두기에 관한 글반장 문장 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "관계의 경계를 세우는 문장"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/t/boundary.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/t/boundary.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/t/boundary.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/t/boundary.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "관계의 경계를 세우는 문장",
+          "item": "https://newrangx.github.io/banjang/t/boundary.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/t/boundary.html#itemlist",
+      "name": "관계의 경계를 세우는 문장 30선",
+      "description": "2016년부터 모은 2,898문장 중 관계의 경계를 세우는 문장 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2730",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2730",
+            "text": "전쟁은 원할 때 시작할 수는 있어도\n원할 때 멈추지는 못한다.",
+            "author": {
+              "@type": "Person",
+              "name": "니콜로 마키아벨리, <피렌체사>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2326",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2326",
+            "text": "나의 가치를 알아주는 사람의 보석으로 살아요.\n나의 가치를 몰라주는 사람의 돌멩이로 살지 말고.",
+            "author": {
+              "@type": "Person",
+              "name": "정영욱, <편지할게요>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2207",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2207",
+            "text": "뒤에서 널 욕하는 애들 신경 쓰지 마라.\n그들이 너보다 뒤에 있는 이유다",
+            "author": {
+              "@type": "Person",
+              "name": "바실 로마첸코, 권투 선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-347",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-347",
+            "text": "흔들릴 만큼 흔들렸다면 한 번은 독해져라.\n자신과의 약속을 지키기 위해 자신을 얽어매는 모든 것과의 사슬을 한 번 끊어보자.",
+            "author": {
+              "@type": "Person",
+              "name": "김진애, <한 번은 독해져라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2822",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2822",
+            "text": "타인이 나를 어떻게 생각하고 대하는가는 그 사람의 문제이고,\n내가 그 사람과 어떤 관계를 맺을지는 나의 선택이다",
+            "author": {
+              "@type": "Person",
+              "name": "알프레드 아들러, 심리학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2089",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2089",
+            "text": "좋은 사람 되려다\n쉬운 사람 되지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "다산 정약용"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2001",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2001",
+            "text": "덜 친할 땐 조심하잖아. 그러다 너무 친해지면 함부로 하게 되지.\n친하기 전에는 원수가 안 돼. 지나가는 사람하고 원수가 될 일이 있니?\n친했던 사람하고 원수가 되는 거지",
+            "author": {
+              "@type": "Person",
+              "name": "윤여정, 뜻밖의 여정"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1866",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1866",
+            "text": "타인이 나를 어떻게 본다 하더라도 그것은 나에겐 관계없는 문제다\n그것은 ‘나의 문제’라기 보다는 차라리 ‘그들의 문제’인 것이다",
+            "author": {
+              "@type": "Person",
+              "name": "무라카미 하루키, <댄스 댄스 댄스>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1925",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1925",
+            "text": "한마디로 눈치는 보지 말되, 눈치 있게는 살아야 한다. 비슷한 말인 것 같지만 둘은 완전히 다르다.\n눈치를 보는 것이 상대의 기분을 맞추려 쩔쩔매는 거라면, 눈치가 있는 것은 타인을 자연스럽게 배려하는 것을 말한다.\n사람들은 눈치 보는 사람은 만만하게 여기지만, 눈치 있는 사람은 가까이 두고 어울리고 싶어 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "진영호, <어른의 재미>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2505",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2505",
+            "text": "삶의 지혜는 중요하지 않은 것을 조금씩 치우고 비워내어\n가장 중요한 것을 남기는 데에 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "린위탕, 소설가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2618",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2618",
+            "text": "어차피 바람에 흔들릴 나무에게\n흔들리지 말 것을 바라지 마라.\n\n그 나무는 내가 아무리 빌고 원해도\n바람에 흔들릴 나무이다.\n\n기대하지 마라. 상처받지 마라.\n그대만 단단하면 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "흔글, <무너지지만 말아>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1013",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1013",
+            "text": "인간의 자유란 원하는 것을 하는 데 있는 것이 아니라,\n원하지 않는 것을 하지 않는 데 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "장 자크 루소, 철학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2066",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2066",
+            "text": "항상 기억하라.\n소문은 미워하는 자들이 전하고,\n바보들이 퍼뜨리며, 멍청이들이 믿는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "지아드 압델누어, 금융가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-590",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-590",
+            "text": "시간을 내서 내게 오는 사람과\n시간이 나서 내게 오는 사람을 구분하고 살 것",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @MaleficoHarida"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2839",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2839",
+            "text": "사람의 가장 큰 능력 중 하나는 사람들의 비난과 조롱을 무시할 줄 아는 것입니다.\n그런데 안타깝게도 무시해야 할 그 말을 보석처럼 가슴에 품고 삽니다.",
+            "author": {
+              "@type": "Person",
+              "name": "조정민, 목사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2123",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2123",
+            "text": "확신에 모든 것을 잃었고, 경계심에 모든 것을 지켜 냈다.",
+            "author": {
+              "@type": "Person",
+              "name": "테오그니스, 그리스 시인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1050",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1050",
+            "text": "자기 몸을 상하게 하면서까지\n해내야 할 일은 없고\n내 마음에 상처를 줘가면서까지\n지켜내야 하는 관계는 없다",
+            "author": {
+              "@type": "Person",
+              "name": "임경선, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2071",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2071",
+            "text": "나는 아첨하는 사람을 믿지 않는다.\n비판하는 사람도 좋아하지 않는다.\n무시하는 사람은 용서하지 않는다.\n그러나 격려해 주는 사람은 절대 잊지 않는다.",
+            "author": {
+              "@type": "Person",
+              "name": "윌리엄 아서 워드, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1920",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1920",
+            "text": "남 바꾸려 하지 않기.\n나를 바꿀 사람은 나 말고는 없습니다.\n그러니 더더욱 당신도 남을 바꿀 수는 없겠지요.",
+            "author": {
+              "@type": "Person",
+              "name": "파울로 코엘료, <내가 빛나는 순간>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1085",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1085",
+            "text": "남에게 좋은 사람이 되기 위해\n나를 힘들게 하진 말아야지",
+            "author": {
+              "@type": "Person",
+              "name": "이진이, <미안하지만, 오늘은 내 인생이 먼저예요>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-840",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-840",
+            "text": "싫은 일은 하지 마라. 미운 사람은 만나지 마라.\n가기 싫은 자리 가지 말고 먹기 싫은 건 먹지 마라.\n엄마가 살아보니 인생은 짧더라.\n경우에 어긋나지 않는다면 너 자신한테 먼저 집중하고 살아라.",
+            "author": {
+              "@type": "Person",
+              "name": "안은영, <여자공감>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-526",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-526",
+            "text": "혼자 잘해주고\n상처받지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "유은정, <혼자 잘해주고 상처받지 마라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2826",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2826",
+            "text": "행복해지려면 ‘미움받을 용기’도 있어야 하네.\n그런 용기가 생겼을 때, 자네의 인간관계는 한순간에 달라질 걸세.",
+            "author": {
+              "@type": "Person",
+              "name": "기시미 이치로, <미움받을 용기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2844",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2844",
+            "text": "불가능이란 없다.\n부탁하는 사람의 머릿속에는.",
+            "author": {
+              "@type": "Person",
+              "name": "JT Roots 포스터 (2014)"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-1870",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-1870",
+            "text": "잘 드는 가위 하나씩 가지고 살자.\n미움이 생기면 미움을 끊고 욕심이 생기면 욕심을 끊게,\n아첨하는 입술과 자랑하는 혀를 끊고 잘 붙는 풀 하나씩 가지고 살자.\n믿음이 떨어지면 믿음을 붙이고 정이 떨어지면 정을 붙이게.",
+            "author": {
+              "@type": "Person",
+              "name": "이규경, 가위와 풀"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2581",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2581",
+            "text": "모든 소리에 주파수를 맞추고 살면 피곤해져.\n적당히 스위치 끄고 살아.",
+            "author": {
+              "@type": "Person",
+              "name": "추정경, <천 년 집사 백 년 고양이 2>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2415",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2415",
+            "text": "모르겠습니다.\n어떤 때, 얼마만큼 마음을 열어야 하는지.\n너무 열지 않아서 지쳐 돌아간 사람도 있고\n너무 일찍 열어서 놀라 돌아간 사람도 있습니다.\n너무 작게 열어서 날 몰라준 사람도 있고\n너무 많이 열어 내가 지쳐버린 때도 있습니다.\n나는 아직 잘 모르겠습니다.",
+            "author": {
+              "@type": "Person",
+              "name": "에쿠니 가오리, <냉정과 열정 사이>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2614",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2614",
+            "text": "마음을 다하되,\n기대는 하지 말 것.\n최선을 다하되,\n자신을 버리지 말 것.",
+            "author": {
+              "@type": "Person",
+              "name": "못말, 조언"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2364",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2364",
+            "text": "사람이 일생 동안 대인 관계를 증가시키는 데는\n관계를 맺을 뿐 아니라 끊을 줄 아는 능력,\n단체에 가입할 뿐 아니라 탈퇴할 줄 아는 능력이 있어야 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "앨빈 토플러, <미래 쇼크>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/boundary.html#q-2259",
+            "url": "https://newrangx.github.io/banjang/t/boundary.html#q-2259",
+            "text": "너무 뜨거워서 다른 사람이 부담스러워 하지도 않고\n너무 차가워서 다른 사람이 상처 받지도 않는 온도는\n'따뜻함'이라는 온도란 생각이 든다.",
+            "author": {
+              "@type": "Person",
+              "name": "정여민, <마음속의 온도는 몇 도일까요?>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/t/boundary.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "관계의 경계를 세우는 문장에는 어떤 문장이 담겨 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘경계의기술’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관계의 경계를 세우는 문장 문장은 어떻게 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장에서 ‘경계의기술’ 키워드로 분류된 164문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경계의기술 관련 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘거리’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>관계의 경계를 세우는 문장</span>
+  </nav>
+  <p class="eyebrow">상황별 문장 모음</p>
+  <h1>관계의 경계를 세우는 문장</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 관계의 경계를 세우는 문장 대표 30선</strong>‘경계의기술’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>키워드 <b>경계의기술</b></span><span>전체 <b>164문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="관계의 경계를 세우는 문장 30선">
+    <li class="q" id="q-2730">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>전쟁은 원할 때 시작할 수는 있어도
+원할 때 멈추지는 못한다.</p></blockquote>
+        <figcaption>— 니콜로 마키아벨리, &lt;피렌체사&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2326">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>나의 가치를 알아주는 사람의 보석으로 살아요.
+나의 가치를 몰라주는 사람의 돌멩이로 살지 말고.</p></blockquote>
+        <figcaption>— 정영욱, &lt;편지할게요&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2207">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>뒤에서 널 욕하는 애들 신경 쓰지 마라.
+그들이 너보다 뒤에 있는 이유다</p></blockquote>
+        <figcaption>— 바실 로마첸코, 권투 선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-347">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>흔들릴 만큼 흔들렸다면 한 번은 독해져라.
+자신과의 약속을 지키기 위해 자신을 얽어매는 모든 것과의 사슬을 한 번 끊어보자.</p></blockquote>
+        <figcaption>— 김진애, &lt;한 번은 독해져라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2822">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>타인이 나를 어떻게 생각하고 대하는가는 그 사람의 문제이고,
+내가 그 사람과 어떤 관계를 맺을지는 나의 선택이다</p></blockquote>
+        <figcaption>— 알프레드 아들러, 심리학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2089">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>좋은 사람 되려다
+쉬운 사람 되지 마라</p></blockquote>
+        <figcaption>— 다산 정약용</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2001">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>덜 친할 땐 조심하잖아. 그러다 너무 친해지면 함부로 하게 되지.
+친하기 전에는 원수가 안 돼. 지나가는 사람하고 원수가 될 일이 있니?
+친했던 사람하고 원수가 되는 거지</p></blockquote>
+        <figcaption>— 윤여정, 뜻밖의 여정</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1866">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>타인이 나를 어떻게 본다 하더라도 그것은 나에겐 관계없는 문제다
+그것은 ‘나의 문제’라기 보다는 차라리 ‘그들의 문제’인 것이다</p></blockquote>
+        <figcaption>— 무라카미 하루키, &lt;댄스 댄스 댄스&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1925">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>한마디로 눈치는 보지 말되, 눈치 있게는 살아야 한다. 비슷한 말인 것 같지만 둘은 완전히 다르다.
+눈치를 보는 것이 상대의 기분을 맞추려 쩔쩔매는 거라면, 눈치가 있는 것은 타인을 자연스럽게 배려하는 것을 말한다.
+사람들은 눈치 보는 사람은 만만하게 여기지만, 눈치 있는 사람은 가까이 두고 어울리고 싶어 한다.</p></blockquote>
+        <figcaption>— 진영호, &lt;어른의 재미&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2505">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>삶의 지혜는 중요하지 않은 것을 조금씩 치우고 비워내어
+가장 중요한 것을 남기는 데에 있다.</p></blockquote>
+        <figcaption>— 린위탕, 소설가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2618">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>어차피 바람에 흔들릴 나무에게
+흔들리지 말 것을 바라지 마라.
+
+그 나무는 내가 아무리 빌고 원해도
+바람에 흔들릴 나무이다.
+
+기대하지 마라. 상처받지 마라.
+그대만 단단하면 된다.</p></blockquote>
+        <figcaption>— 흔글, &lt;무너지지만 말아&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1013">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>인간의 자유란 원하는 것을 하는 데 있는 것이 아니라,
+원하지 않는 것을 하지 않는 데 있다.</p></blockquote>
+        <figcaption>— 장 자크 루소, 철학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2066">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>항상 기억하라.
+소문은 미워하는 자들이 전하고,
+바보들이 퍼뜨리며, 멍청이들이 믿는 것이다.</p></blockquote>
+        <figcaption>— 지아드 압델누어, 금융가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-590">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>시간을 내서 내게 오는 사람과
+시간이 나서 내게 오는 사람을 구분하고 살 것</p></blockquote>
+        <figcaption>— 트위터, @MaleficoHarida</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2839">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>사람의 가장 큰 능력 중 하나는 사람들의 비난과 조롱을 무시할 줄 아는 것입니다.
+그런데 안타깝게도 무시해야 할 그 말을 보석처럼 가슴에 품고 삽니다.</p></blockquote>
+        <figcaption>— 조정민, 목사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2123">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>확신에 모든 것을 잃었고, 경계심에 모든 것을 지켜 냈다.</p></blockquote>
+        <figcaption>— 테오그니스, 그리스 시인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1050">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>자기 몸을 상하게 하면서까지
+해내야 할 일은 없고
+내 마음에 상처를 줘가면서까지
+지켜내야 하는 관계는 없다</p></blockquote>
+        <figcaption>— 임경선, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2071">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>나는 아첨하는 사람을 믿지 않는다.
+비판하는 사람도 좋아하지 않는다.
+무시하는 사람은 용서하지 않는다.
+그러나 격려해 주는 사람은 절대 잊지 않는다.</p></blockquote>
+        <figcaption>— 윌리엄 아서 워드, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1920">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>남 바꾸려 하지 않기.
+나를 바꿀 사람은 나 말고는 없습니다.
+그러니 더더욱 당신도 남을 바꿀 수는 없겠지요.</p></blockquote>
+        <figcaption>— 파울로 코엘료, &lt;내가 빛나는 순간&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1085">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>남에게 좋은 사람이 되기 위해
+나를 힘들게 하진 말아야지</p></blockquote>
+        <figcaption>— 이진이, &lt;미안하지만, 오늘은 내 인생이 먼저예요&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-840">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>싫은 일은 하지 마라. 미운 사람은 만나지 마라.
+가기 싫은 자리 가지 말고 먹기 싫은 건 먹지 마라.
+엄마가 살아보니 인생은 짧더라.
+경우에 어긋나지 않는다면 너 자신한테 먼저 집중하고 살아라.</p></blockquote>
+        <figcaption>— 안은영, &lt;여자공감&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-526">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>혼자 잘해주고
+상처받지 마라</p></blockquote>
+        <figcaption>— 유은정, &lt;혼자 잘해주고 상처받지 마라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2826">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>행복해지려면 ‘미움받을 용기’도 있어야 하네.
+그런 용기가 생겼을 때, 자네의 인간관계는 한순간에 달라질 걸세.</p></blockquote>
+        <figcaption>— 기시미 이치로, &lt;미움받을 용기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2844">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>불가능이란 없다.
+부탁하는 사람의 머릿속에는.</p></blockquote>
+        <figcaption>— JT Roots 포스터 (2014)</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1870">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>잘 드는 가위 하나씩 가지고 살자.
+미움이 생기면 미움을 끊고 욕심이 생기면 욕심을 끊게,
+아첨하는 입술과 자랑하는 혀를 끊고 잘 붙는 풀 하나씩 가지고 살자.
+믿음이 떨어지면 믿음을 붙이고 정이 떨어지면 정을 붙이게.</p></blockquote>
+        <figcaption>— 이규경, 가위와 풀</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2581">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>모든 소리에 주파수를 맞추고 살면 피곤해져.
+적당히 스위치 끄고 살아.</p></blockquote>
+        <figcaption>— 추정경, &lt;천 년 집사 백 년 고양이 2&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2415">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>모르겠습니다.
+어떤 때, 얼마만큼 마음을 열어야 하는지.
+너무 열지 않아서 지쳐 돌아간 사람도 있고
+너무 일찍 열어서 놀라 돌아간 사람도 있습니다.
+너무 작게 열어서 날 몰라준 사람도 있고
+너무 많이 열어 내가 지쳐버린 때도 있습니다.
+나는 아직 잘 모르겠습니다.</p></blockquote>
+        <figcaption>— 에쿠니 가오리, &lt;냉정과 열정 사이&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2614">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>마음을 다하되,
+기대는 하지 말 것.
+최선을 다하되,
+자신을 버리지 말 것.</p></blockquote>
+        <figcaption>— 못말, 조언</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2364">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>사람이 일생 동안 대인 관계를 증가시키는 데는
+관계를 맺을 뿐 아니라 끊을 줄 아는 능력,
+단체에 가입할 뿐 아니라 탈퇴할 줄 아는 능력이 있어야 한다.</p></blockquote>
+        <figcaption>— 앨빈 토플러, &lt;미래 쇼크&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2259">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>너무 뜨거워서 다른 사람이 부담스러워 하지도 않고
+너무 차가워서 다른 사람이 상처 받지도 않는 온도는
+&#x27;따뜻함&#x27;이라는 온도란 생각이 든다.</p></blockquote>
+        <figcaption>— 정여민, &lt;마음속의 온도는 몇 도일까요?&gt;</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>관계의 경계를 세우는 문장에는 어떤 문장이 담겨 있나요?</h3>
+        <p>‘경계의기술’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>관계의 경계를 세우는 문장 문장은 어떻게 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장에서 ‘경계의기술’ 키워드로 분류된 164문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>경계의기술 관련 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘거리’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../c/relationship.html">
+        <span class="rel-k">카테고리</span>
+        <strong>관계와 거리 명언 모음</strong>
+        <span class="rel-d">관계와 거리 661문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/fatigue.html">
+        <span class="rel-k">상황별</span>
+        <strong>인간관계 피로할 때 명언</strong>
+        <span class="rel-d">인간관계피로 키워드 273문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/love.html">
+        <span class="rel-k">카테고리</span>
+        <strong>사랑과 마음 명언 모음</strong>
+        <span class="rel-d">사랑과 마음 113문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EA%B1%B0%EB%A6%AC">글반장에서 ‘거리’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

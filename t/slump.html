@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>슬럼프·정체기 위로 문장 30선 · 글반장 문장 수집</title>
+<meta name="description" content="슬럼프와 정체기에 힘을 주는 위로 문장 179문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 글반장 슬럼프정체 문장 모음.">
+<meta name="keywords" content="글반장, 슬럼프·정체기 위로 문장, 명언 모음, 좋은 글귀, 슬럼프·정체기 위로 문장, 슬럼프">
+<meta property="og:title" content="슬럼프·정체기 위로 문장 · 글반장 문장 수집">
+<meta property="og:description" content="슬럼프와 정체기에 힘을 주는 위로 문장 179문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 글반장 슬럼프정체 문장 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/t/slump.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="슬럼프·정체기 위로 문장 · 글반장 문장 수집">
+<meta name="twitter:description" content="슬럼프와 정체기에 힘을 주는 위로 문장 179문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 글반장 슬럼프정체 문장 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/t/slump.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/t/slump.html#webpage",
+      "url": "https://newrangx.github.io/banjang/t/slump.html",
+      "name": "슬럼프·정체기 위로 문장 30선 · 글반장 문장 수집",
+      "description": "슬럼프와 정체기에 힘을 주는 위로 문장 179문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 글반장 슬럼프정체 문장 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "슬럼프·정체기 위로 문장"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/t/slump.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/t/slump.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/t/slump.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/t/slump.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "슬럼프·정체기 위로 문장",
+          "item": "https://newrangx.github.io/banjang/t/slump.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/t/slump.html#itemlist",
+      "name": "슬럼프·정체기 위로 문장 30선",
+      "description": "2016년부터 모은 2,898문장 중 슬럼프·정체기 위로 문장 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2819",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2819",
+            "text": "어차피 90%는 열심히 안 한다.\n그러니 꾸준히 하기만 하면 된다.\n경쟁자가 많은 거 같지만 사실은 경쟁자가 별로 없다.",
+            "author": {
+              "@type": "Person",
+              "name": "정승제, 수학 강사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1820",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1820",
+            "text": "하냐 안 하냐의 차이지, 얼마나 열심히 하냐, 열심히 안 하냐 차이도 아니야\n여러분들이 1년 동안 열심히 할 생각을 하지 말라니까\n열심히 하시면 안 돼, 열심히 하지 말고 그냥 하면 돼요\n왜? 이 세상에 90%는 열심히 안 하거든",
+            "author": {
+              "@type": "Person",
+              "name": "정승제, 수학 강사"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2385",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2385",
+            "text": "제가 저작권 등록이 된 곡이 400곡인데 그중에 여러분이 알고 있는 곡은 10곡이 안 됩니다. 400곡이라는 깔림이 있어야죠. 400곡이 다 뜰 수는 없습니다.\n그것은 법칙이고 꿈을 얻기 위한 기본자세죠. 그러니 현재에 충실할 수밖에 없는 겁니다.",
+            "author": {
+              "@type": "Person",
+              "name": "김태원, 음악인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2783",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2783",
+            "text": "기다린다.\n기다려야 할 때가 있다.\n누구도 다가오지 않는 시간,\n기다리는 것 말고는 다른 어떤 일도 할 수 없을 때가 있다\n그런 기다림의 시간을 겪어본 사람은 알 것이다\n그것은 형벌의 시간이며 동시에 축복의 시간이다\n\n당신, 지금 기다리고 있는가?",
+            "author": {
+              "@type": "Person",
+              "name": "조병준, <따뜻한 슬픔>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-379",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-379",
+            "text": "인내란 단순히 기다리는 능력이 아니다\n기다리는 동안 어떻게 행동하느냐가 중요하다",
+            "author": {
+              "@type": "Person",
+              "name": "조이스 마이어, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-454",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-454",
+            "text": "어떤 일을 진심으로 하고 싶다면 아무리 바빠도 시간을 쪼갤 것이다\n사람들이 일을 벌이지 않는 것은 그만큼 간절히 원하지 않기 때문이다\n그러면서 애꿎은 시간 탓만 한다",
+            "author": {
+              "@type": "Person",
+              "name": "제이슨 프라이드, <똑바로 일하라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2571",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2571",
+            "text": "대부분의 사람은 시간을 죽이면서 실패하지 않는 것을 택합니다.",
+            "author": {
+              "@type": "Person",
+              "name": "로버트 기요사키, <부자 아빠 가난한 아빠>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2785",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2785",
+            "text": "믿음에 지배되지 마라\n나는 두 가지 중요한 사실을 발견했다.\n첫째, 관심을 갖고 있으면 뭔가가 보인다는 것이다.\n둘째, ‘믿음’을 갖고 있으면 보이지 않는다는 것이다.\n따라서 창조적 발견을 위해선 관심을 갖는 것이 첫 번째요,\n나 자신을 비롯해 대다수 사람들이 갖고 있는\n강력한 ‘믿음’에서 그 허점을 발견하는 것이 두 번째다.",
+            "author": {
+              "@type": "Person",
+              "name": "고미야 가즈요시, <창조적 발견력>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2251",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2251",
+            "text": "계획이나 전략도 물론 좋지만, 큰 계획을 대충 정한 다음에는 내가 이래도 되나 싶을 정도로 그냥 무작정 계속하세요.\n반복한 시간이 당신의 의지를 증명하고, 그렇게 쌓인 세월은 당신이 누구인지 세상에 알려줄 테니까요.\n반복이 세상에서 가장 지혜로운 전략입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "김종원, <인간은 노력하는 한 방황한다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2605",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2605",
+            "text": "양이 곧 재능이다.\n재능에 자신이 없다면 양으로 승부하자.",
+            "author": {
+              "@type": "Person",
+              "name": "나카타니 아키히로, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2261",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2261",
+            "text": "정말 재능이 특출 난 사람은 별로 본 적 없고, 은근과 끈기로 자신의 약간 뛰어나온 부분을 발굴해\n먹고살만한 그 무엇으로 만드는... 그것이 바로 재능의 영역일까 생각해 본 적은 많다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @nowayrabbit"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2834",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2834",
+            "text": "멈추지만 않는다면 지금 이 순간은 나의 서사가 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "강지영, 아나운서"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2566",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2566",
+            "text": "양이 질을 만들고, 노력이 쌓여 감각이 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "브루노 무나리, 디자이너"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2086",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2086",
+            "text": "제가 제일 좋아하는 대사는\n‘이게 오랫동안 닫혀 있어서 당연히 벽인 줄 알았겠지만 사실 문이다’라는 대사입니다.\n여러분도 올 한 해 벽이라 생각했던 문을 발견하시길 바랍니다.",
+            "author": {
+              "@type": "Person",
+              "name": "봉준호, 영화 감독"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2346",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2346",
+            "text": "사람을 절망하게 만드는 게 무엇인지 아나? 사람은 현실에 절망하지 않아.\n하지만, 앞으로도 내가 바라는 변화가 없을 것이라는 것을 깨달았을 때... 비로소 절망하게 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "만화, <열혈강호>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1890",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1890",
+            "text": "야, 성적 잘 받으려면 공부해\n살 빼려면 운동해\n대화하려면 노력해\n원래 방법은 뻔해\n해내는 게 어렵지",
+            "author": {
+              "@type": "Person",
+              "name": "드라마, 이상한 변호사 우영우"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2811",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2811",
+            "text": "공부가 중요한 이유는 분명하다.\n집중하고 버틴 시간이 사람을 바꾼다.\n재능이 아니라 습관, 영감이 아니라 인내\n결국 실력은 버틴 시간의 총합이다.",
+            "author": {
+              "@type": "Person",
+              "name": "코드 쿤스트, 음악 프로듀서"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-987",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-987",
+            "text": "게으름에 대한 보복에는 두 가지가 있다.\n한 가지는 너의 실패요,\n또 한 가지는 니가 하지 못한 일을 한 옆 사람의 성공이다.\n노력이 지겨워지는 순간에도 노력하는 사람이 성공을 거머쥔다.",
+            "author": {
+              "@type": "Person",
+              "name": "쥘 르나르, 프랑스 소설가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1855",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1855",
+            "text": "만일 네가 삶을 바꾸지 못하면 삶이 너를 바꿔놓을 거야\n그리고 그건 전부 네 잘못이 되지\n네가 그런 일이 일어나게 내버려둔 거니까",
+            "author": {
+              "@type": "Person",
+              "name": "토니 모리슨, <재즈>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-539",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-539",
+            "text": "견디는 것이 아니라\n견디면서 나가는 것이 중요하다",
+            "author": {
+              "@type": "Person",
+              "name": "서상영, 소를 기르다"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1961",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1961",
+            "text": "일단 시작해라. 나중에 완벽해지면 된다.",
+            "author": {
+              "@type": "Person",
+              "name": "롭 무어, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1946",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1946",
+            "text": "To do만 있으면 안돼, Reason Why가 있어야지.\n원대한 비전 없이는 매너리즘에 봉착할 수밖에 없다. 이유를 알고 하는 것과 모르고 하는 것의 차이는 어마어마하다.",
+            "author": {
+              "@type": "Person",
+              "name": "이승희, <별게 다 영감>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1861",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1861",
+            "text": "문득 포기하고 싶을 때는\n왜 시작했는지 기억하라",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2396",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2396",
+            "text": "하고 있어라. 그게 무엇이든 지금이 어떤 상황이든, 일단 하고 있어라. 하고 있지 않으면 그 무엇도 되지 않는다. 하고 있으면 하고 있는 사이 무엇이든 된다. 굉장한 기회나 위대한 성과가 아니더라도, 지금 할 수 있는 것을 계속해서 하고 있으면 반드시 변한다. 내가 변하든 상황이 변하든 많은 것이 달라질 것이고, 어떤 방식으로는 세계가 나의 선택에 반응할 것이다. 하고 싶은 일을 하고 있는 것에 집중하는 사이 나는 무엇이든 되어있을 것이다.\n잊지 말아야 할 가장 단순한 진리 중 하나.",
+            "author": {
+              "@type": "Person",
+              "name": "최유수, <아무도 없는 바다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2611",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2611",
+            "text": "마음대로 안 되는 조급함이 그대 안의 좋은 것들을 시들게 하지 않기를,\n자책과 절망으로 그대를 몰아가지 않으면 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "이소영, <별것 아닌 선의>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2765",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2765",
+            "text": "일본의 만화가 야나세 타카시는\n69세가 돼서야 호빵맨으로 대히트를 쳤다.\n\n\"사는 건, 마치 만원 전철을 타는 것과 같아요.\n아무리 꽉 찬 전철이라도 계속 내리지 않고 타고 있다 보면, 언젠가는 자리가 나요.\n저 같은 경우는 종점 가까이 가서야 겨우 앉았답니다.\"",
+            "author": {
+              "@type": "Person",
+              "name": "이중생활자, 브런치 7화"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-1872",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-1872",
+            "text": "당신이 지금 인지하지 못하고 있는 것이 있다. 바로 위기감이다\n할 수 없는 것이 아니라, 하고 있지 않을 뿐이라는 안도감.\n나만은 실패할 리 없다는 안도감.\n하만 이대로 가면 당신도 머지않아 실패하는 수많은 사람 중 한 명이 될 것이다",
+            "author": {
+              "@type": "Person",
+              "name": "빌 게이츠, 마이크로소프트 설립자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2409",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2409",
+            "text": "콩나물시루에 물을 주면 밑으로 다 빠지잖아요. 물이 밑으로 빠지니까 눈에는 안 보이지만 며칠 후엔 콩나물이 쑥 자라 있지요.\n공부도 그런 법이에요. 아무 소용 없는 것 같아도 자기도 모르는 새 실력이 쑥 늘어나니까요.",
+            "author": {
+              "@type": "Person",
+              "name": "이금희, <우리 편하게 말해요>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-2115",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-2115",
+            "text": "부정적인 것들은 얻기 쉽다. 늘 당신을 찾아오기 때문이다.\n하지만 긍정적인 것들은 얻기가 어렵다. 늘 당신이 찾아가야 하기 때문이다.",
+            "author": {
+              "@type": "Person",
+              "name": "보도 섀퍼, <멘탈의 연금술>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/slump.html#q-407",
+            "url": "https://newrangx.github.io/banjang/t/slump.html#q-407",
+            "text": "벽돌이 쌓인다고 집이 되지 않듯이\n시간이 쌓인다고 삶이 만들어지지 않는다",
+            "author": {
+              "@type": "Person",
+              "name": "에리스 로럴드 미리에리"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/t/slump.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "슬럼프·정체기 위로 문장에는 어떤 문장이 담겨 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘슬럼프정체’ 키워드가 붙은 179문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "슬럼프·정체기 위로 문장 문장은 어떻게 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장에서 ‘슬럼프정체’ 키워드로 분류된 179문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "슬럼프정체 관련 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘슬럼프’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>슬럼프·정체기 위로 문장</span>
+  </nav>
+  <p class="eyebrow">상황별 문장 모음</p>
+  <h1>슬럼프·정체기 위로 문장</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 슬럼프·정체기 위로 문장 대표 30선</strong>‘슬럼프정체’ 키워드가 붙은 179문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>키워드 <b>슬럼프정체</b></span><span>전체 <b>179문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="슬럼프·정체기 위로 문장 30선">
+    <li class="q" id="q-2819">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>어차피 90%는 열심히 안 한다.
+그러니 꾸준히 하기만 하면 된다.
+경쟁자가 많은 거 같지만 사실은 경쟁자가 별로 없다.</p></blockquote>
+        <figcaption>— 정승제, 수학 강사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1820">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>하냐 안 하냐의 차이지, 얼마나 열심히 하냐, 열심히 안 하냐 차이도 아니야
+여러분들이 1년 동안 열심히 할 생각을 하지 말라니까
+열심히 하시면 안 돼, 열심히 하지 말고 그냥 하면 돼요
+왜? 이 세상에 90%는 열심히 안 하거든</p></blockquote>
+        <figcaption>— 정승제, 수학 강사</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2385">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>제가 저작권 등록이 된 곡이 400곡인데 그중에 여러분이 알고 있는 곡은 10곡이 안 됩니다. 400곡이라는 깔림이 있어야죠. 400곡이 다 뜰 수는 없습니다.
+그것은 법칙이고 꿈을 얻기 위한 기본자세죠. 그러니 현재에 충실할 수밖에 없는 겁니다.</p></blockquote>
+        <figcaption>— 김태원, 음악인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2783">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>기다린다.
+기다려야 할 때가 있다.
+누구도 다가오지 않는 시간,
+기다리는 것 말고는 다른 어떤 일도 할 수 없을 때가 있다
+그런 기다림의 시간을 겪어본 사람은 알 것이다
+그것은 형벌의 시간이며 동시에 축복의 시간이다
+
+당신, 지금 기다리고 있는가?</p></blockquote>
+        <figcaption>— 조병준, &lt;따뜻한 슬픔&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-379">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>인내란 단순히 기다리는 능력이 아니다
+기다리는 동안 어떻게 행동하느냐가 중요하다</p></blockquote>
+        <figcaption>— 조이스 마이어, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-454">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>어떤 일을 진심으로 하고 싶다면 아무리 바빠도 시간을 쪼갤 것이다
+사람들이 일을 벌이지 않는 것은 그만큼 간절히 원하지 않기 때문이다
+그러면서 애꿎은 시간 탓만 한다</p></blockquote>
+        <figcaption>— 제이슨 프라이드, &lt;똑바로 일하라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2571">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>대부분의 사람은 시간을 죽이면서 실패하지 않는 것을 택합니다.</p></blockquote>
+        <figcaption>— 로버트 기요사키, &lt;부자 아빠 가난한 아빠&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2785">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>믿음에 지배되지 마라
+나는 두 가지 중요한 사실을 발견했다.
+첫째, 관심을 갖고 있으면 뭔가가 보인다는 것이다.
+둘째, ‘믿음’을 갖고 있으면 보이지 않는다는 것이다.
+따라서 창조적 발견을 위해선 관심을 갖는 것이 첫 번째요,
+나 자신을 비롯해 대다수 사람들이 갖고 있는
+강력한 ‘믿음’에서 그 허점을 발견하는 것이 두 번째다.</p></blockquote>
+        <figcaption>— 고미야 가즈요시, &lt;창조적 발견력&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2251">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>계획이나 전략도 물론 좋지만, 큰 계획을 대충 정한 다음에는 내가 이래도 되나 싶을 정도로 그냥 무작정 계속하세요.
+반복한 시간이 당신의 의지를 증명하고, 그렇게 쌓인 세월은 당신이 누구인지 세상에 알려줄 테니까요.
+반복이 세상에서 가장 지혜로운 전략입니다.</p></blockquote>
+        <figcaption>— 김종원, &lt;인간은 노력하는 한 방황한다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2605">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>양이 곧 재능이다.
+재능에 자신이 없다면 양으로 승부하자.</p></blockquote>
+        <figcaption>— 나카타니 아키히로, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2261">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>정말 재능이 특출 난 사람은 별로 본 적 없고, 은근과 끈기로 자신의 약간 뛰어나온 부분을 발굴해
+먹고살만한 그 무엇으로 만드는... 그것이 바로 재능의 영역일까 생각해 본 적은 많다.</p></blockquote>
+        <figcaption>— 트위터, @nowayrabbit</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2834">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>멈추지만 않는다면 지금 이 순간은 나의 서사가 된다.</p></blockquote>
+        <figcaption>— 강지영, 아나운서</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2566">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>양이 질을 만들고, 노력이 쌓여 감각이 된다.</p></blockquote>
+        <figcaption>— 브루노 무나리, 디자이너</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2086">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>제가 제일 좋아하는 대사는
+‘이게 오랫동안 닫혀 있어서 당연히 벽인 줄 알았겠지만 사실 문이다’라는 대사입니다.
+여러분도 올 한 해 벽이라 생각했던 문을 발견하시길 바랍니다.</p></blockquote>
+        <figcaption>— 봉준호, 영화 감독</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2346">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>사람을 절망하게 만드는 게 무엇인지 아나? 사람은 현실에 절망하지 않아.
+하지만, 앞으로도 내가 바라는 변화가 없을 것이라는 것을 깨달았을 때... 비로소 절망하게 된다.</p></blockquote>
+        <figcaption>— 만화, &lt;열혈강호&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1890">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>야, 성적 잘 받으려면 공부해
+살 빼려면 운동해
+대화하려면 노력해
+원래 방법은 뻔해
+해내는 게 어렵지</p></blockquote>
+        <figcaption>— 드라마, 이상한 변호사 우영우</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2811">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>공부가 중요한 이유는 분명하다.
+집중하고 버틴 시간이 사람을 바꾼다.
+재능이 아니라 습관, 영감이 아니라 인내
+결국 실력은 버틴 시간의 총합이다.</p></blockquote>
+        <figcaption>— 코드 쿤스트, 음악 프로듀서</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-987">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>게으름에 대한 보복에는 두 가지가 있다.
+한 가지는 너의 실패요,
+또 한 가지는 니가 하지 못한 일을 한 옆 사람의 성공이다.
+노력이 지겨워지는 순간에도 노력하는 사람이 성공을 거머쥔다.</p></blockquote>
+        <figcaption>— 쥘 르나르, 프랑스 소설가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1855">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>만일 네가 삶을 바꾸지 못하면 삶이 너를 바꿔놓을 거야
+그리고 그건 전부 네 잘못이 되지
+네가 그런 일이 일어나게 내버려둔 거니까</p></blockquote>
+        <figcaption>— 토니 모리슨, &lt;재즈&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-539">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>견디는 것이 아니라
+견디면서 나가는 것이 중요하다</p></blockquote>
+        <figcaption>— 서상영, 소를 기르다</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1961">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>일단 시작해라. 나중에 완벽해지면 된다.</p></blockquote>
+        <figcaption>— 롭 무어, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1946">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>To do만 있으면 안돼, Reason Why가 있어야지.
+원대한 비전 없이는 매너리즘에 봉착할 수밖에 없다. 이유를 알고 하는 것과 모르고 하는 것의 차이는 어마어마하다.</p></blockquote>
+        <figcaption>— 이승희, &lt;별게 다 영감&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1861">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>문득 포기하고 싶을 때는
+왜 시작했는지 기억하라</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2396">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>하고 있어라. 그게 무엇이든 지금이 어떤 상황이든, 일단 하고 있어라. 하고 있지 않으면 그 무엇도 되지 않는다. 하고 있으면 하고 있는 사이 무엇이든 된다. 굉장한 기회나 위대한 성과가 아니더라도, 지금 할 수 있는 것을 계속해서 하고 있으면 반드시 변한다. 내가 변하든 상황이 변하든 많은 것이 달라질 것이고, 어떤 방식으로는 세계가 나의 선택에 반응할 것이다. 하고 싶은 일을 하고 있는 것에 집중하는 사이 나는 무엇이든 되어있을 것이다.
+잊지 말아야 할 가장 단순한 진리 중 하나.</p></blockquote>
+        <figcaption>— 최유수, &lt;아무도 없는 바다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2611">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>마음대로 안 되는 조급함이 그대 안의 좋은 것들을 시들게 하지 않기를,
+자책과 절망으로 그대를 몰아가지 않으면 한다.</p></blockquote>
+        <figcaption>— 이소영, &lt;별것 아닌 선의&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2765">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>일본의 만화가 야나세 타카시는
+69세가 돼서야 호빵맨으로 대히트를 쳤다.
+
+&quot;사는 건, 마치 만원 전철을 타는 것과 같아요.
+아무리 꽉 찬 전철이라도 계속 내리지 않고 타고 있다 보면, 언젠가는 자리가 나요.
+저 같은 경우는 종점 가까이 가서야 겨우 앉았답니다.&quot;</p></blockquote>
+        <figcaption>— 이중생활자, 브런치 7화</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1872">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>당신이 지금 인지하지 못하고 있는 것이 있다. 바로 위기감이다
+할 수 없는 것이 아니라, 하고 있지 않을 뿐이라는 안도감.
+나만은 실패할 리 없다는 안도감.
+하만 이대로 가면 당신도 머지않아 실패하는 수많은 사람 중 한 명이 될 것이다</p></blockquote>
+        <figcaption>— 빌 게이츠, 마이크로소프트 설립자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2409">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>콩나물시루에 물을 주면 밑으로 다 빠지잖아요. 물이 밑으로 빠지니까 눈에는 안 보이지만 며칠 후엔 콩나물이 쑥 자라 있지요.
+공부도 그런 법이에요. 아무 소용 없는 것 같아도 자기도 모르는 새 실력이 쑥 늘어나니까요.</p></blockquote>
+        <figcaption>— 이금희, &lt;우리 편하게 말해요&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2115">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>부정적인 것들은 얻기 쉽다. 늘 당신을 찾아오기 때문이다.
+하지만 긍정적인 것들은 얻기가 어렵다. 늘 당신이 찾아가야 하기 때문이다.</p></blockquote>
+        <figcaption>— 보도 섀퍼, &lt;멘탈의 연금술&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-407">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>벽돌이 쌓인다고 집이 되지 않듯이
+시간이 쌓인다고 삶이 만들어지지 않는다</p></blockquote>
+        <figcaption>— 에리스 로럴드 미리에리</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>슬럼프·정체기 위로 문장에는 어떤 문장이 담겨 있나요?</h3>
+        <p>‘슬럼프정체’ 키워드가 붙은 179문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>슬럼프·정체기 위로 문장 문장은 어떻게 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장에서 ‘슬럼프정체’ 키워드로 분류된 179문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>슬럼프정체 관련 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘슬럼프’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../c/comfort.html">
+        <span class="rel-k">카테고리</span>
+        <strong>위로와 회복 명언 모음</strong>
+        <span class="rel-d">위로와 회복 188문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/resilience.html">
+        <span class="rel-k">상황별</span>
+        <strong>다시 일어서는 회복탄력성 명언</strong>
+        <span class="rel-d">회복탄력성 키워드 262문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/fatigue.html">
+        <span class="rel-k">상황별</span>
+        <strong>인간관계 피로할 때 명언</strong>
+        <span class="rel-d">인간관계피로 키워드 273문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%8A%AC%EB%9F%BC%ED%94%84">글반장에서 ‘슬럼프’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

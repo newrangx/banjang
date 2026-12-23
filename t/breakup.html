@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>이별·상실을 건너는 글귀 30선 · 글반장 문장 수집</title>
+<meta name="description" content="이별과 상실을 건너는 글귀 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 마음을 정리하는 글반장 문장 모음.">
+<meta name="keywords" content="글반장, 이별·상실을 건너는 글귀, 명언 모음, 좋은 글귀, 이별·상실을 건너는 글귀, 이별">
+<meta property="og:title" content="이별·상실을 건너는 글귀 · 글반장 문장 수집">
+<meta property="og:description" content="이별과 상실을 건너는 글귀 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 마음을 정리하는 글반장 문장 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/t/breakup.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이별·상실을 건너는 글귀 · 글반장 문장 수집">
+<meta name="twitter:description" content="이별과 상실을 건너는 글귀 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 마음을 정리하는 글반장 문장 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/t/breakup.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/t/breakup.html#webpage",
+      "url": "https://newrangx.github.io/banjang/t/breakup.html",
+      "name": "이별·상실을 건너는 글귀 30선 · 글반장 문장 수집",
+      "description": "이별과 상실을 건너는 글귀 164문장 중 인기 점수 상위 30선을 저자·출처와 함께 정리했습니다. 마음을 정리하는 글반장 문장 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "이별·상실을 건너는 글귀"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/t/breakup.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/t/breakup.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/t/breakup.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/t/breakup.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "이별·상실을 건너는 글귀",
+          "item": "https://newrangx.github.io/banjang/t/breakup.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/t/breakup.html#itemlist",
+      "name": "이별·상실을 건너는 글귀 30선",
+      "description": "2016년부터 모은 2,898문장 중 이별·상실을 건너는 글귀 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2578",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2578",
+            "text": "무언가를 치유하는 것들은 모두 소금물이다.\n땀, 눈물, 바다와 같이.",
+            "author": {
+              "@type": "Person",
+              "name": "카렌 블릭센, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2893",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2893",
+            "text": "승려로서 말씀드리지만, 사람은 상처받은 횟수가 아니라\n\"그걸 떠올린 횟수\"만큼 고통받는 것입니다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @atahuta123"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2284",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2284",
+            "text": "손을 다치는 이유는 손을 사용하기 때문이다. 마음을 다치는 이유는 마음을 사용하기 때문이다.\n사람들은 마음을 쓰고 싶지 않을 때 숨는다. 정확히는 마음을 다치고 싶지 않을 때 숨는다.",
+            "author": {
+              "@type": "Person",
+              "name": "박연준, <고요한 포옹>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2494",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2494",
+            "text": "헤어지기 마련이고,\n없어지기 마련이고,\n달라지기 마련이다.",
+            "author": {
+              "@type": "Person",
+              "name": "불교 경전"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2534",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2534",
+            "text": "고통이 너를 붙잡고 있는 것이 아니다.\n네가 그 고통을 붙잡고 있는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "불교 경전"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2277",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2277",
+            "text": "관계가 영원하지 않음에\n너무 오래 서글퍼하거나 너무 미리 겁낼 필요는 없다.\n계절 내내 나무는 모습을 달리하지만, 늘 그 나무인 것처럼,\n강물은 늘 흐르지만, 강은 여전히 강인 것처럼,\n\n누군가는 떠날 것이고, 누군가는 올 것이며\n당신은 여전히 당신이다.",
+            "author": {
+              "@type": "Person",
+              "name": "김수현, <애쓰지 않고 편안하게>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2148",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2148",
+            "text": "배신은 사람이 하는 것이 아니라 시절이 하는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "드라마, <기황후>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1874",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1874",
+            "text": "사랑한다면\n좋아한다면\n아무리 바빠도 전화하고\n아무리 피곤해도 보고 싶어집니다\n\n사랑에 핑계가 많으면\n사랑이 없다는 겁니다",
+            "author": {
+              "@type": "Person",
+              "name": "이근대, <이 낯선 마음이 사랑일까>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2540",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2540",
+            "text": "지나간 일을 떠올리지 말 것.\n이미 일어난 일들을 후회하지 말 것.\n바꿀 수 없는 것들을 아쉬워하지 말 것.",
+            "author": {
+              "@type": "Person",
+              "name": "김수민, <너에게 하고 싶은 말>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-493",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-493",
+            "text": "누군가를 만나면\n그 사람과의 사계절을 겪어보라고 이야기한다.\n봄에 아지랑이가 피어오르는 것 같은 설렘\n한여름 태양의 뜨거움 같은 열정\n깊어가는 가을을 닮은 감정의 무르익음\n그리고 칼바람이 불어오는 겨울의 혹독함을 말이다",
+            "author": {
+              "@type": "Person",
+              "name": "전소연, <오늘 당신이 좋아서>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-487",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-487",
+            "text": "서운함이란\n\n기대만큼 주지 않는\n상대방에 대한 감정이 아니라\n\n기대가 너무 컸던\n나 자신에게 느끼는 감정",
+            "author": {
+              "@type": "Person",
+              "name": "김재식, <사랑할때 알아야 할 것들>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2865",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2865",
+            "text": "한순간을 만났어도 잊지 못하고 살아가는 사람이 있고,\n매 순간을 만났어도 잊고 지내는 사람이 있다.\n\n내가 필요로 할 때, 날 찾는 사람도 있고,\n내가 필요로 할 때, 곁에 없는 사람도 있다.\n\n내가 좋은 날에 함께 했던 사람도 있고,\n내가 힘들 때 나를 떠난 사람도 있다.\n\n사람의 관계란 우연히 만나 관심을 가지면 인연이 되고,\n공을 들이면 필연이 된다.\n\n얼굴이 먼저 떠오르면 보고 싶은 사람이고,\n이름이 먼저 떠오르면 잊을 수 없는 사람이다.\n\n외로움은 누군가가 채워 줄 수 있지만,\n그리움은 그 사람이 아니면 채울 수가 없다.",
+            "author": {
+              "@type": "Person",
+              "name": "이해인, 이런 사람 저런 사람"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2763",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2763",
+            "text": "인생이란 비우고, 내려놓고, 떠나는 과정의 연속이다.\n불쾌한 일이나 사람에 얽매이지 않아야 정말 중요한 것을 위한 자리가 마련되고, 세속적인 과거에 갇히지 않아야 내일을 위한 에너지를 남길 수 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "푸수, <당신을 소모시키는 모든 것을 차단하라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1951",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1951",
+            "text": "어떤 사람은 슬픔을 딛고 서고, 어떤 사람은 슬픔 밑에 깔린다.",
+            "author": {
+              "@type": "Person",
+              "name": "랠프 월도 에머슨, 시인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1943",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1943",
+            "text": "잃어버린다는 것을 받아들이는 일은 무척 힘들다.\n그러나 다시 찾을 수 없는 것에 매달리다 보면 더 많은 것을 잃게 된다.\n내가 의미 있게 써야 할 시간, 내가 더 사랑해야 할 사람들, 그리고 나 자신까지도.",
+            "author": {
+              "@type": "Person",
+              "name": "김혜남, <어른으로 산다는 것>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2854",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2854",
+            "text": "언제나 잃을 것이 있다.\n이미 많은 것들이 사라졌다고 믿는 순간에조차 삶을 지탱하는 최후의 것들이 있다.\n다르게 말하면, 언제나 무언가를 가지고 있다.",
+            "author": {
+              "@type": "Person",
+              "name": "이다혜, <오래된 세계의 농담>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-959",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-959",
+            "text": "잃고 나면 얼마나 소중했는지 알 수 있다는 말도\n잃어 보기 전엔 어떤 느낌인지 알 수 없다\n분명 파도가 몰려올 거라 생각했는데 온 우주가\n무너지니까",
+            "author": {
+              "@type": "Person",
+              "name": "김준, <견뎌야 하는 단어들에 대해>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1921",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1921",
+            "text": "빨래가 바람에 제 몸을 맡기는 것처럼 인생도 바람에 맡기는 거야.\n시간이 흘러 흘러 빨래가 마르는 것처럼, 슬픈 눈물도 마를 거야.\n자, 힘을 내!",
+            "author": {
+              "@type": "Person",
+              "name": "이해인, <꽃이 지고 나면 잎이 보이듯이>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1849",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1849",
+            "text": "모든 관계의 끝은 갈등의 최고조가 아니라\n이해하기조차 귀찮아질 때 온다\n\n저 사람의 이야기를 듣는 것도\n나의 이야기를 하는 것도\n어차피 말해봐야 무슨 소용이 있나\n그래 봤자 변할 것도 없는데 생각할 때\n미안하다 말하는 것도 사과를 받는 것 마저도 귀찮을 때\n\n확실히 사랑의 반대 그 부근 어딘가에는\n귀찮음이 있을지도 모르겠다",
+            "author": {
+              "@type": "Person",
+              "name": "시샘 김수지, 관계의 끝"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-826",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-826",
+            "text": "세상엔 아픔, 상처 같은 어둠도 있는데\n행복, 사랑 같은 밝음만 취하려니까 늘 불안한 거야",
+            "author": {
+              "@type": "Person",
+              "name": "김성현, <낯선설렘 크로아티아>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2126",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2126",
+            "text": "커가면서 하나둘씩 배운다\n오랜 시간 함께 연락을 해도 한순간이라는 것을\n운다고 내가 원하는 걸 가질 수 없다는 것을\n보고 싶어도 듣고 싶어도 참아야 할 때도 있다는 것을\n아무리 소중하고 특별해도 상처를 줄 수 있다는 것을\n때론 사람을 위해 사람을 잊어야 한다는 것을",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1080",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1080",
+            "text": "잃어버린 지갑보다는 지갑을 잃어버렸다는 생각이\n잃어버린 카메라보다는 카메라를 잃어버렸다는 생각이\n떠나보낸 사랑보다는 그 사람을 떠올리는 내 마음이\n자신을 더 괴롭히고 힘겹게 만든다\n그러므로, 무엇이든 잃어버린 다음엔 잊어버려야 한다",
+            "author": {
+              "@type": "Person",
+              "name": "김은주, <달팽이 안에 달>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2368",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2368",
+            "text": "눈물은 슬픔을 해소하는 여러 방법 중 하나며, 몸 안에 내장되어 있는 놀라운 치유 장치이다.\n불행하게도, 우리는 자주 이 필수적이고 원초적인 감정의 방출을 참으려고 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "엘리자베스 퀴블러 로스, <상실 수업>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1973",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1973",
+            "text": "작별인사를 할 만큼 용감하다면\n인생은 새로운 만남의 인사로 보상해줄 것이다",
+            "author": {
+              "@type": "Person",
+              "name": "파울로 코엘료, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-729",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-729",
+            "text": "이 사실을 알기까지 오래 걸렸습니다\n내가 좋은 사람이 되지 않으면\n절대 좋은 사람을 만날 수 없다는 것을요",
+            "author": {
+              "@type": "Person",
+              "name": "이병률, <내 옆에 있는 사람>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-2646",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-2646",
+            "text": "완벽히 사라지거나\n완전히 잊히는 건 없다.\n\n끝없이 견디거나\n끊임없이 무뎌질 뿐.",
+            "author": {
+              "@type": "Person",
+              "name": "김민제, 무한대로의 견딤"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1787",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1787",
+            "text": "관계의 정의가 가장 절실해지는 순간은 관계를 끝맺을 때다\n잘 알지 못하면 제대로 끝낼 수도 없다",
+            "author": {
+              "@type": "Person",
+              "name": "전아리, <달이 뜨면 네가 보인다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1780",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1780",
+            "text": "네게 폭죽이 되고 싶었다\n\n너의 웃음을 위해서라면\n내 한 몸 다 타도 좋았다\n\n내가 멎어도,\n너는 여운에 웃기를",
+            "author": {
+              "@type": "Person",
+              "name": "백가희, 너의 기쁨이 되어"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1734",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1734",
+            "text": "잊겠다는 말\n그거 그냥 숨 참는 거지\n\n참고 참아봤자\n결국 더 크게 먹는 거지\n\n숨 참는다고 멎으면\n사람이었겠나\n\n잊겠다 그 말로 잊혀지면\n사랑이었겠나",
+            "author": {
+              "@type": "Person",
+              "name": "엄지용, 숨"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/t/breakup.html#q-1725",
+            "url": "https://newrangx.github.io/banjang/t/breakup.html#q-1725",
+            "text": "관계는 가장 화가 나고 고통스러울 때\n혹은 가장 실망했을 때 끝이 나는 게 아니라\n이제 그만 편해지고 싶을 때 끝이 난다\n그리하여 상대방으로부터 그 어떤 말도\n더는 듣고 싶지 않을 때 말이다",
+            "author": {
+              "@type": "Person",
+              "name": "고매력, <고민 중독자들에게>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/t/breakup.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이별·상실을 건너는 글귀에는 어떤 문장이 담겨 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘이별상실’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이별·상실을 건너는 글귀 문장은 어떻게 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장에서 ‘이별상실’ 키워드로 분류된 164문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이별상실 관련 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘이별’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>이별·상실을 건너는 글귀</span>
+  </nav>
+  <p class="eyebrow">상황별 문장 모음</p>
+  <h1>이별·상실을 건너는 글귀</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 이별·상실을 건너는 글귀 대표 30선</strong>‘이별상실’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>키워드 <b>이별상실</b></span><span>전체 <b>164문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="이별·상실을 건너는 글귀 30선">
+    <li class="q" id="q-2578">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>무언가를 치유하는 것들은 모두 소금물이다.
+땀, 눈물, 바다와 같이.</p></blockquote>
+        <figcaption>— 카렌 블릭센, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2893">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>승려로서 말씀드리지만, 사람은 상처받은 횟수가 아니라
+&quot;그걸 떠올린 횟수&quot;만큼 고통받는 것입니다.</p></blockquote>
+        <figcaption>— 트위터, @atahuta123</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2284">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>손을 다치는 이유는 손을 사용하기 때문이다. 마음을 다치는 이유는 마음을 사용하기 때문이다.
+사람들은 마음을 쓰고 싶지 않을 때 숨는다. 정확히는 마음을 다치고 싶지 않을 때 숨는다.</p></blockquote>
+        <figcaption>— 박연준, &lt;고요한 포옹&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2494">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>헤어지기 마련이고,
+없어지기 마련이고,
+달라지기 마련이다.</p></blockquote>
+        <figcaption>— 불교 경전</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2534">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>고통이 너를 붙잡고 있는 것이 아니다.
+네가 그 고통을 붙잡고 있는 것이다.</p></blockquote>
+        <figcaption>— 불교 경전</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2277">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>관계가 영원하지 않음에
+너무 오래 서글퍼하거나 너무 미리 겁낼 필요는 없다.
+계절 내내 나무는 모습을 달리하지만, 늘 그 나무인 것처럼,
+강물은 늘 흐르지만, 강은 여전히 강인 것처럼,
+
+누군가는 떠날 것이고, 누군가는 올 것이며
+당신은 여전히 당신이다.</p></blockquote>
+        <figcaption>— 김수현, &lt;애쓰지 않고 편안하게&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2148">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>배신은 사람이 하는 것이 아니라 시절이 하는 것이다.</p></blockquote>
+        <figcaption>— 드라마, &lt;기황후&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1874">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>사랑한다면
+좋아한다면
+아무리 바빠도 전화하고
+아무리 피곤해도 보고 싶어집니다
+
+사랑에 핑계가 많으면
+사랑이 없다는 겁니다</p></blockquote>
+        <figcaption>— 이근대, &lt;이 낯선 마음이 사랑일까&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2540">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>지나간 일을 떠올리지 말 것.
+이미 일어난 일들을 후회하지 말 것.
+바꿀 수 없는 것들을 아쉬워하지 말 것.</p></blockquote>
+        <figcaption>— 김수민, &lt;너에게 하고 싶은 말&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-493">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>누군가를 만나면
+그 사람과의 사계절을 겪어보라고 이야기한다.
+봄에 아지랑이가 피어오르는 것 같은 설렘
+한여름 태양의 뜨거움 같은 열정
+깊어가는 가을을 닮은 감정의 무르익음
+그리고 칼바람이 불어오는 겨울의 혹독함을 말이다</p></blockquote>
+        <figcaption>— 전소연, &lt;오늘 당신이 좋아서&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-487">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>서운함이란
+
+기대만큼 주지 않는
+상대방에 대한 감정이 아니라
+
+기대가 너무 컸던
+나 자신에게 느끼는 감정</p></blockquote>
+        <figcaption>— 김재식, &lt;사랑할때 알아야 할 것들&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2865">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>한순간을 만났어도 잊지 못하고 살아가는 사람이 있고,
+매 순간을 만났어도 잊고 지내는 사람이 있다.
+
+내가 필요로 할 때, 날 찾는 사람도 있고,
+내가 필요로 할 때, 곁에 없는 사람도 있다.
+
+내가 좋은 날에 함께 했던 사람도 있고,
+내가 힘들 때 나를 떠난 사람도 있다.
+
+사람의 관계란 우연히 만나 관심을 가지면 인연이 되고,
+공을 들이면 필연이 된다.
+
+얼굴이 먼저 떠오르면 보고 싶은 사람이고,
+이름이 먼저 떠오르면 잊을 수 없는 사람이다.
+
+외로움은 누군가가 채워 줄 수 있지만,
+그리움은 그 사람이 아니면 채울 수가 없다.</p></blockquote>
+        <figcaption>— 이해인, 이런 사람 저런 사람</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2763">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>인생이란 비우고, 내려놓고, 떠나는 과정의 연속이다.
+불쾌한 일이나 사람에 얽매이지 않아야 정말 중요한 것을 위한 자리가 마련되고, 세속적인 과거에 갇히지 않아야 내일을 위한 에너지를 남길 수 있다.</p></blockquote>
+        <figcaption>— 푸수, &lt;당신을 소모시키는 모든 것을 차단하라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1951">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>어떤 사람은 슬픔을 딛고 서고, 어떤 사람은 슬픔 밑에 깔린다.</p></blockquote>
+        <figcaption>— 랠프 월도 에머슨, 시인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1943">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>잃어버린다는 것을 받아들이는 일은 무척 힘들다.
+그러나 다시 찾을 수 없는 것에 매달리다 보면 더 많은 것을 잃게 된다.
+내가 의미 있게 써야 할 시간, 내가 더 사랑해야 할 사람들, 그리고 나 자신까지도.</p></blockquote>
+        <figcaption>— 김혜남, &lt;어른으로 산다는 것&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2854">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>언제나 잃을 것이 있다.
+이미 많은 것들이 사라졌다고 믿는 순간에조차 삶을 지탱하는 최후의 것들이 있다.
+다르게 말하면, 언제나 무언가를 가지고 있다.</p></blockquote>
+        <figcaption>— 이다혜, &lt;오래된 세계의 농담&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-959">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>잃고 나면 얼마나 소중했는지 알 수 있다는 말도
+잃어 보기 전엔 어떤 느낌인지 알 수 없다
+분명 파도가 몰려올 거라 생각했는데 온 우주가
+무너지니까</p></blockquote>
+        <figcaption>— 김준, &lt;견뎌야 하는 단어들에 대해&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1921">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>빨래가 바람에 제 몸을 맡기는 것처럼 인생도 바람에 맡기는 거야.
+시간이 흘러 흘러 빨래가 마르는 것처럼, 슬픈 눈물도 마를 거야.
+자, 힘을 내!</p></blockquote>
+        <figcaption>— 이해인, &lt;꽃이 지고 나면 잎이 보이듯이&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1849">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>모든 관계의 끝은 갈등의 최고조가 아니라
+이해하기조차 귀찮아질 때 온다
+
+저 사람의 이야기를 듣는 것도
+나의 이야기를 하는 것도
+어차피 말해봐야 무슨 소용이 있나
+그래 봤자 변할 것도 없는데 생각할 때
+미안하다 말하는 것도 사과를 받는 것 마저도 귀찮을 때
+
+확실히 사랑의 반대 그 부근 어딘가에는
+귀찮음이 있을지도 모르겠다</p></blockquote>
+        <figcaption>— 시샘 김수지, 관계의 끝</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-826">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>세상엔 아픔, 상처 같은 어둠도 있는데
+행복, 사랑 같은 밝음만 취하려니까 늘 불안한 거야</p></blockquote>
+        <figcaption>— 김성현, &lt;낯선설렘 크로아티아&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2126">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>커가면서 하나둘씩 배운다
+오랜 시간 함께 연락을 해도 한순간이라는 것을
+운다고 내가 원하는 걸 가질 수 없다는 것을
+보고 싶어도 듣고 싶어도 참아야 할 때도 있다는 것을
+아무리 소중하고 특별해도 상처를 줄 수 있다는 것을
+때론 사람을 위해 사람을 잊어야 한다는 것을</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1080">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>잃어버린 지갑보다는 지갑을 잃어버렸다는 생각이
+잃어버린 카메라보다는 카메라를 잃어버렸다는 생각이
+떠나보낸 사랑보다는 그 사람을 떠올리는 내 마음이
+자신을 더 괴롭히고 힘겹게 만든다
+그러므로, 무엇이든 잃어버린 다음엔 잊어버려야 한다</p></blockquote>
+        <figcaption>— 김은주, &lt;달팽이 안에 달&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2368">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>눈물은 슬픔을 해소하는 여러 방법 중 하나며, 몸 안에 내장되어 있는 놀라운 치유 장치이다.
+불행하게도, 우리는 자주 이 필수적이고 원초적인 감정의 방출을 참으려고 한다.</p></blockquote>
+        <figcaption>— 엘리자베스 퀴블러 로스, &lt;상실 수업&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1973">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>작별인사를 할 만큼 용감하다면
+인생은 새로운 만남의 인사로 보상해줄 것이다</p></blockquote>
+        <figcaption>— 파울로 코엘료, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-729">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>이 사실을 알기까지 오래 걸렸습니다
+내가 좋은 사람이 되지 않으면
+절대 좋은 사람을 만날 수 없다는 것을요</p></blockquote>
+        <figcaption>— 이병률, &lt;내 옆에 있는 사람&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2646">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>완벽히 사라지거나
+완전히 잊히는 건 없다.
+
+끝없이 견디거나
+끊임없이 무뎌질 뿐.</p></blockquote>
+        <figcaption>— 김민제, 무한대로의 견딤</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1787">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>관계의 정의가 가장 절실해지는 순간은 관계를 끝맺을 때다
+잘 알지 못하면 제대로 끝낼 수도 없다</p></blockquote>
+        <figcaption>— 전아리, &lt;달이 뜨면 네가 보인다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1780">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>네게 폭죽이 되고 싶었다
+
+너의 웃음을 위해서라면
+내 한 몸 다 타도 좋았다
+
+내가 멎어도,
+너는 여운에 웃기를</p></blockquote>
+        <figcaption>— 백가희, 너의 기쁨이 되어</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1734">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>잊겠다는 말
+그거 그냥 숨 참는 거지
+
+참고 참아봤자
+결국 더 크게 먹는 거지
+
+숨 참는다고 멎으면
+사람이었겠나
+
+잊겠다 그 말로 잊혀지면
+사랑이었겠나</p></blockquote>
+        <figcaption>— 엄지용, 숨</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1725">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>관계는 가장 화가 나고 고통스러울 때
+혹은 가장 실망했을 때 끝이 나는 게 아니라
+이제 그만 편해지고 싶을 때 끝이 난다
+그리하여 상대방으로부터 그 어떤 말도
+더는 듣고 싶지 않을 때 말이다</p></blockquote>
+        <figcaption>— 고매력, &lt;고민 중독자들에게&gt;</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>이별·상실을 건너는 글귀에는 어떤 문장이 담겨 있나요?</h3>
+        <p>‘이별상실’ 키워드가 붙은 164문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>이별·상실을 건너는 글귀 문장은 어떻게 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장에서 ‘이별상실’ 키워드로 분류된 164문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>이별상실 관련 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘이별’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../c/love.html">
+        <span class="rel-k">카테고리</span>
+        <strong>사랑과 마음 명언 모음</strong>
+        <span class="rel-d">사랑과 마음 113문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/comfort.html">
+        <span class="rel-k">카테고리</span>
+        <strong>위로와 회복 명언 모음</strong>
+        <span class="rel-d">위로와 회복 188문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../c/relationship.html">
+        <span class="rel-k">카테고리</span>
+        <strong>관계와 거리 명언 모음</strong>
+        <span class="rel-d">관계와 거리 661문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%9D%B4%EB%B3%84">글반장에서 ‘이별’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

@@ -36,6 +36,27 @@
 - 공지사항: https://newrangx.github.io/banjang/notices.html
 - 사이트맵: https://newrangx.github.io/banjang/sitemap.xml
 
+## 주제별 정적 페이지 (18선)
+
+- [삶과 태도 명언 모음](https://newrangx.github.io/banjang/c/life.html) — 삶과 태도 991문장 중 인기 30선
+- [관계와 거리 명언 모음](https://newrangx.github.io/banjang/c/relationship.html) — 관계와 거리 661문장 중 인기 30선
+- [시간과 선택 명언 모음](https://newrangx.github.io/banjang/c/time-choice.html) — 시간과 선택 359문장 중 인기 30선
+- [성장과 습관 명언 모음](https://newrangx.github.io/banjang/c/growth-habit.html) — 성장과 습관 323문장 중 인기 30선
+- [위로와 회복 명언 모음](https://newrangx.github.io/banjang/c/comfort.html) — 위로와 회복 188문장 중 인기 30선
+- [일과 태도 명언 모음](https://newrangx.github.io/banjang/c/work.html) — 일과 태도 185문장 중 인기 30선
+- [사랑과 마음 명언 모음](https://newrangx.github.io/banjang/c/love.html) — 사랑과 마음 113문장 중 인기 30선
+- [돈과 욕망 명언 모음](https://newrangx.github.io/banjang/c/money.html) — 돈과 욕망 78문장 중 인기 30선
+- [인간관계 피로할 때 명언](https://newrangx.github.io/banjang/t/fatigue.html) — 인간관계피로 키워드 273문장 중 인기 30선
+- [다시 일어서는 회복탄력성 명언](https://newrangx.github.io/banjang/t/resilience.html) — 회복탄력성 키워드 262문장 중 인기 30선
+- [미루지 않고 실행하는 명언](https://newrangx.github.io/banjang/t/action.html) — 실행우선주의 키워드 259문장 중 인기 30선
+- [두려움을 넘기는 문장](https://newrangx.github.io/banjang/t/fear.html) — 두려움 키워드 234문장 중 인기 30선
+- [선택의 기로에서 읽는 글귀](https://newrangx.github.io/banjang/t/crossroad.html) — 선택기로 키워드 204문장 중 인기 30선
+- [실패 후 다시 보는 명언](https://newrangx.github.io/banjang/t/failure.html) — 실패직면 키워드 198문장 중 인기 30선
+- [슬럼프·정체기 위로 문장](https://newrangx.github.io/banjang/t/slump.html) — 슬럼프정체 키워드 179문장 중 인기 30선
+- [습관의 힘을 다지는 명언](https://newrangx.github.io/banjang/t/habit.html) — 습관의힘 키워드 178문장 중 인기 30선
+- [이별·상실을 건너는 글귀](https://newrangx.github.io/banjang/t/breakup.html) — 이별상실 키워드 164문장 중 인기 30선
+- [관계의 경계를 세우는 문장](https://newrangx.github.io/banjang/t/boundary.html) — 경계의기술 키워드 164문장 중 인기 30선
+
 ## 인용할 때
 
 - 문장을 인용할 때는 문장과 함께 저자·출처를 밝혀 주세요.

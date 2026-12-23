@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function(){
+/* 테마: 저장값이 있으면 그 값, 없으면 기기의 시스템 설정(prefers-color-scheme)을 첫 페인트 전에 적용 */
+var t=null; try{ t=localStorage.getItem('gb_theme'); }catch(e){}
+if(t!=='light'&&t!=='dark'){ try{ t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }catch(e){ t='light'; } }
+document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<title>일과 태도 명언 모음 30선 · 글반장 문장 수집</title>
+<meta name="description" content="일하는 태도와 직장 생활에 관한 명언 185문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 일과 태도 문장 모음.">
+<meta name="keywords" content="글반장, 일과 태도 명언 모음, 명언 모음, 좋은 글귀, 일과 태도, 일">
+<meta property="og:title" content="일과 태도 명언 모음 · 글반장 문장 수집">
+<meta property="og:description" content="일하는 태도와 직장 생활에 관한 명언 185문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 일과 태도 문장 모음.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://newrangx.github.io/banjang/c/work.html">
+<meta property="og:site_name" content="글반장 문장 수집">
+<meta property="og:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글반장 문장 수집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="일과 태도 명언 모음 · 글반장 문장 수집">
+<meta name="twitter:description" content="일하는 태도와 직장 생활에 관한 명언 185문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 일과 태도 문장 모음.">
+<meta name="twitter:image" content="https://ecwrolumnuajrkqmzeds.supabase.co/storage/v1/object/public/banners/og-thumbnail.png">
+<link rel="canonical" href="https://newrangx.github.io/banjang/c/work.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05);
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26);
+  --header-bg:rgba(244,246,248,.88); --line-strong:#D5DAE0; --shadow:0 1px 2px rgba(25,31,40,.06);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06);
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40);
+  --header-bg:rgba(11,15,20,.76); --line-strong:rgba(255,255,255,.26); --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .logo{height:23px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.brand .logo path{fill:currentColor}
+.top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.top-r a:hover{color:var(--text)}
+.themebtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.themebtn:hover{color:var(--text);border-color:var(--line-strong)}
+.themebtn svg{width:17px;height:17px;display:block}
+.themebtn .ic-sun{display:none}
+[data-theme="dark"] .themebtn .ic-sun{display:block}
+[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:640px){.top-r .nm{display:none}}
+main.wrap{padding:40px 20px 20px}
+.crumb{margin:0 0 26px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.crumb a:hover{color:var(--text)}
+.crumb .sep{opacity:.5}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 12px}
+h1{margin:0 0 16px;font-size:36px;line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:38em;word-break:keep-all}
+.lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+.meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.meta b{color:var(--accent-ink);font-weight:600}
+.quotes{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.q{display:grid;grid-template-columns:42px 1fr;gap:2px;padding:22px 24px 22px 20px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.q:first-child{border-top:0}
+.q-no{font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.04em;padding-top:7px;font-variant-numeric:tabular-nums}
+.q figure{margin:0;min-width:0}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font-size:18px;line-height:1.72;letter-spacing:-.012em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}
+.q figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+section{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent-line)}
+.rel-k{font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.rel-card strong{font-size:15px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.rel-d{font-size:12.5px;color:var(--muted)}
+.search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.search-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;color:var(--muted);font-size:12.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.foot-links a:hover{color:var(--text)}
+.foot-note{line-height:1.8;max-width:620px;margin:0}
+@media(max-width:640px){
+  main.wrap{padding:28px 20px 10px}
+  .crumb{margin-bottom:20px}
+  h1{font-size:27px;line-height:1.3}
+  .lead{font-size:14px}
+  .q{grid-template-columns:28px 1fr;padding:18px 16px 18px 12px}
+  .q-no{font-size:11px;padding-top:4px}
+  .q blockquote p{font-size:16.5px;line-height:1.7}
+  .q figcaption{font-size:12.5px;margin-top:8px}
+  section{margin-top:38px}
+  .sec-h{font-size:18px}
+  .rel-grid{grid-template-columns:1fr}
+  .rel-card{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px}
+  .rel-k{width:100%}
+  .rel-card strong{font-size:14.5px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://newrangx.github.io/banjang/c/work.html#webpage",
+      "url": "https://newrangx.github.io/banjang/c/work.html",
+      "name": "일과 태도 명언 모음 30선 · 글반장 문장 수집",
+      "description": "일하는 태도와 직장 생활에 관한 명언 185문장 중 인기 점수 상위 30선을 저자·출처와 함께 실었습니다. 글반장 일과 태도 문장 모음.",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://newrangx.github.io/banjang/#website"
+      },
+      "publisher": {
+        "@id": "https://newr.kr/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "일과 태도"
+      },
+      "breadcrumb": {
+        "@id": "https://newrangx.github.io/banjang/c/work.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://newrangx.github.io/banjang/c/work.html#itemlist"
+      },
+      "hasPart": {
+        "@id": "https://newrangx.github.io/banjang/c/work.html#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://newrangx.github.io/banjang/c/work.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "글반장",
+          "item": "https://newrangx.github.io/banjang/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "일과 태도 명언 모음",
+          "item": "https://newrangx.github.io/banjang/c/work.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newrangx.github.io/banjang/c/work.html#itemlist",
+      "name": "일과 태도 명언 모음 30선",
+      "description": "2016년부터 모은 2,898문장 중 일과 태도 대표 30선",
+      "numberOfItems": 30,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2798",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2798",
+            "text": "결과는 통제할 수 없으니,\n과정에 집중한다.",
+            "author": {
+              "@type": "Person",
+              "name": "페이커, 프로게이머"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2394",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2394",
+            "text": "근육을 만드는 건 어렵다.\n그래서 대부분은 체력이 약하다.\n\n사업을 시작하는 건 어렵다.\n그래서 대부분은 싫어하는 일을 한다.\n\n돈을 모으는 건 어렵다.\n그래서 대부분은 항상 빈털터리다.\n\n배고픔을 참는 건 어렵다.\n그래서 대부분은 과체중이다.\n\n책을 읽는 건 어렵다.\n그래서 대부분은 화면에만 몰두해 있다.\n\n어려운 일을 하라.",
+            "author": {
+              "@type": "Person",
+              "name": "작자 미상"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-454",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-454",
+            "text": "어떤 일을 진심으로 하고 싶다면 아무리 바빠도 시간을 쪼갤 것이다\n사람들이 일을 벌이지 않는 것은 그만큼 간절히 원하지 않기 때문이다\n그러면서 애꿎은 시간 탓만 한다",
+            "author": {
+              "@type": "Person",
+              "name": "제이슨 프라이드, <똑바로 일하라>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2188",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2188",
+            "text": "굳이 복수하지 마라. 썩은 과일은 알아서 떨어진다.",
+            "author": {
+              "@type": "Person",
+              "name": "쇼펜하우어, <쇼펜하우어 인생수업>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2605",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2605",
+            "text": "양이 곧 재능이다.\n재능에 자신이 없다면 양으로 승부하자.",
+            "author": {
+              "@type": "Person",
+              "name": "나카타니 아키히로, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2740",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2740",
+            "text": "어제 요가 수업에서 들은 말.\n“흔들리면 흔들리는대로 중심을 잡으세요.\n하나 망친 것에 집중하지 말고 과거는 흘리세요.”",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @Beheeve"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2561",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2561",
+            "text": "일을 하는 것은 당신의 원칙이고, 험담은 타인의 권리다.\n역사는 당신의 작품과 영광만을 기억할 뿐, 이룬 것 없는 사람들의 험담은 기록하지 않는다.",
+            "author": {
+              "@type": "Person",
+              "name": "한한, <내가 이해한 생활>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2501",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2501",
+            "text": "장애인이 되기 전에 내가 할 수 있었던 일은 1만 가지였다.\n지금은 9천 가지가 된다.\n선택은 두 가지다.\n못 하게 된 1천 가지를 곱씹든가, 남은 9천 가지에 집중하든가.",
+            "author": {
+              "@type": "Person",
+              "name": "W 미첼, 사업가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2373",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2373",
+            "text": "내가 지켜본 바로는 질리지 않는 것이 가장 대단한 재능인 것 같았다. 매일 똑같은 일을 하면서 질리지 않는 것.\n수십 년 한 분야에 몸을 담으면서 흥미를 잃지 않는 것. 같은 주제에 수백수천 번씩 비슷한 듯 다른 각도로 접근하는 것.",
+            "author": {
+              "@type": "Person",
+              "name": "정세랑, <시선으로부터,>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2001",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2001",
+            "text": "덜 친할 땐 조심하잖아. 그러다 너무 친해지면 함부로 하게 되지.\n친하기 전에는 원수가 안 돼. 지나가는 사람하고 원수가 될 일이 있니?\n친했던 사람하고 원수가 되는 거지",
+            "author": {
+              "@type": "Person",
+              "name": "윤여정, 뜻밖의 여정"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2662",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2662",
+            "text": "절대로 실수하지 않는 사람은 아무 일도 하지 않은 사람이다.",
+            "author": {
+              "@type": "Person",
+              "name": "로맹 롤랑, 문학가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2370",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2370",
+            "text": "올해 잊지 말아야 하는 것 :아무리 힘들어 보이는 일도 10개로 순서를 쪼개면 하고 싶은 건 다 할 수 있다.\n시간은 걸려도 정말 뭐든지 할 수 있다. 그것을 꼭 기억해 주면 돼.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @mal9aml9"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-1964",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-1964",
+            "text": "프로는 뺄셈, 초보는 덧셈.\n진정한 프로는 뺄셈을 우선으로 한다.\n버릴 수 있는 것은 버리고, 확실한 효과가 기대되는 한두 개에 자원을 집중한다.\n그렇지 않으면 아무리 자금과 인력이 많아도 충당할 수 없다.\n이것저것 다 하면 된다는 생각은 틀렸다.",
+            "author": {
+              "@type": "Person",
+              "name": "오구라 히로시, <33세, 평범과 비범 사이>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2600",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2600",
+            "text": "내 힘으로\n바꿀 수 없는 일이라면\n내 마음을\n바꿔야 한다.",
+            "author": {
+              "@type": "Person",
+              "name": "무무, <사랑을 배우다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-787",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-787",
+            "text": "최고가 되고 싶다는 건 그냥 네 결심일 뿐이야\n중요한 건 매일매일 그 결심을 실천해 가는 일이지",
+            "author": {
+              "@type": "Person",
+              "name": "미아 햄, 여자 축구선수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2701",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2701",
+            "text": "무엇을 하지 않을지를 결정하는 것은,\n무엇을 할지를 정하는 것만큼이나 중요하다.\n회사에 대해서도 그렇고, 제품에 대해서도 그렇다.",
+            "author": {
+              "@type": "Person",
+              "name": "스티브 잡스, 기업인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2353",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2353",
+            "text": "“어떻게 그렇게 오래 했어요?”라는 질문에 대한 저의 답은, ‘제 이름을 걸고 하는 일을 대충 하고 싶지 않았어요’예요.\n저는 잘하고 싶었어요. 요즘은 잘하고 싶은 마음 같은 거를 귀한 자산으로 여기지 않잖아요.\n무기력이 만연해지는 시대에, 잘하고 싶어 하는 마음은 굉장히 강력한 자산이에요.",
+            "author": {
+              "@type": "Person",
+              "name": "최인아, 기업인"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2396",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2396",
+            "text": "하고 있어라. 그게 무엇이든 지금이 어떤 상황이든, 일단 하고 있어라. 하고 있지 않으면 그 무엇도 되지 않는다. 하고 있으면 하고 있는 사이 무엇이든 된다. 굉장한 기회나 위대한 성과가 아니더라도, 지금 할 수 있는 것을 계속해서 하고 있으면 반드시 변한다. 내가 변하든 상황이 변하든 많은 것이 달라질 것이고, 어떤 방식으로는 세계가 나의 선택에 반응할 것이다. 하고 싶은 일을 하고 있는 것에 집중하는 사이 나는 무엇이든 되어있을 것이다.\n잊지 말아야 할 가장 단순한 진리 중 하나.",
+            "author": {
+              "@type": "Person",
+              "name": "최유수, <아무도 없는 바다>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2366",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2366",
+            "text": "걱정은 그 일이 일어나길 바라는 기도다.",
+            "author": {
+              "@type": "Person",
+              "name": "존 아사라프, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2805",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2805",
+            "text": "고객에게 전문 용어를 쓰지 않는 정비사가\n진정한 프로페셔널.",
+            "author": {
+              "@type": "Person",
+              "name": "오토박스 세븐, 광고 카피(2023)"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-411",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-411",
+            "text": "어둡다고 불평하는 것보다 촛불을 켜는 것이 더 낫다\n고민하는 대신 거기 언제나 무엇인가 할 수 있는 일이 있다",
+            "author": {
+              "@type": "Person",
+              "name": "아잔 브라흐마, <술 취한 코끼리 길들이기>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2722",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2722",
+            "text": "목표는 주의를 집중하는 것이다.\n인간의 의식은 분명한 목적을 갖기 전에는 목표 의식을 향해 움직이지 않는다.\n목표를 설정할 때 성공은 이미 시작되는 것이다.\n목표를 설정하는 순간 스위치가 켜지고 물이 흐르기 시작하고 성취하려는 힘이 현실화 되는 것이다.",
+            "author": {
+              "@type": "Person",
+              "name": "린 데이비스, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2472",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2472",
+            "text": "기회의 미끼는 실패다.\n실패할 각오만 되어있다면,\n기회들은 몰려들기 시작한다.",
+            "author": {
+              "@type": "Person",
+              "name": "신영준· 고영성, <폴라리스>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2391",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2391",
+            "text": "강물은 알고 있어. 흘러가는 도중에 무슨 일이 생기든, 어떤 것을 만나든 간에 결국엔 아름다운 바다에 닿을 것임을.\n알고 있니? 결말은 늘 아름답다는 것만 기억하면 돼.",
+            "author": {
+              "@type": "Person",
+              "name": "팀 보울러, <리버보이>"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2530",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2530",
+            "text": "생각하는 것은 쉬운 일이다.\n행동하는 것은 어려운 일이다.\n생각하는 대로 행동하는 것은 더욱 어려운 일이다.",
+            "author": {
+              "@type": "Person",
+              "name": "괴테, 철학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2333",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2333",
+            "text": "“일이 많을 땐 하나씩 하면 된다.”\n\n언젠가 동료가 페이스북에 올린 이 문장이 참 좋았다. 끝없이 쌓이는 듯한 일더미 앞에서 막막할 때면 자주 되뇌인다.\n가만 냅둔다고 사라지는 일은 없다. 그냥 중요한 것부터 하나씩 차근차근 처리하면 되고, 그거 말곤 다른 방법도 없다.",
+            "author": {
+              "@type": "Person",
+              "name": "트위터, @heejongahn"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2754",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2754",
+            "text": "덜 공부하고, 똑똑하게 공부하세요",
+            "author": {
+              "@type": "Person",
+              "name": "마티 롭델, 심리학과 교수"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-2069",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-2069",
+            "text": "할 수 있는 것에 집중하고\n할 수 없는 것을 후회하지 마라",
+            "author": {
+              "@type": "Person",
+              "name": "스티븐 호킹, 물리학자"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-1161",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-1161",
+            "text": "회사 5년 넘게 다니면서 알게 된 것\n\n1. 괜찮았던 사람이 재수 없어질 수 있음\n2. 재수 없는 사람이 괜찮아지지는 않음",
+            "author": {
+              "@type": "Person",
+              "name": "맹아리, @Mina_rabbit"
+            },
+            "inLanguage": "ko-KR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Quotation",
+            "@id": "https://newrangx.github.io/banjang/c/work.html#q-1050",
+            "url": "https://newrangx.github.io/banjang/c/work.html#q-1050",
+            "text": "자기 몸을 상하게 하면서까지\n해내야 할 일은 없고\n내 마음에 상처를 줘가면서까지\n지켜내야 하는 관계는 없다",
+            "author": {
+              "@type": "Person",
+              "name": "임경선, 작가"
+            },
+            "inLanguage": "ko-KR"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newrangx.github.io/banjang/c/work.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "일과 태도 문장은 모두 몇 개인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장에는 ‘일과 태도’로 분류된 문장이 185개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일과 태도 명언은 어떤 기준으로 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2016년부터 모은 2,898문장 가운데 ‘일과 태도’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일과 태도 문장을 더 찾으려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘일’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <a class="nm" href="../">문장 수집</a>
+      <a class="nm" href="../faq.html">자주 묻는 질문</a>
+      <button class="themebtn" id="theme-btn" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="위치">
+    <a href="../">글반장</a><span class="sep">/</span><span>카테고리</span><span class="sep">/</span><span>일과 태도</span>
+  </nav>
+  <p class="eyebrow">주제별 문장 모음</p>
+  <h1>일과 태도 명언 모음</h1>
+  <p class="lead"><strong>2016년부터 모은 2,898문장 중 일과 태도 대표 30선</strong>‘일과 태도’로 분류한 185문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+  <div class="meta"><span>분류 <b>일과 태도</b></span><span>전체 <b>185문장</b></span><span>수록 <b>30선</b></span></div>
+
+  <ol class="quotes" aria-label="일과 태도 명언 모음 30선">
+    <li class="q" id="q-2798">
+      <span class="q-no" aria-hidden="true">01</span>
+      <figure>
+        <blockquote><p>결과는 통제할 수 없으니,
+과정에 집중한다.</p></blockquote>
+        <figcaption>— 페이커, 프로게이머</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2394">
+      <span class="q-no" aria-hidden="true">02</span>
+      <figure>
+        <blockquote><p>근육을 만드는 건 어렵다.
+그래서 대부분은 체력이 약하다.
+
+사업을 시작하는 건 어렵다.
+그래서 대부분은 싫어하는 일을 한다.
+
+돈을 모으는 건 어렵다.
+그래서 대부분은 항상 빈털터리다.
+
+배고픔을 참는 건 어렵다.
+그래서 대부분은 과체중이다.
+
+책을 읽는 건 어렵다.
+그래서 대부분은 화면에만 몰두해 있다.
+
+어려운 일을 하라.</p></blockquote>
+        <figcaption>— 작자 미상</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-454">
+      <span class="q-no" aria-hidden="true">03</span>
+      <figure>
+        <blockquote><p>어떤 일을 진심으로 하고 싶다면 아무리 바빠도 시간을 쪼갤 것이다
+사람들이 일을 벌이지 않는 것은 그만큼 간절히 원하지 않기 때문이다
+그러면서 애꿎은 시간 탓만 한다</p></blockquote>
+        <figcaption>— 제이슨 프라이드, &lt;똑바로 일하라&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2188">
+      <span class="q-no" aria-hidden="true">04</span>
+      <figure>
+        <blockquote><p>굳이 복수하지 마라. 썩은 과일은 알아서 떨어진다.</p></blockquote>
+        <figcaption>— 쇼펜하우어, &lt;쇼펜하우어 인생수업&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2605">
+      <span class="q-no" aria-hidden="true">05</span>
+      <figure>
+        <blockquote><p>양이 곧 재능이다.
+재능에 자신이 없다면 양으로 승부하자.</p></blockquote>
+        <figcaption>— 나카타니 아키히로, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2740">
+      <span class="q-no" aria-hidden="true">06</span>
+      <figure>
+        <blockquote><p>어제 요가 수업에서 들은 말.
+“흔들리면 흔들리는대로 중심을 잡으세요.
+하나 망친 것에 집중하지 말고 과거는 흘리세요.”</p></blockquote>
+        <figcaption>— 트위터, @Beheeve</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2561">
+      <span class="q-no" aria-hidden="true">07</span>
+      <figure>
+        <blockquote><p>일을 하는 것은 당신의 원칙이고, 험담은 타인의 권리다.
+역사는 당신의 작품과 영광만을 기억할 뿐, 이룬 것 없는 사람들의 험담은 기록하지 않는다.</p></blockquote>
+        <figcaption>— 한한, &lt;내가 이해한 생활&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2501">
+      <span class="q-no" aria-hidden="true">08</span>
+      <figure>
+        <blockquote><p>장애인이 되기 전에 내가 할 수 있었던 일은 1만 가지였다.
+지금은 9천 가지가 된다.
+선택은 두 가지다.
+못 하게 된 1천 가지를 곱씹든가, 남은 9천 가지에 집중하든가.</p></blockquote>
+        <figcaption>— W 미첼, 사업가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2373">
+      <span class="q-no" aria-hidden="true">09</span>
+      <figure>
+        <blockquote><p>내가 지켜본 바로는 질리지 않는 것이 가장 대단한 재능인 것 같았다. 매일 똑같은 일을 하면서 질리지 않는 것.
+수십 년 한 분야에 몸을 담으면서 흥미를 잃지 않는 것. 같은 주제에 수백수천 번씩 비슷한 듯 다른 각도로 접근하는 것.</p></blockquote>
+        <figcaption>— 정세랑, &lt;시선으로부터,&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2001">
+      <span class="q-no" aria-hidden="true">10</span>
+      <figure>
+        <blockquote><p>덜 친할 땐 조심하잖아. 그러다 너무 친해지면 함부로 하게 되지.
+친하기 전에는 원수가 안 돼. 지나가는 사람하고 원수가 될 일이 있니?
+친했던 사람하고 원수가 되는 거지</p></blockquote>
+        <figcaption>— 윤여정, 뜻밖의 여정</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2662">
+      <span class="q-no" aria-hidden="true">11</span>
+      <figure>
+        <blockquote><p>절대로 실수하지 않는 사람은 아무 일도 하지 않은 사람이다.</p></blockquote>
+        <figcaption>— 로맹 롤랑, 문학가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2370">
+      <span class="q-no" aria-hidden="true">12</span>
+      <figure>
+        <blockquote><p>올해 잊지 말아야 하는 것 :아무리 힘들어 보이는 일도 10개로 순서를 쪼개면 하고 싶은 건 다 할 수 있다.
+시간은 걸려도 정말 뭐든지 할 수 있다. 그것을 꼭 기억해 주면 돼.</p></blockquote>
+        <figcaption>— 트위터, @mal9aml9</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1964">
+      <span class="q-no" aria-hidden="true">13</span>
+      <figure>
+        <blockquote><p>프로는 뺄셈, 초보는 덧셈.
+진정한 프로는 뺄셈을 우선으로 한다.
+버릴 수 있는 것은 버리고, 확실한 효과가 기대되는 한두 개에 자원을 집중한다.
+그렇지 않으면 아무리 자금과 인력이 많아도 충당할 수 없다.
+이것저것 다 하면 된다는 생각은 틀렸다.</p></blockquote>
+        <figcaption>— 오구라 히로시, &lt;33세, 평범과 비범 사이&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2600">
+      <span class="q-no" aria-hidden="true">14</span>
+      <figure>
+        <blockquote><p>내 힘으로
+바꿀 수 없는 일이라면
+내 마음을
+바꿔야 한다.</p></blockquote>
+        <figcaption>— 무무, &lt;사랑을 배우다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-787">
+      <span class="q-no" aria-hidden="true">15</span>
+      <figure>
+        <blockquote><p>최고가 되고 싶다는 건 그냥 네 결심일 뿐이야
+중요한 건 매일매일 그 결심을 실천해 가는 일이지</p></blockquote>
+        <figcaption>— 미아 햄, 여자 축구선수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2701">
+      <span class="q-no" aria-hidden="true">16</span>
+      <figure>
+        <blockquote><p>무엇을 하지 않을지를 결정하는 것은,
+무엇을 할지를 정하는 것만큼이나 중요하다.
+회사에 대해서도 그렇고, 제품에 대해서도 그렇다.</p></blockquote>
+        <figcaption>— 스티브 잡스, 기업인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2353">
+      <span class="q-no" aria-hidden="true">17</span>
+      <figure>
+        <blockquote><p>“어떻게 그렇게 오래 했어요?”라는 질문에 대한 저의 답은, ‘제 이름을 걸고 하는 일을 대충 하고 싶지 않았어요’예요.
+저는 잘하고 싶었어요. 요즘은 잘하고 싶은 마음 같은 거를 귀한 자산으로 여기지 않잖아요.
+무기력이 만연해지는 시대에, 잘하고 싶어 하는 마음은 굉장히 강력한 자산이에요.</p></blockquote>
+        <figcaption>— 최인아, 기업인</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2396">
+      <span class="q-no" aria-hidden="true">18</span>
+      <figure>
+        <blockquote><p>하고 있어라. 그게 무엇이든 지금이 어떤 상황이든, 일단 하고 있어라. 하고 있지 않으면 그 무엇도 되지 않는다. 하고 있으면 하고 있는 사이 무엇이든 된다. 굉장한 기회나 위대한 성과가 아니더라도, 지금 할 수 있는 것을 계속해서 하고 있으면 반드시 변한다. 내가 변하든 상황이 변하든 많은 것이 달라질 것이고, 어떤 방식으로는 세계가 나의 선택에 반응할 것이다. 하고 싶은 일을 하고 있는 것에 집중하는 사이 나는 무엇이든 되어있을 것이다.
+잊지 말아야 할 가장 단순한 진리 중 하나.</p></blockquote>
+        <figcaption>— 최유수, &lt;아무도 없는 바다&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2366">
+      <span class="q-no" aria-hidden="true">19</span>
+      <figure>
+        <blockquote><p>걱정은 그 일이 일어나길 바라는 기도다.</p></blockquote>
+        <figcaption>— 존 아사라프, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2805">
+      <span class="q-no" aria-hidden="true">20</span>
+      <figure>
+        <blockquote><p>고객에게 전문 용어를 쓰지 않는 정비사가
+진정한 프로페셔널.</p></blockquote>
+        <figcaption>— 오토박스 세븐, 광고 카피(2023)</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-411">
+      <span class="q-no" aria-hidden="true">21</span>
+      <figure>
+        <blockquote><p>어둡다고 불평하는 것보다 촛불을 켜는 것이 더 낫다
+고민하는 대신 거기 언제나 무엇인가 할 수 있는 일이 있다</p></blockquote>
+        <figcaption>— 아잔 브라흐마, &lt;술 취한 코끼리 길들이기&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2722">
+      <span class="q-no" aria-hidden="true">22</span>
+      <figure>
+        <blockquote><p>목표는 주의를 집중하는 것이다.
+인간의 의식은 분명한 목적을 갖기 전에는 목표 의식을 향해 움직이지 않는다.
+목표를 설정할 때 성공은 이미 시작되는 것이다.
+목표를 설정하는 순간 스위치가 켜지고 물이 흐르기 시작하고 성취하려는 힘이 현실화 되는 것이다.</p></blockquote>
+        <figcaption>— 린 데이비스, 작가</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2472">
+      <span class="q-no" aria-hidden="true">23</span>
+      <figure>
+        <blockquote><p>기회의 미끼는 실패다.
+실패할 각오만 되어있다면,
+기회들은 몰려들기 시작한다.</p></blockquote>
+        <figcaption>— 신영준· 고영성, &lt;폴라리스&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2391">
+      <span class="q-no" aria-hidden="true">24</span>
+      <figure>
+        <blockquote><p>강물은 알고 있어. 흘러가는 도중에 무슨 일이 생기든, 어떤 것을 만나든 간에 결국엔 아름다운 바다에 닿을 것임을.
+알고 있니? 결말은 늘 아름답다는 것만 기억하면 돼.</p></blockquote>
+        <figcaption>— 팀 보울러, &lt;리버보이&gt;</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2530">
+      <span class="q-no" aria-hidden="true">25</span>
+      <figure>
+        <blockquote><p>생각하는 것은 쉬운 일이다.
+행동하는 것은 어려운 일이다.
+생각하는 대로 행동하는 것은 더욱 어려운 일이다.</p></blockquote>
+        <figcaption>— 괴테, 철학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2333">
+      <span class="q-no" aria-hidden="true">26</span>
+      <figure>
+        <blockquote><p>“일이 많을 땐 하나씩 하면 된다.”
+
+언젠가 동료가 페이스북에 올린 이 문장이 참 좋았다. 끝없이 쌓이는 듯한 일더미 앞에서 막막할 때면 자주 되뇌인다.
+가만 냅둔다고 사라지는 일은 없다. 그냥 중요한 것부터 하나씩 차근차근 처리하면 되고, 그거 말곤 다른 방법도 없다.</p></blockquote>
+        <figcaption>— 트위터, @heejongahn</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2754">
+      <span class="q-no" aria-hidden="true">27</span>
+      <figure>
+        <blockquote><p>덜 공부하고, 똑똑하게 공부하세요</p></blockquote>
+        <figcaption>— 마티 롭델, 심리학과 교수</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-2069">
+      <span class="q-no" aria-hidden="true">28</span>
+      <figure>
+        <blockquote><p>할 수 있는 것에 집중하고
+할 수 없는 것을 후회하지 마라</p></blockquote>
+        <figcaption>— 스티븐 호킹, 물리학자</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1161">
+      <span class="q-no" aria-hidden="true">29</span>
+      <figure>
+        <blockquote><p>회사 5년 넘게 다니면서 알게 된 것
+
+1. 괜찮았던 사람이 재수 없어질 수 있음
+2. 재수 없는 사람이 괜찮아지지는 않음</p></blockquote>
+        <figcaption>— 맹아리, @Mina_rabbit</figcaption>
+      </figure>
+    </li>
+    <li class="q" id="q-1050">
+      <span class="q-no" aria-hidden="true">30</span>
+      <figure>
+        <blockquote><p>자기 몸을 상하게 하면서까지
+해내야 할 일은 없고
+내 마음에 상처를 줘가면서까지
+지켜내야 하는 관계는 없다</p></blockquote>
+        <figcaption>— 임경선, 작가</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <section aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-i">
+        <h3>일과 태도 문장은 모두 몇 개인가요?</h3>
+        <p>글반장에는 ‘일과 태도’로 분류된 문장이 185개 있습니다. 이 페이지에는 그중 인기 점수가 높은 30문장을 실었습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>일과 태도 명언은 어떤 기준으로 골랐나요?</h3>
+        <p>2016년부터 모은 2,898문장 가운데 ‘일과 태도’ 분류 문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다. 모든 문장에 저자와 출처를 함께 표기했습니다.</p>
+      </div>
+      <div class="faq-i">
+        <h3>일과 태도 문장을 더 찾으려면 어떻게 하나요?</h3>
+        <p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘일’를 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="../c/money.html">
+        <span class="rel-k">카테고리</span>
+        <strong>돈과 욕망 명언 모음</strong>
+        <span class="rel-d">돈과 욕망 78문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/action.html">
+        <span class="rel-k">상황별</span>
+        <strong>미루지 않고 실행하는 명언</strong>
+        <span class="rel-d">실행우선주의 키워드 259문장 중 인기 30선</span>
+      </a>
+      <a class="rel-card" href="../t/failure.html">
+        <span class="rel-k">상황별</span>
+        <strong>실패 후 다시 보는 명언</strong>
+        <span class="rel-d">실패직면 키워드 198문장 중 인기 30선</span>
+      </a>
+    </div>
+    <a class="search-link" href="../?q=%EC%9D%BC">글반장에서 ‘일’ 검색하기 →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">문장 수집</a>
+      <a href="../about.html">글반장 소개</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../notices.html">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function cur(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  var b = document.getElementById('theme-btn');
+  if (b) b.onclick = function(){
+    var t = cur()==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('gb_theme', t); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
