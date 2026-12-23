@@ -1861,28 +1861,28 @@ main.wrap .meta{padding:14px 0 0}
 .gbf-bar{padding:14px 0 8px}
 .gbf-bar .gbf-toggle{position:relative;display:flex;align-items:center;gap:16px;width:100%;
   padding:20px 24px;text-align:left;overflow:visible;isolation:auto;
-  background:#FFFFFF;border:1px solid #E2E5E9;border-radius:16px;
-  box-shadow:0 10px 22px -22px rgba(0,0,0,.45),var(--shadow)}
+  background:#0C644B;border:1px solid #0A5741;border-radius:16px;
+  box-shadow:0 10px 22px -20px rgba(9,60,45,.5),var(--shadow)}
 .gbf-bar .gbf-toggle::before,.gbf-bar .gbf-toggle::after{content:none;display:none;animation:none;background:none}
-.gbf-bar .gbf-toggle:hover{background:#FAFBFC;border-color:#CFD4DA}
+.gbf-bar .gbf-toggle:hover{background:#0E6C52;border-color:#0F7559}
 .gbf-bar .gbf-toggle:active{transform:none}
 .gbf-bar .gbf-txt{display:flex;align-items:baseline;gap:14px;flex-wrap:nowrap;min-width:0}
-.gbf-bar .gbf-txt b{display:block;flex:0 0 auto;color:#14181C;font-size:20px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
-.gbf-bar .gbf-txt span{display:block;min-width:0;margin-top:0;color:#6B7684;font-size:14.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gbf-bar .gbf-toggle:hover .gbf-txt span{color:#4E5968}
+.gbf-bar .gbf-txt b{display:block;flex:0 0 auto;color:#FFFFFF;font-size:20px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
+.gbf-bar .gbf-txt span{display:block;min-width:0;margin-top:0;color:rgba(255,255,255,.82);font-size:14.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbf-bar .gbf-toggle:hover .gbf-txt span{color:#FFFFFF}
 .gbf-bar .gbf-more{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
   width:34px;height:34px;margin-left:auto;padding:0;border-radius:999px;
-  background:none;box-shadow:none;color:#6B7684;font-size:0}
+  background:none;box-shadow:none;color:rgba(255,255,255,.85);font-size:0}
 .gbf-bar .gbf-more svg{width:18px;height:18px;display:block;transition:transform .26s ease}
 .gbf-bar .gbf-toggle[aria-expanded="true"] .gbf-more svg{transform:rotate(180deg)}
-.gbf-bar .gbf-toggle:hover .gbf-more{color:#191F28;text-decoration:none}
-[data-theme="dark"] .gbf-bar .gbf-toggle{background:#15171A;border-color:#2A2E33;box-shadow:0 12px 26px -24px rgba(0,0,0,.9)}
-[data-theme="dark"] .gbf-bar .gbf-toggle:hover{background:#191C20;border-color:#3A3F45}
-[data-theme="dark"] .gbf-bar .gbf-txt b{color:#F2F4F6}
-[data-theme="dark"] .gbf-bar .gbf-txt span{color:#9AA1A9}
-[data-theme="dark"] .gbf-bar .gbf-toggle:hover .gbf-txt span{color:#B7BEC5}
-[data-theme="dark"] .gbf-bar .gbf-more{color:#B9C0C7}
-[data-theme="dark"] .gbf-bar .gbf-toggle:hover .gbf-more{color:#F2F4F6}
+.gbf-bar .gbf-toggle:hover .gbf-more{color:#FFFFFF;text-decoration:none}
+[data-theme="dark"] .gbf-bar .gbf-toggle{background:#094D3A;border-color:#0B5A43;box-shadow:0 12px 26px -24px rgba(0,0,0,.9)}
+[data-theme="dark"] .gbf-bar .gbf-toggle:hover{background:#0B5943;border-color:#0F6E55}
+[data-theme="dark"] .gbf-bar .gbf-txt b{color:#F5FAF8}
+[data-theme="dark"] .gbf-bar .gbf-txt span{color:#B9D5CA}
+[data-theme="dark"] .gbf-bar .gbf-toggle:hover .gbf-txt span{color:#E3F1EC}
+[data-theme="dark"] .gbf-bar .gbf-more{color:#CFE4DC}
+[data-theme="dark"] .gbf-bar .gbf-toggle:hover .gbf-more{color:#FFFFFF}
 @media(max-width:720px){
   .gbf-bar{padding:10px 0 4px}
   .gbf-bar .gbf-toggle{padding:16px 16px;gap:10px;border-radius:14px}
@@ -3057,11 +3057,10 @@ function openDetail(i, noPush, from){
   var oppList = oppArr.slice(0,2).map(function(j){ return relItem(it[NUM], j, 'opp'); }).join('');
   var relBody = '';
   if (simList) relBody += '<h3 class="relh">이 문장과 비슷한 문장 <span class="cnt">'+Math.min(simArr.length,2)+'</span></h3>' + simList;
-  if (oppList) relBody += '<h3 class="relh"'+(simList?' style="margin-top:26px"':'')+'>반대 관점의 문장 <span class="axisbox">'+esc(side)+' ↔ '+esc(other)+'</span></h3>'+
-      '<p class="oppnote">이 문장은 <b>'+esc(side)+'</b> 쪽입니다 ('+esc(nameA)+' / '+esc(nameB)+' 축). 같은 축에서 반대편에 선 문장을 골랐습니다.</p>' + oppList;
+  if (oppList) relBody += '<h3 class="relh"'+(simList?' style="margin-top:26px"':'')+'>반대 관점의 문장</h3>' + oppList;
   var html = ''+
     '<div class="sheetsec">'+
-    '<div class="head"><span class="num">#'+it[NUM]+'</span><span>·</span><span>'+esc(EXTRA[it[NUM]] ? '신규 문장' : (CATS[it[CAT]]||'문장'))+'</span>'+
+    '<div class="head"><span class="cat">'+esc(EXTRA[it[NUM]] ? '신규 문장' : (CATS[it[CAT]]||'문장'))+'</span>'+
       (it[REL]>=150?'<span class="hot" style="position:static">인기</span>':'')+
       '<button class="close" id="s-close" aria-label="닫기">✕</button></div>'+
     '<blockquote>'+esc(it[TXT])+'</blockquote>'+
@@ -3072,9 +3071,7 @@ function openDetail(i, noPush, from){
       '<button class="btn" id="s-copy">'+I.copy+'문장 복사</button>'+
       '<button class="btn" id="s-share">'+I.share+'공유하기</button>'+
       '<button class="btn'+(BMSET[it[NUM]]?' on':'')+'" id="s-bm">'+I.heart+'<span id="s-bm-t">'+heartLabel(it[NUM], hc)+'</span></button>'+
-      '<button class="btn fort" id="s-fort" aria-expanded="false">'+I.fort+'오늘의 운세</button>'+
     '</div>'+
-    '<div class="fortslot" id="s-fort-slot"></div>'+
     commentsHTML(it[NUM])+
     '</div>'+
     (relBody ? '<div class="relband">'+relBody+'</div>' : '');
@@ -3084,7 +3081,6 @@ function openDetail(i, noPush, from){
   el('s-close').onclick = closeDetail;
   el('s-copy').onclick = function(){ copyText(it[AUTH] ? it[TXT] + '\n\n— ' + it[AUTH] : it[TXT]); gbEvent('copy_quote', { quote_num: it[NUM] }); };
   el('s-share').onclick = function(){ shareQuote(it[NUM], 'sheet'); };
-  el('s-fort').onclick = function(){ toggleFortune(i); };
   if (el('s-img')) el('s-img').onclick = function(){ openImg(i, 'sheet'); };
   el('s-bm').onclick = function(){ toggleBM(it[NUM]); };
   el('s-auth').onclick = function(){
