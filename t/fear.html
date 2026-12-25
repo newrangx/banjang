@@ -94,6 +94,11 @@ section{margin-top:46px}
 .faq-i{padding:17px 0;border-bottom:1px solid var(--line)}
 .faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
 .faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.guide-row{margin-top:18px}
+.guide-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:14px 16px;border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);font-size:14.5px;font-weight:700}
+.guide-bar a{color:var(--accent-ink)}
+.guide-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-bar .gp{color:var(--accent-line)}
 .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rel-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);transition:border-color .15s}
 .rel-card:hover{border-color:var(--accent-line)}
@@ -978,6 +983,14 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 54px;colo
       </div>
     </div>
   </section>
+
+      <div class="guide-row">
+        <div class="guide-bar">
+          <a href="../fortune-guide.html">운세 이용 안내</a>
+          <span class="gp" aria-hidden="true">·</span>
+          <a href="../#gbf">오늘의 운세 바로 가기</a>
+        </div>
+      </div>
 
   <section aria-labelledby="rel-h">
     <h2 class="sec-h" id="rel-h">관련 주제 <small>이어서 읽기</small></h2>

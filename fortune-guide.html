@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F6F8" id="meta-theme">
 <title>오늘의 운세 × 문장 이용 안내 · 글반장 문장 수집</title>
-<meta name="description" content="글반장 문장 수집의 오늘의 운세 × 문장 이용 안내. 사주·띠·별자리·타로로 오늘의 결을 정하면 2,898문장에서 오늘 읽을 문장을 골라 드립니다. 고르는 법 3단계와 화면 예시.">
+<meta name="description" content="글반장 문장 수집의 오늘의 운세 × 문장 이용 안내. 사주·띠·별자리·타로로 오늘의 운세를 보면 2,898문장에서 오늘 읽을 문장을 골라 드립니다. 고르는 법 3단계와 화면 예시.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="오늘의 운세 × 문장 이용 안내 · 글반장 문장 수집">
 <meta property="og:description" content="사주·띠·별자리·타로로 오늘의 문장을 고르는 법 세 단계와 화면 예시.">
@@ -119,6 +119,8 @@ header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-b
 .hero-lead{margin:22px auto 0;max-width:640px;font-size:clamp(16px,1.45vw,19px);line-height:1.74;color:var(--text-2);word-break:keep-all}
 .hero-cta{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin-top:30px}
 .hero-sub{margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.005em}
+.hero-layers{margin:16px auto 0;max-width:680px;padding:11px 16px;border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--text-2);word-break:keep-all}
+.hero-layers b{color:var(--accent-ink);font-weight:700}
 
 /* 히어로 화면 예시 */
 .stage{max-width:920px;margin:50px auto 0;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--card);
@@ -282,12 +284,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
     <div class="wrap">
       <p class="eyebrow">글반장 문장 수집 · 오늘의 운세 × 문장</p>
       <h1>운세로 들어와,<br>문장 하나를 봅니다</h1>
-      <p class="hero-lead">사주·띠·별자리·타로 중 하나로 오늘의 결을 정하면, 2,898문장에서 그 결에 맞는 문장과 반대편 문장을 골라 드립니다. 가입 없이, 1분이면 됩니다.</p>
+      <p class="hero-lead">사주·띠·별자리·타로 중 하나로 오늘의 운세를 보면, 2,898문장에서 그 흐름에 맞는 문장과 반대편 문장을 골라 드립니다. 가입 없이, 1분이면 됩니다.</p>
       <div class="hero-cta">
         <a class="btn big" href="./#gbf">오늘의 운세 보러 가기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         <a class="link-quiet" href="#how">고르는 법 보기</a>
       </div>
       <p class="hero-sub">무료 · 회원가입 없음 · 생년월일은 서버로 보내지 않습니다</p>
+      <p class="hero-layers"><b>계산 → 해석 → 오늘의 문장</b> — 계산(만세력·60갑자·황도·카드)으로 오늘의 기운을 구하고, 해석(오행·기질)으로 쉬운 말로 풀어, 마지막에 오늘의 문장 한 줄을 고릅니다.</p>
 
       <!-- 화면 예시 -->
       <div class="stage" aria-hidden="true">
@@ -297,15 +300,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
           <div class="stage-grid">
             <div class="stage-col">
               <div class="stage-card">
-                <span class="stage-label">띠 · 오늘의 결</span>
-                <p class="stage-title">원숭이띠 · 1980 경신년생<span>금 기운 · 금 기운</span></p>
+                <span class="stage-label">띠 · 운세 해석</span>
+                <p class="stage-title">원숭이띠<span>쇠 기운</span></p>
                 <p class="stage-line">오늘은 버티는 쪽에 무게가 실립니다. 다만 언제까지 버틸지는 미리 정해 두십시오.</p>
               </div>
               <div class="stage-card">
                 <span class="stage-label">오늘의 문장</span>
                 <p class="stage-quote">인생은 개인의 노력과 재능이라는 씨줄과, 시대의 흐름과 시대정신 그리고 운이라는 날줄이 합쳐서 직조됩니다.</p>
                 <p class="stage-src">— 박웅현, &lt;여덟 단어&gt; · No.2004</p>
-                <div class="stage-acts"><span class="on">문장 복사</span><span>글반장에서 더 보기</span><span>공유</span></div>
+                <div class="stage-acts"><span class="on">문장 복사</span><span>상세 보기</span><span>공유</span></div>
               </div>
             </div>
             <div class="stage-col">
@@ -337,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
       <div class="sec-head">
         <p class="eyebrow">어떻게 고르나요</p>
         <h2>고르는 법은 세 단계입니다</h2>
-        <p class="sec-sub">복잡한 입력은 없습니다. 익숙한 방식 하나를 고르면 오늘의 결이 정해지고, 그 결에 맞는 문장이 나옵니다.</p>
+        <p class="sec-sub">복잡한 입력은 없습니다. 익숙한 방식 하나를 고르면 오늘의 운세 해석이 정해지고, 그 결에 맞는 문장이 나옵니다.</p>
       </div>
 
       <div class="steps">
@@ -367,20 +370,20 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
           <div class="mock" aria-label="오늘의 결과 화면 예시">
             <p class="mock-label"><span>오늘의 결과</span><span class="tag">화면 예시</span></p>
             <div class="mq-box">
-              <p class="mq-k">띠 · 오늘의 결 · 원숭이띠 · 80년 경신년생</p>
+              <p class="mq-k">띠 · 운세 해석 · 원숭이띠</p>
               <p class="mq-big">오늘은 버티는 쪽에 무게가 실립니다. 다만 언제까지 버틸지는 미리 정해 두십시오.</p>
               <div class="mq-sep">
                 <p class="mq-k">오늘의 문장</p>
                 <p class="mq-big2">인생은 개인의 노력과 재능이라는 씨줄과, 시대의 흐름과 시대정신 그리고 운이라는 날줄이 합쳐서 직조됩니다.</p>
                 <p class="mq-a">— 박웅현, &lt;여덟 단어&gt; · No.2004</p>
               </div>
-              <div class="mq-btns"><span class="on">문장 복사</span><span>글반장에서 더 보기</span><span>공유</span></div>
+              <div class="mq-btns"><span class="on">문장 복사</span><span>상세 보기</span><span>공유</span></div>
             </div>
           </div>
           <div class="step-text">
             <p class="step-no">2단계</p>
-            <h3>오늘의 결로 문장을 고릅니다</h3>
-            <p>띠와 출생연도를 합친 오늘의 결로 문장을 고릅니다. 결과에는 풀이 한 줄만이 아니라 문장 본문과 출처, 아카이브 번호가 함께 붙어 나중에 다시 찾아볼 수 있습니다.</p>
+            <h3>운세 해석으로 문장을 고릅니다</h3>
+            <p>띠와 출생연도를 합친 운세 해석으로 문장을 고릅니다. 결과에는 풀이 한 줄만이 아니라 문장 본문과 출처, 아카이브 번호가 함께 붙어 나중에 다시 찾아볼 수 있습니다.</p>
             <ul>
               <li>상황 선택: <b>일 · 돈 · 관계 · 마음</b></li>
               <li>문장마다 <b>출처와 번호</b>를 표기합니다</li>
@@ -435,7 +438,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
         </article>
         <article class="way-card">
           <h3 class="way-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 3"/><path d="M12 7.5 9 9"/></svg>띠 · 60갑자</h3>
-          <p>12지지 중 띠를 고르고 출생연도를 고르면, 그해의 간지와 오행으로 오늘의 결을 봅니다.</p>
+          <p>12지지 중 띠를 고르고 출생연도를 고르면, 그해의 간지와 오행으로 운세 해석을 봅니다.</p>
           <p class="way-meta">띠 → 출생연도 순서로 선택</p>
         </article>
         <article class="way-card">
@@ -463,7 +466,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 54px;color:var(--muted);f
       <div class="basis-grid">
         <article class="basis-card">
           <h3><span class="n">1</span>사주 · 띠 (60갑자)</h3>
-          <p>한국천문연구원(KASI) 월력요항의 음양력·일진을 기준으로 사주 원국을 세우고, 오행 상생·상극과 12지지 합·충으로 오늘의 결을 봅니다.</p>
+          <p>한국천문연구원(KASI) 월력요항의 음양력·일진을 기준으로 사주 원국을 세우고, 오행 상생·상극과 12지지 합·충으로 운세 해석을 봅니다.</p>
         </article>
         <article class="basis-card">
           <h3><span class="n">2</span>타로</h3>
